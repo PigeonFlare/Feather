@@ -1,0 +1,899 @@
+{
+  "sites": {
+    "wikipedia": "https://en.wikipedia.org/wiki/Apollo_11",
+    "howstuffworks": "https://science.howstuffworks.com/transport/flight/modern/airplane.htm",
+    "patagonia": "https://www.patagonia.com/ownership/",
+    "ourWorldInData": "https://ourworldindata.org/renewable-energy",
+    "harvard": "https://cs50.harvard.edu/x/2025/weeks/0/",
+    "mit": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/",
+    "freecodecamp": "https://www.freecodecamp.org/news/learn-python-free-python-courses-for-beginners/",
+    "javascript": "https://javascript.info/hello-world",
+    "react": "https://react.dev/learn",
+    "w3schools": "https://www.w3schools.com/html/html_intro.asp",
+    "hn": "https://news.ycombinator.com/item?id=8863",
+    "python": "https://discuss.python.org/t/welcome-to-python-discourse/8",
+    "github": "https://github.com/orgs/community/discussions/16925",
+    "mars": "https://science.nasa.gov/mars/facts/",
+    "nps": "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+    "webdev": "https://web.dev/articles/prefers-reduced-motion",
+    "go": "https://go.dev/doc/tutorial/getting-started",
+    "kubernetes": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "apple": "https://support.apple.com/en-us/102603",
+    "pythonDocs": "https://docs.python.org/3/tutorial/introduction.html"
+  },
+  "parked": true,
+  "headless": true,
+  "rows": [
+    {
+      "site": "wikipedia",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.33,
+          "rate": 70.32,
+          "renderRate": 29.79,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.56,
+          "rate": 50.72,
+          "renderRate": 21.13,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4004.31,
+          "rate": 65.89,
+          "renderRate": 27.76,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.7,
+          "rate": 51.76,
+          "renderRate": 17.32,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 135394,
+        "challenge": false
+      }
+    },
+    {
+      "site": "howstuffworks",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.5,
+          "rate": 22.51,
+          "renderRate": 9.47,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.73,
+          "rate": 28.9,
+          "renderRate": 13.81,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.26,
+          "rate": 24.24,
+          "renderRate": 9.37,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4004.62,
+          "rate": 31.39,
+          "renderRate": 15.11,
+          "pageActive": true
+        }
+      ],
+      "status": 202,
+      "check": {
+        "chars": 31820,
+        "challenge": false
+      }
+    },
+    {
+      "site": "patagonia",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4000.54,
+          "rate": 2.29,
+          "renderRate": 0.12,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.5,
+          "rate": 4.93,
+          "renderRate": 0.23,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4004.61,
+          "rate": 4.56,
+          "renderRate": 0.13,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.27,
+          "rate": 4.96,
+          "renderRate": 0.6,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 427,
+        "challenge": false
+      }
+    },
+    {
+      "site": "ourWorldInData",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.4,
+          "rate": 4.19,
+          "renderRate": 0.41,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.24,
+          "rate": 5.26,
+          "renderRate": 0.12,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4001.69,
+          "rate": 3.88,
+          "renderRate": 0.14,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.86,
+          "rate": 4.6,
+          "renderRate": 0.16,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 11308,
+        "challenge": false
+      }
+    },
+    {
+      "site": "harvard",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.8,
+          "rate": 8.01,
+          "renderRate": 5.73,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.53,
+          "rate": 9.82,
+          "renderRate": 5.72,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.68,
+          "rate": 10.7,
+          "renderRate": 5.86,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.88,
+          "rate": 10.52,
+          "renderRate": 6.26,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 1700,
+        "challenge": false
+      }
+    },
+    {
+      "site": "mit",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.92,
+          "rate": 13.02,
+          "renderRate": 8.37,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.87,
+          "rate": 12.24,
+          "renderRate": 7.64,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.07,
+          "rate": 12.56,
+          "renderRate": 8.48,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.84,
+          "rate": 12.56,
+          "renderRate": 8.71,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 1710,
+        "challenge": false
+      }
+    },
+    {
+      "site": "freecodecamp",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4001.94,
+          "rate": 1.92,
+          "renderRate": 0.04,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.98,
+          "rate": 5.18,
+          "renderRate": 0.11,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.09,
+          "rate": 5.27,
+          "renderRate": 0.1,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.38,
+          "rate": 4.18,
+          "renderRate": 0.49,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 8502,
+        "challenge": false
+      }
+    },
+    {
+      "site": "javascript",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4005.05,
+          "rate": 5.03,
+          "renderRate": 0.65,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4004.04,
+          "rate": 5.01,
+          "renderRate": 0.53,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.37,
+          "rate": 4.86,
+          "renderRate": 0.59,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.45,
+          "rate": 5.89,
+          "renderRate": 0.66,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 5709,
+        "challenge": false
+      }
+    },
+    {
+      "site": "react",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.72,
+          "rate": 6.16,
+          "renderRate": 4.54,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.85,
+          "rate": 15.28,
+          "renderRate": 10.43,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.39,
+          "rate": 5.06,
+          "renderRate": 0.42,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.8,
+          "rate": 4.4,
+          "renderRate": 0.59,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 13326,
+        "challenge": false
+      }
+    },
+    {
+      "site": "w3schools",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.8,
+          "rate": 23.47,
+          "renderRate": 10.42,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.33,
+          "rate": 31.83,
+          "renderRate": 15.04,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.47,
+          "rate": 21.48,
+          "renderRate": 9.6,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.75,
+          "rate": 29.98,
+          "renderRate": 14.27,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 7181,
+        "challenge": false
+      }
+    },
+    {
+      "site": "hn",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4001.92,
+          "rate": 1.8,
+          "renderRate": 0.17,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.15,
+          "rate": 4.07,
+          "renderRate": 0.13,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.68,
+          "rate": 4.37,
+          "renderRate": 0.17,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.3,
+          "rate": 4.27,
+          "renderRate": 0.46,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 29027,
+        "challenge": false
+      }
+    },
+    {
+      "site": "python",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.56,
+          "rate": 5.07,
+          "renderRate": 0.88,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.77,
+          "rate": 4.6,
+          "renderRate": 0.52,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.35,
+          "rate": 5.05,
+          "renderRate": 0.53,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.19,
+          "rate": 5.98,
+          "renderRate": 0.45,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 2332,
+        "challenge": false
+      }
+    },
+    {
+      "site": "github",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.13,
+          "rate": 1.67,
+          "renderRate": 0.11,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.83,
+          "rate": 5.54,
+          "renderRate": 0.4,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.93,
+          "rate": 5.23,
+          "renderRate": 0.29,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.76,
+          "rate": 4.14,
+          "renderRate": 0.39,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 36980,
+        "challenge": false
+      }
+    },
+    {
+      "site": "mars",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4001.45,
+          "rate": 352.43,
+          "renderRate": 231.63,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.26,
+          "rate": 506.87,
+          "renderRate": 332.4,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.05,
+          "rate": 367.01,
+          "renderRate": 238.97,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.17,
+          "rate": 492.3,
+          "renderRate": 318.92,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 10262,
+        "challenge": false
+      }
+    },
+    {
+      "site": "nps",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.34,
+          "rate": 2.56,
+          "renderRate": 0.38,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.95,
+          "rate": 4.55,
+          "renderRate": 0.27,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.6,
+          "rate": 5.61,
+          "renderRate": 0.35,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.75,
+          "rate": 4.64,
+          "renderRate": 0.7,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 17393,
+        "challenge": false
+      }
+    },
+    {
+      "site": "webdev",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4001.39,
+          "rate": 4.58,
+          "renderRate": 0.44,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4004.1,
+          "rate": 4.8,
+          "renderRate": 0.24,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.97,
+          "rate": 5.04,
+          "renderRate": 0.48,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.19,
+          "rate": 4.82,
+          "renderRate": 0.37,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 13392,
+        "challenge": false
+      }
+    },
+    {
+      "site": "go",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.98,
+          "rate": 2.53,
+          "renderRate": 0.66,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4004.02,
+          "rate": 4.8,
+          "renderRate": 0.38,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.45,
+          "rate": 5.39,
+          "renderRate": 0.34,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.73,
+          "rate": 5.43,
+          "renderRate": 0.84,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 6421,
+        "challenge": false
+      }
+    },
+    {
+      "site": "kubernetes",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.54,
+          "rate": 18.32,
+          "renderRate": 14.94,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.45,
+          "rate": 19.74,
+          "renderRate": 15.33,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.16,
+          "rate": 19.15,
+          "renderRate": 14.98,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.46,
+          "rate": 23.39,
+          "renderRate": 18.24,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 2549,
+        "challenge": false
+      }
+    },
+    {
+      "site": "apple",
+      "headless": true,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4001.64,
+          "rate": 2.14,
+          "renderRate": 0.35,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.57,
+          "rate": 4.88,
+          "renderRate": 0.46,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.56,
+          "rate": 5.12,
+          "renderRate": 0.38,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.85,
+          "rate": 4.96,
+          "renderRate": 0.66,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 3281,
+        "challenge": false
+      }
+    },
+    {
+      "site": "pythonDocs",
+      "headless": true,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4004.01,
+          "rate": 4.66,
+          "renderRate": 0.12,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4003.65,
+          "rate": 5.41,
+          "renderRate": 0.3,
+          "pageActive": true
+        },
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4003.05,
+          "rate": 4.04,
+          "renderRate": 0.23,
+          "pageActive": true
+        },
+        {
+          "saver": false,
+          "hz": 60,
+          "ms": 4002.21,
+          "rate": 5.58,
+          "renderRate": 0.14,
+          "pageActive": true
+        }
+      ],
+      "status": 200,
+      "check": {
+        "chars": 18979,
+        "challenge": false
+      }
+    }
+  ],
+  "blocker": "2026.1228.1533",
+  "harness": "abde7ac85d2b9253f61ea703f584db9bc0524de04f4ba3a9a25e7527eef173de",
+  "browser": "161.0.8219.4",
+  "rulesets": [
+    "ublock-filters",
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "urlhaus-full"
+  ]
+}

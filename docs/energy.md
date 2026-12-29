@@ -1,5 +1,7 @@
 # Energy Saver, idle animation callbacks and background tabs
 
+**Follow-up.** We built and tested a [native Chromium prototype](fork.md). This earlier screen includes startup work in its first idle interval. The 26% Stripe control gap below is a median. Individual control differences were much larger. The page script occupied the same order slots as a repeat control in another run with different probes. Stripe's apparent third-round idle win nearly matches that earlier untreated visit. The two studies cannot isolate a script effect by comparing those slots. Deferrals were missing or rare on several pages. The short group results also cannot establish equal reclamation after collapse and discard. The follow-up adds a controller-only baseline, process tracking and previously viewed tabs.
+
 **Chrome's Energy Saver substantially reduced active CPU on five selected sites. The extension-style prototype failed both the coverage and compatibility gates.** Collapsing a group saved memory in a separate test. No new feature ships in Feather.
 
 [Reproduction commands](bench.md#frame-rates-and-tab-groups) · [Page prototype](#can-a-page-script-recover-the-saving) · [Background tabs](#twenty-background-tabs) · [Method](#how-we-tested-the-active-tab)

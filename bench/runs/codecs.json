@@ -1,0 +1,66 @@
+{
+  "browser": "161.0.8219.4",
+  "arch": "arm64",
+  "rows": [
+    {
+      "h264": {
+        "frames": 90,
+        "dropped": 1,
+        "cpuMs": 324.13,
+        "bytes": 747206
+      },
+      "vp9": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 349.33,
+        "bytes": 656051
+      },
+      "av1": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 318.91,
+        "bytes": 1555110
+      }
+    },
+    {
+      "vp9": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 324.45,
+        "bytes": 656051
+      },
+      "av1": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 323.46,
+        "bytes": 1555110
+      },
+      "h264": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 332.36,
+        "bytes": 747206
+      }
+    },
+    {
+      "av1": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 317.47,
+        "bytes": 1555110
+      },
+      "h264": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 359.49,
+        "bytes": 747206
+      },
+      "vp9": {
+        "frames": 90,
+        "dropped": 0,
+        "cpuMs": 312.58,
+        "bytes": 656051
+      }
+    }
+  ]
+}

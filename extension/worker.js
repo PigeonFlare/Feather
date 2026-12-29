@@ -1,7 +1,6 @@
 importScripts('common.js')
 const {siteOf,get,pattern} = Feather
-const files = ['common.js','engine.js','policy.js','motion.js','page.js']
-const id = 'feather_main'
+const scriptFiles=motion=>['common.js','engine.js','policy.js',...(motion?['motion.js']:[]),'page.js']
 let queue = Promise.resolve()
 function serialize(fn) {
   const run = queue.then(fn,fn)
@@ -12,19 +11,32 @@ async function allowed(site) {
   return chrome.permissions.contains({ origins:[pattern(site)] })
 }
 async function reconcile(state) {
-  const matches = state.paused ? [] : Object.keys(state.sites).map(pattern).sort()
-  const [prev] = await chrome.scripting.getRegisteredContentScripts({ids:[id]})
-  if (!matches.length) {
-    if (prev) await chrome.scripting.unregisterContentScripts({ids:[id]})
-    return
+  // Let Chrome match hosts directly, without waking a worker on each navigation.
+  const groups={feather_main:[],feather_motion:[]}
+  if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
+    groups[opts.motion?'feather_motion':'feather_main'].push(pattern(site))
   }
-  const script = {id,matches,js:files,runAt:'document_start',persistAcrossSessions:true}
-  if (!prev) await chrome.scripting.registerContentScripts([script])
-  else await chrome.scripting.updateContentScripts([script])
+  const prior=await chrome.scripting.getRegisteredContentScripts({ids:Object.keys(groups)})
+  for(const [id,matches] of Object.entries(groups)){
+    const prev=prior.find(script=>script.id===id)
+    if(!matches.length){
+      if(prev)await chrome.scripting.unregisterContentScripts({ids:[id]})
+      continue
+    }
+    const script={id,matches:matches.sort(),js:scriptFiles(id==='feather_motion'),runAt:'document_start',persistAcrossSessions:true}
+    if(!prev)await chrome.scripting.registerContentScripts([script])
+    else if(JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
+      JSON.stringify(prev.js)!==JSON.stringify(script.js))await chrome.scripting.updateContentScripts([script])
+  }
 }
 async function repair() {
   const state = await get()
+  const {desktopEnabled,desktopPolicy}=await chrome.storage.local.get(['desktopEnabled','desktopPolicy'])
   let changed = false
+  if(desktopEnabled && desktopPolicy==='paused'){
+    state.paused=true
+    changed=true
+  }
   for (const site of Object.keys(state.sites)) {
     if (siteOf(site) !== site || !(await allowed(site))) {
       delete state.sites[site]
@@ -32,6 +44,8 @@ async function repair() {
     }
   }
   if (changed) await chrome.storage.local.set({config:state})
+  if(desktopEnabled!==undefined || desktopPolicy!==undefined)
+    await chrome.storage.local.remove(['desktopEnabled','desktopPolicy'])
   await reconcile(state)
 }
 for (const event of [chrome.permissions.onRemoved,chrome.runtime.onInstalled,chrome.runtime.onStartup])
@@ -40,11 +54,6 @@ for (const event of [chrome.permissions.onRemoved,chrome.runtime.onInstalled,chr
 async function apply(msg) {
   const state = await get()
   const {command,site,tabId} = msg
-  if (command === 'desktop') {
-    await chrome.storage.local.set({desktopEnabled:msg.value===true})
-    await connectDesktop()
-    return {}
-  }
   if (command === 'pause') {
     state.paused = !!msg.value
   } else if (site && siteOf(site) === site) {
@@ -67,7 +76,7 @@ async function apply(msg) {
   if (command === 'remove') await chrome.permissions.remove({origins:[pattern(site)]})
   if (command === 'set' && !state.paused && Number.isInteger(tabId)) {
     try {
-      await chrome.scripting.executeScript({target:{tabId},files})
+      await chrome.scripting.executeScript({target:{tabId},files:scriptFiles(msg.motion)})
     } catch { return {reload:true} }
   }
   return {}
@@ -78,28 +87,3 @@ chrome.runtime.onMessage.addListener((msg,sender,reply) => {
     err=>reply({ok:false,message:err.message}))
   return true
 })
-
-// A native port keeps the service worker resident. Opt in only when live control is wanted.
-let connection
-async function connectDesktop(){
-  const {desktopEnabled}=await chrome.storage.local.get('desktopEnabled')
-  if(connection && desktopEnabled)return
-  if(connection){connection.disconnect();connection=null}
-  if(!desktopEnabled){
-    await chrome.storage.local.remove('desktopPolicy')
-    return
-  }
-  const port=connection=chrome.runtime.connectNative('app.feather.companion')
-  port.onMessage.addListener(msg=>{
-    if(connection===port && msg.version===1 && ['boost','balanced','paused'].includes(msg.policy))
-      chrome.storage.local.set({desktopPolicy:msg.policy})
-  })
-  port.onDisconnect.addListener(()=>{
-    void chrome.runtime.lastError
-    if(connection!==port)return
-    connection=null
-    chrome.storage.local.remove('desktopPolicy')
-  })
-  port.postMessage({type:'watch',version:1})
-}
-serialize(connectDesktop)

@@ -2,12 +2,12 @@
   if (globalThis.FeatherPage) { globalThis.FeatherPage.refresh(); return }
   const site=Feather.siteOf(location.href)
   if(!site || top!==self)return
-  let hidden=false,version=0,desktop,hold,guard
+  let hidden=false,version=0,hold,guard
   function stop(){
     guard?.abort()
     guard=null
     FeatherPolicy.stop()
-    FeatherMotion.stop()
+    globalThis.FeatherMotion?.stop()
   }
   function protect(reason){
     hold=reason
@@ -34,32 +34,31 @@
   async function refresh(){
     const seq=++version
     try {
-      const {config,desktopEnabled,desktopPolicy,independentBoost}=await chrome.storage.local.get(
-        ['config','desktopEnabled','desktopPolicy','independentBoost'])
+      const {config,independentBoost}=await chrome.storage.local.get(
+        ['config','independentBoost'])
       if(seq!==version)return
-      desktop=desktopEnabled?desktopPolicy:null
       const opts=config?.sites?.[site]
       if(!opts)hold=null
-      if(!opts||hidden||config.paused||desktop==='paused'||hold)return stop()
+      if(!opts||hidden||config.paused||hold)return stop()
       if(sensitive())return protect('protected')
       listen()
-      FeatherPolicy.setBoost(desktopEnabled?desktop==='boost':independentBoost===true)
+      FeatherPolicy.setBoost(independentBoost===true)
       FeatherPolicy.start(opts)
-      FeatherMotion.set(opts.motion===true)
+      globalThis.FeatherMotion?.set(opts.motion===true)
     }catch{if(seq===version)stop()}
   }
   globalThis.FeatherPage={refresh}
   chrome.storage.onChanged.addListener((changes,area)=>{
     if(area!=='local')return
-    if(changes.desktopPolicy || changes.desktopEnabled || changes.independentBoost)return refresh()
+    if(changes.independentBoost)return refresh()
     if(!changes.config)return
     const {oldValue:a,newValue:b}=changes.config
     if(a?.paused!==b?.paused || JSON.stringify(a?.sites?.[site])!==JSON.stringify(b?.sites?.[site]))refresh()
   })
   chrome.runtime.onMessage.addListener((msg,from,respond)=>{
     if(from.id!==chrome.runtime.id || !from.url?.startsWith(chrome.runtime.getURL('')))return
-    if(msg.command==='status')respond(desktop==='paused'?{reason:'desktop'}:hold?{reason:hold}:
-      {...FeatherPolicy.status(),motion:FeatherMotion.count()})
+    if(msg.command==='status')respond(hold?{reason:hold}:
+      {...FeatherPolicy.status(),motion:globalThis.FeatherMotion?.count()||0})
     if(msg.command==='pagePause' && msg.site===site && typeof msg.value==='boolean'){
       if(msg.value){protect('manual');respond(true);return}
       hold=null

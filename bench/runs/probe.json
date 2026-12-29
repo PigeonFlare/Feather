@@ -1,0 +1,5 @@
+{
+  "browser": "161.0.8219.4",
+  "control": "Performance.getMetrics passed",
+  "collection": "{\"code\":-32601,\"message\":\"'HeapProfiler.collectGarbage' wasn't found\"}"
+}

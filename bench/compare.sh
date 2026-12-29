@@ -11,18 +11,14 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 baseline=${FEATHER_RELEASE_DIR:-}
 if [[ -z "$baseline" ]]; then
-    git rev-parse --verify 'v0.1.0^{commit}' >/dev/null || {
-      echo 'Provide FEATHER_RELEASE_DIR pointing at an extracted release or use a checkout with the v0.1.0 tag.' >&2
+    git rev-parse --verify '1a95a5c^{commit}' >/dev/null || {
+      echo 'Provide FEATHER_RELEASE_DIR pointing at an extracted release or use a checkout with the 1a95a5c commit.' >&2
       exit 1
     }
-    git archive v0.1.0 extension | tar -x -C "$tmp"
+    git archive 1a95a5c extension | tar -x -C "$tmp"
     baseline="$tmp/extension"
 fi
 args=("$pairs" "$baseline")
-if [[ "$(uname -s)" == Darwin ]]; then
-    bash native/build-macos.sh "$tmp/mac"
-    args+=("$tmp/mac/Feather.app")
-fi
 node bench/product.cjs "${args[@]}" > "$tmp/results.json"
 dest="$out/run-$(date -u +%Y%m%dT%H%M%SZ)-$$.json"
 cp "$tmp/results.json" "$dest"

@@ -4,13 +4,13 @@ Feather gives Chrome two independent hints on a page the user has enabled. The d
 
 ## Default activation policy
 
-`page.js` reads only this host’s enabled options from local configuration before calling `policy.js`. The two main switches enable *eligibility*. The policy keeps the more expensive engine idle on ordinary text pages. A single ResizeObserver watches the main column (falling back to the body). In Balanced mode, after three visible width changes of at least two CSS pixels, each within 1.4 seconds of the last, it disconnects and asks the engine to evaluate rendering. Boost reacts after one such change instead. This focuses on a column changing width inside a fixed window. Resizing the whole window disarms the policy. No scroll handler or timer is needed for the width check. The observer stops after 64 callbacks even on noisy pages.
+`page.js` uses this host’s options from the local configuration before calling `policy.js`. The two main switches enable *eligibility*. The policy keeps the more expensive engine idle on ordinary text pages. A single ResizeObserver watches the main column (falling back to the body) and the first article or section. In Balanced mode, after two visible width changes of at least two CSS pixels within 350 ms, it disconnects and asks the engine to evaluate rendering. Boost reacts after one such change instead. This focuses on a column changing width inside a fixed window. Resizing the whole window disarms the policy. No scroll handler or timer is needed for the width check. The observer stops after 64 callbacks even on noisy pages.
 
-Media gets first consideration at document readiness or at user activation. A precheck looks for pending slots among the first 512 images and sandboxed frames. If the subsequent engine scan adds loading hints, it keeps those hints for the page instead of switching to layout optimization and restarting the downloads. Otherwise the layout observer may arm. Status `observing` means the page has not been restyled. The local Settings experiment exercises the raw rendering engine on purpose. See [paired measurements](../RESULTS.md) for the adaptive policy.
+Media gets first consideration at document readiness or at user activation. A precheck looks for pending slots among the first 512 images and sandboxed frames. If the subsequent engine scan adds loading hints, it keeps those hints for the page instead of switching to layout optimization and restarting the downloads. Otherwise the layout observer may arm. Status `observing` means the page has not been restyled. The local Settings experiment exercises the raw rendering engine on purpose. See [paired measurements](../PERFORMANCE.md) for the adaptive policy.
 
-When media is enabled and an ordinary main element has no child elements, a one-shot observer waits at most 2.5 seconds for a gallery to mount. It checks only the first batch for explicitly sized slots without source or loading hints and then disconnects. It never follows an infinite list. Chrome can still begin downloads before the hints apply.
+When media is enabled and an ordinary main element is empty or contains only a heading, a one-shot observer waits at most 2.5 seconds for a gallery to mount. It checks only the first batch for explicitly sized slots without source or loading hints and then disconnects. It never follows an infinite list. Chrome can still begin downloads before the hints apply.
 
-The third, experimental switch in `motion.js` is independent. It scans at most 256 currently active animations for infinite CSS paint loops on empty, noninteractive aria-hidden elements, excluding transforms and controls. IntersectionObserver pauses qualifying distant animations and restores phase as they approach within 800 CSS pixels. Page timing can still change. Do not enable on timing-sensitive or stateful pages. Reload after abrupt extension removal.
+The third, experimental switch in `motion.js` is independent. It scans at most 512 currently active animations for infinite CSS paint loops on empty, noninteractive aria-hidden elements, excluding transforms and controls. IntersectionObserver pauses qualifying distant animations and restores phase as they approach within 800 CSS pixels. Page timing can still change. Do not enable on timing-sensitive or stateful pages. Reload after abrupt extension removal.
 
 ## What to expect
 
@@ -48,10 +48,10 @@ The result contains `active`, `rendered`, `lazy` and `reason`. A waiting or runn
 
 With the same Playwright Core package and Chromium bundle as the benchmark, run `node --test tests/engine.cjs` from the project root. The test uses a temporary Chromium profile and intercepted fixture requests. It exercises the script directly. The benchmark also exercises a separate JavaScript world. Neither replaces a real extension release test.
 
-## Page safety in 0.3
+## Page safety
 
 A top-frame listener on approved documents backs out of rendering hints, lazy hints and held animations on focus in an input, select, textarea, editable element, textbox or combobox. The same protection applies to media play, picture-in-picture entry and fullscreen changes. Resume checks for active editing, playing media, picture-in-picture and fullscreen before starting up again. The guard uses event listeners and an explicit check on activation. It cannot see every activity inside other frames or closed shadow trees.
 
 A manual or automatic pause belongs to that document in the isolated world. Changing the global mode will not clear it. Reloading creates a new document. Removing a site or pausing globally still disables work. Rollback can start an image request when the lazy hint is removed. It cannot undo network activity, animation events or work that already ran. The site and global controls remain available.
 
-The independent Boost switch is local to the Chrome profile, off by default. A linked host determines the threshold instead. No new privileged extension permission is used.
+The independent Boost switch is local to the Chrome profile, off by default. No new privileged extension permission is used.

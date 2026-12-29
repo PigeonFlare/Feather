@@ -3,7 +3,6 @@ const el = id=>document.getElementById(id)
 const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
   protected:'Paused for editing, playback or fullscreen use. Resume when finished or reload.',
-  desktop:'Paused by the Mac app. Resume in Feather or disconnect Desktop control in Settings.',
   observing:'Watching the reading width. Waiting for repeated layout changes before skipping offscreen work.',
   waiting:'Waiting for the page to finish loading.',
   unsupported:'This document is outside the supported formats.',
@@ -22,7 +21,8 @@ function lock(value){
   for(const k of ['lazy','render','motion']) el(k).disabled=value || paused || !site
 }
 async function update(){
-  const config = await Feather.get()
+  const [config,{independentBoost}]=await Promise.all([Feather.get(),chrome.storage.local.get('independentBoost')])
+  el('snapshot').textContent=independentBoost?'Boost mode':'Balanced mode'
   paused = config.paused
   const opts = config.sites[site]
   grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
@@ -41,7 +41,7 @@ async function update(){
   else if(enabled) {
     const st=await chrome.tabs.sendMessage(tabId,{command:'status'},{frameId:0}).catch(()=>null)
     const held=st?.reason==='manual'||st?.reason==='protected'
-    el('pagePause').hidden=!st||st.reason==='desktop'
+    el('pagePause').hidden=!st
     el('pagePause').textContent=held?'Resume page':'Pause page'
     el('pagePause').dataset.held=String(held)
     title='Ready'
@@ -56,7 +56,7 @@ async function update(){
     } else if(st && reasons[st.reason]) {
       title=st.reason==='waiting'?'Checking':(st.reason==='observing'?'Adaptive':'Standing by')
       if(held)title='Paused'
-      note=reasons[st.reason]
+      note=st.reason==='observing'&&independentBoost?'Boost is ready for the next change in reading width.':reasons[st.reason]
     }
   }
   el('reason').textContent=note
@@ -102,10 +102,3 @@ async function init(){
 }
 lock(true)
 init().catch(e=>{el('reason').textContent=e.message})
-chrome.runtime.sendNativeMessage('app.feather.companion',{type:'snapshot',version:1})
-  .then(s=>{
-    if(!s?.ok || s.version!==1)throw new Error()
-    el('snapshot').textContent = s.pressure==='unknown' ? 'Companion connected' :
-      (s.platform==='macos'?'Memory':'Est. memory')+' pressure · '+s.pressure
-    if(s.lowPower) el('snapshot').textContent+=' · Low Power'
-  }).catch(()=>{el('snapshot').textContent='Extension only'})

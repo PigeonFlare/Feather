@@ -12,7 +12,7 @@ for(const [name,entries] of Object.entries(now.summary)){
     const prior=prev?.summary?.[name]?.[mode]
     const flags=[]
     const relative=(value,b)=>b? (pct(value,b)>0?'+':'')+pct(value,b).toFixed(1)+'%':'—'
-    if(prior && ['desktop','candidate'].includes(mode)){
+    if(prior && ['boost','candidate'].includes(mode)){
       if(m.fullThreadMs-prior.fullThreadMs>Math.max(5,.1*prior.fullThreadMs))flags.push('CPU')
       if(m.footprintMiB-prior.footprintMiB>Math.max(15,.05*prior.footprintMiB))flags.push('Memory')
       if(m.requested>prior.requested)flags.push('Images')

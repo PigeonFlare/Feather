@@ -66,10 +66,12 @@
       reason='active'
       const main=document.querySelector('main,[role="main"]')||document.body
       // One narrow second chance for a gallery mounted after DOMContentLoaded.
-      // Observe an empty main only. Never chase mutations in an interactive tree.
-      if(lazy && main.localName==='main' && !main.firstElementChild){
-        const slots=new MutationObserver(()=>{
-          if(signal.aborted || !main.firstElementChild)return
+      // Only inspect the first direct insertion in an empty main or after a heading.
+      // Ignore unrelated dynamic feeds and never watch their descendants.
+      if(lazy && main.localName==='main' && (!main.firstElementChild ||
+          (main.childElementCount===1 && main.firstElementChild.matches('h1,h2')))){
+        const slots=new MutationObserver(records=>{
+          if(signal.aborted || !records.some(r=>r.addedNodes.length))return
           slots.disconnect()
           clearTimeout(timeout)
           if(!main.isConnected || document.hidden || !main.querySelector(
@@ -84,25 +86,34 @@
         return
       }
       if(!render)return disconnect()
-      if(!main.querySelector('article,section,[role="article"]'))return disconnect()
+      const first=main.querySelector('article,section,[role="article"]')
+      if(!first)return disconnect()
       reason='observing'
-      let lastWidth, changes=0, lastAt=0, calls=0
-      watch=new ResizeObserver(([entry])=>{
-        if(signal.aborted || !entry)return
-        if(++calls>64 || !main.isConnected)return reset('dynamic')
-        const now=performance.now(), width=entry.contentRect.width
-        const moved=lastWidth!==undefined && Math.abs(lastWidth-width)>=2
-        lastWidth=width
+      // A sidebar can shrink the text column while the outer main stays fixed.
+      // Count a single resize per batch even when both targets move.
+      const widths=new WeakMap()
+      let changes=0,lastAt=0,calls=0
+      watch=new ResizeObserver(entries=>{
+        if(signal.aborted)return
+        if(++calls>64 || !main.isConnected || !first.isConnected)return reset('dynamic')
+        let moved=false
+        for(const entry of entries){
+          const width=entry.contentRect.width,prev=widths.get(entry.target)
+          widths.set(entry.target,width)
+          if(prev!==undefined && Math.min(prev,width)>=220 && Math.abs(prev-width)>=2)moved=true
+        }
+        const now=performance.now()
         if(!moved || document.hidden)return
-        changes=now-lastAt<=1400 ? changes+1 : 1
+        changes=now-lastAt<=350 ? changes+1 : 1
         lastAt=now
-        if(changes>=(accelerated?1:3)){
+        if(changes>=(accelerated?1:2)){
           disconnect()
           handed=true
           engine.start({render:true})
         }
       })
       watch.observe(main)
+      watch.observe(first)
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true,signal})
     else arm()

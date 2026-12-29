@@ -1,5 +1,5 @@
 // Real MV3 A/B across separate disposable profiles, no credentials or external pages.
-// node bench/product.cjs 5 /path/to/Feather-extension [optional path to built macOS app]
+// node bench/product.cjs 5 /path/to/Feather-extension
 'use strict'
 const {chromium}=require('playwright-core')
 const {fixture}=require('./fixtures.cjs')
@@ -14,21 +14,22 @@ const site='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhb
 const viewport={width:1280,height:800}
 const files={candidate:path.resolve(__dirname,'../extension')}
 if(process.argv[3]) files.release=path.resolve(process.argv[3])
-const modes=['stock',...(files.release?['release']:[]),'candidate']
+const modes=['stock',...(files.release?['release']:[]),'candidate','boost']
 const mac=process.platform==='darwin'
-if(process.argv[4]) {assert(mac);modes.push('desktop')}
 function digest(dir){
   return hash(fs.readdirSync(dir).filter(x=>x.endsWith('.js')||x==='manifest.json').sort().map(f=>f+':'+hash(fs.readFileSync(path.join(dir,f)))).join('\n'))
 }
-const fixtures=['read','resize','gallery','loaded','motion','forms','late']
+const fixtures=['read','resize','gallery','loaded','motion','forms','late','column','heading','loops']
 const items=process.env.FEATHER_CASES?.split(',')||fixtures
 assert(items.length>0 && items.every(x=>fixtures.includes(x)))
 
 function layout(name){
   if(name==='gallery'||name==='loaded')return fixture(name==='gallery'?'delayed':'static')
+  if(name==='column')return fixture('reader').replace('body.wide main{width:1020px}', 'main{width:1020px}article{width:860px}body.wide article{width:960px}')
+  if(name==='heading')return layout('late').replace('<main></main>','<main><h1>Photos</h1></main>')
   if(name==='late')return fixture('delayed').replace(/<main>[\s\S]*?<\/main>/,'<main></main>')
-  if(name==='motion')return '<!doctype html><style>main{padding-top:3200px}i{display:block;height:24px;background:linear-gradient(90deg,#369,#963);animation:pulse 2s linear infinite}@keyframes pulse{to{background-position:400px;color:#eee}}</style><h1>Updates</h1><main>'+
-    '<i aria-hidden="true"></i>'.repeat(160)+'</main>'
+  if(name==='motion'||name==='loops')return '<!doctype html><style>main{padding-top:3200px}i{display:block;height:24px;background:linear-gradient(90deg,#369,#963);animation:pulse 2s linear infinite}@keyframes pulse{to{background-position:400px;color:#eee}}</style><h1>Updates</h1><main>'+
+    '<i aria-hidden="true"></i>'.repeat(name==='loops'?360:160)+'</main>'
   if(name==='forms')return '<!doctype html><main role="application"><textarea></textarea><button onclick="this.textContent=\'Saved\'">Save</button><div contenteditable="true">Keep me</div></main>'
   return fixture('reader')
 }
@@ -62,14 +63,10 @@ async function serve(){
   return {server,base:site+':'+server.address().port}
 }
 const median=values=>{const x=values.slice().sort((a,b)=>a-b);return Number(((x[Math.floor((x.length-1)/2)]+x[Math.floor(x.length/2)])/2).toFixed(2))}
-async function footprint(session,profile){
+async function footprint(session){
   if(!mac)return {}
   const {processInfo}=await session.send('SystemInfo.getProcessInfo')
   const ids=processInfo.map(p=>p.id)
-  if(profile.host){
-    const helpers=execFileSync('pgrep',['-f',profile.host],{encoding:'utf8'}).trim().split(/\s+/).map(Number)
-    ids.push(...helpers)
-  }
   const raw=execFileSync(root+'/footprint',Array.from(new Set(ids)).map(String),{encoding:'utf8'})
   const [bytes,count]=raw.trim().split(' ').map(Number)
   assert(count>=2)
@@ -78,22 +75,12 @@ async function footprint(session,profile){
 async function setup(mode,base){
   const dir=fs.mkdtempSync(root+'/run-'), ext=dir+'/addon', profile=dir+'/chrome'
   const args=[]
-  let host
   if(mode!=='stock'){
     fs.cpSync(files[mode]||files.candidate,ext,{recursive:true})
     const manifest=JSON.parse(fs.readFileSync(ext+'/manifest.json'))
     manifest.host_permissions=[site+'/*'] // fixture only, no native permission dialog
     fs.writeFileSync(ext+'/manifest.json',JSON.stringify(manifest))
     args.push('--disable-extensions-except='+ext,'--load-extension='+ext)
-    if(mode==='desktop'){
-      host=dir+'/feather-host'
-      fs.copyFileSync(path.resolve(process.argv[4],'Contents/Resources/feather-host'),host)
-      fs.chmodSync(host,0o700)
-      fs.writeFileSync(dir+'/mode','boost')
-      const nm=profile+'/NativeMessagingHosts'
-      fs.mkdirSync(nm,{recursive:true})
-      fs.writeFileSync(nm+'/app.feather.companion.json',JSON.stringify({type:'stdio',name:'app.feather.companion',description:'Local measurement',path:host,allowed_origins:[id]}))
-    }
   }
   const c=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,viewport,args})
   try{
@@ -102,17 +89,14 @@ async function setup(mode,base){
       const worker=c.serviceWorkers()[0]||await c.waitForEvent('serviceworker',{timeout:5000})
       assert.equal(worker.url(),id+'worker.js')
       await first.goto(id+'settings.html')
+      if(mode==='boost')await first.evaluate(()=>chrome.storage.local.set({independentBoost:true}))
       await first.evaluate(site=>Feather.change('set',{site,render:true,lazy:true,motion:true}),site)
-      if(mode==='desktop'){
-        await first.evaluate(()=>Feather.change('desktop',{value:true}))
-        await first.waitForFunction(async()=> (await chrome.storage.local.get('desktopPolicy')).desktopPolicy==='boost',null,{timeout:4000})
-      }
     }
     await first.goto(base+'/forms')
     // Playwright persistent contexts still expose their Browser in current Chromium.
     const bs=await c.browser().newBrowserCDPSession()
     if(process.env.FEATHER_SETTLE)await first.waitForTimeout(Number(process.env.FEATHER_SETTLE))
-    return {c,first,bs,base,dir,host,mode}
+    return {c,first,bs,base,dir,mode}
   }catch(e){await c.close();throw e}
 }
 async function sample(env,name){
@@ -130,7 +114,7 @@ async function sample(env,name){
     const begin=await counters(cd)
     const metrics=await p.evaluate(async name=>{
       if(document.hidden||!document.hasFocus())throw Error('not foreground')
-      if(name==='late'){
+      if(name==='late'||name==='heading'){
         const main=document.querySelector('main')
         const fragment=document.createDocumentFragment()
         for(let i=0;i<56;i++){
@@ -144,7 +128,7 @@ async function sample(env,name){
         await new Promise(requestAnimationFrame)
       }
       const initial=document.body.scrollHeight
-      if(name==='gallery'||name==='late')document.querySelectorAll('img').forEach((im,i)=>im.src='/photo/'+i)
+      if(name==='gallery'||name==='late'||name==='heading')document.querySelectorAll('img').forEach((im,i)=>im.src='/photo/'+i)
       if(name==='forms'){
         document.querySelector('textarea').value='unsaved example'
         document.querySelector('button').click()
@@ -153,16 +137,16 @@ async function sample(env,name){
       for(let i=0;i<32;i++){
         await new Promise(requestAnimationFrame)
         const t=performance.now()
-        if(name==='resize')document.querySelector('button').click()
+        if(name==='resize'||name==='column')document.querySelector('button').click()
         if(name==='read')scrollTo(0,(i+1)*144)
         void document.body.offsetHeight
         times.push(performance.now()-t)
       }
       return {initial,final:document.body.scrollHeight,p95:times.sort((a,b)=>a-b)[30]}
     },name)
-    if(name==='gallery'||name==='loaded'||name==='late')await p.waitForFunction(()=>[...document.images].every(i=>i.loading==='lazy'||i.naturalWidth===1600))
+    if(name==='gallery'||name==='loaded'||name==='late'||name==='heading')await p.waitForFunction(()=>[...document.images].every(i=>i.loading==='lazy'||i.naturalWidth===1600))
     const end=await counters(cd)
-    const mem=await footprint(env.bs,env)
+    const mem=await footprint(env.bs)
     const state=await p.evaluate(()=>({
       blocks:document.querySelectorAll('article[style*="content-visibility"]').length,
       lazy:document.querySelectorAll('img[loading=lazy]').length,
@@ -178,9 +162,10 @@ async function sample(env,name){
     }
     if(env.mode!=='stock'&&name==='resize')assert(state.blocks>0)
     if(env.mode!=='stock'&&name==='gallery')assert(state.lazy>0)
-    if(['desktop','candidate'].includes(env.mode)&&name==='late')assert(state.lazy>0)
+    if(['boost','candidate'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
+    if(['boost','candidate'].includes(env.mode)&&name==='column')assert(state.blocks>0)
     const requested=images.size
-    if(name==='gallery'||name==='loaded'||name==='late'){
+    if(name==='gallery'||name==='loaded'||name==='late'||name==='heading'){
       await p.evaluate(()=>document.images[55].scrollIntoView())
       await p.waitForFunction(()=>document.images[55].naturalWidth===1600)
       await p.evaluate(()=>document.images[55].decode())
@@ -193,8 +178,8 @@ async function sample(env,name){
       })
       assert.equal(images.size,56)
     }
-    if(name==='motion'){
-      if(env.mode==='candidate'||env.mode==='desktop')assert.equal(state.paused,160)
+    if(name==='motion'||name==='loops'){
+      if(env.mode==='candidate'||env.mode==='boost')assert.equal(state.paused,name==='loops'?360:160)
       await p.evaluate(()=>document.querySelector('i').scrollIntoView())
       await p.waitForFunction(()=>document.querySelector('i').getAnimations()[0]?.playState==='running')
     }
@@ -202,7 +187,7 @@ async function sample(env,name){
     return {threadMs:duration(nav,end).threadCPUms,workMs:duration(begin,end).threadCPUms,
       fullThreadMs:+(end.ThreadTime*1000).toFixed(2),processMs:duration(nav,end).processCPUms,
       heapMiB:+(end.JSHeapUsedSize/1048576).toFixed(2),...mem,requested, ...state,p95:metrics.p95,
-      pixels:['read','resize','forms'].includes(name)?hash(await p.screenshot()):null}
+      pixels:['read','resize','forms','column'].includes(name)?hash(await p.screenshot()):null}
   }finally{await p.close()}
 }
 async function main(){

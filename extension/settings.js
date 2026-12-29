@@ -32,54 +32,65 @@ async function draw(){
     $('list').append(row)
   }
 }
-async function snapshot(){
-  $('refresh').disabled=true
-  $('facts').replaceChildren()
-  $('note').textContent=''
-  try{
-    const s=await chrome.runtime.sendNativeMessage('app.feather.companion',{type:'snapshot',version:1})
-    if(!s?.ok || s.version!==1)throw Error()
-    const add=(label,value)=>{
-      let d=node('div')
-      d.append(node('dt',label),node('dd',value))
-      $('facts').append(d)
-    }
-    $('link').disabled=s.platform!=='macos'
-    $('health').textContent='Companion connected. This snapshot was taken on request.'
-    if(s.memoryMiB>0)add('Installed memory',(s.memoryMiB/1024).toFixed(1)+' GiB')
-    if(s.pressure && s.pressure!=='unknown')add(s.platform==='macos'?'Memory pressure':'Est. memory pressure',s.pressure)
-    if(typeof s.lowPower==='boolean')add('Low power',s.lowPower?'On':'Off')
-    if(s.chromeRssMiB>0){
-      add('Chrome RSS',s.chromeRssMiB+' MiB')
-      $('note').textContent='Resident memory summed across Chrome processes may count shared pages more than once. It cannot measure savings for this tab.'
-    }
-  }catch{
-    $('link').disabled=!$('link').checked
-    $('health').textContent='Extension only. Page optimizations work independently. Install or repair the optional desktop companion for system readings.'
-  }finally{$('refresh').disabled=false}
-}
-$('refresh').onclick=snapshot
-chrome.storage.onChanged.addListener(draw)
-draw()
-snapshot()
 
-async function displayConnection(){
-  const {desktopPolicy,desktopEnabled,independentBoost}=await chrome.storage.local.get(['desktopPolicy','desktopEnabled','independentBoost'])
+async function profile(){
+  const {independentBoost}=await chrome.storage.local.get('independentBoost')
   $('boost').checked=!!independentBoost
-  $('boost').disabled=!!desktopEnabled
-  $('link').checked=!!desktopEnabled
-  $('connection').textContent=!desktopEnabled?(independentBoost?'Extension · Boost':'Extension · Balanced'):
-    desktopPolicy?'Connected · '+desktopPolicy+'. Desktop controls cannot enable new sites.':
-    'Waiting for the Mac helper. After installation or repair, switch this link off and back on.'
 }
 $('boost').onchange=async()=>{
   try{await chrome.storage.local.set({independentBoost:$('boost').checked})}
   catch(e){$('error').hidden=false;$('error').textContent=e.message}
-  await displayConnection()
+  await profile()
 }
-$('link').onchange=async()=>{
-  await request('desktop',{value:$('link').checked})
-  await displayConnection()
+chrome.storage.onChanged.addListener((changes,area)=>{
+  if(area!=='local')return
+  if(changes.config)draw()
+  if(changes.independentBoost)profile()
+})
+draw()
+profile()
+
+// Process the selected file in a short-lived worker, away from the settings UI.
+let reader
+function resetProfile(){
+  reader?.terminate()
+  reader=null
+  $('recording').value=''
+  $('clear').hidden=true
+  $('analysis').replaceChildren()
 }
-chrome.storage.onChanged.addListener(displayConnection)
-displayConnection()
+$('clear').onclick=resetProfile
+$('recording').onchange=()=>{
+  const file=$('recording').files[0]
+  resetProfile()
+  if(!file)return
+  const output=$('analysis')
+  $('clear').hidden=false
+  if(file.size>32*1024*1024){
+    output.textContent='Choose an uncompressed file up to 32 MiB.'
+    return
+  }
+  const job=reader=new Worker('profile.js')
+  output.textContent='Reading samples locally…'
+  const finish=result=>{
+    if(job!==reader)return
+    job.terminate()
+    reader=null
+    if(!result?.total){
+      output.textContent='No usable CPU samples. Choose a Chrome CPU profile or Performance JSON trace.'
+      return
+    }
+    const {total,top}=result
+    output.replaceChildren()
+    for(const [id,count] of top){
+      const row=node('div')
+      row.className='row'
+      row.append(node('b',id===chrome.runtime.id?'Feather':id),node('strong',(100*count/total).toFixed(1)+'%'))
+      output.append(row)
+    }
+    output.append(node('p',top.length?'Direct share of '+total+' samples, including any idle samples. Match IDs in chrome://extensions in Developer mode. Compare the same task with one optional extension off.':'No direct extension samples among '+total+' samples. Unattributed work may still exist.'))
+  }
+  job.onmessage=e=>finish(e.data)
+  job.onerror=()=>finish(null)
+  job.postMessage(file)
+}

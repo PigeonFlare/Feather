@@ -2,12 +2,15 @@
 // on empty aria-hidden decorations can qualify. Never touch a site's timers.
 (() => {
   if (globalThis.FeatherMotion) return
-  const held = new Map()
+  // A detached offscreen decoration may never intersect again. Never retain its
+  // subtree through a strong target or animation reference.
+  const records=new WeakMap(), held=new Set()
   let token, observer
   function release(el) {
-    const saved=held.get(el)
+    const saved=records.get(el)
     if (!saved) return
-    held.delete(el)
+    records.delete(el)
+    held.delete(saved.ref)
     const a=saved.animation
     if (a.playState!=='paused' || a.effect?.target!==el || !el.isConnected ||
         getComputedStyle(el).animationPlayState!=='running' || (!a.pending && a.currentTime!==saved.time)) return
@@ -21,7 +24,8 @@
     token=null
     observer?.disconnect()
     observer=null
-    for(const el of held.keys())release(el)
+    for(const ref of held)release(ref.deref())
+    held.clear()
   }
   function safe(el){
     return el.isConnected && el.childNodes.length===0 && el.matches('i[aria-hidden=true],span[aria-hidden=true],div[aria-hidden=true]') &&
@@ -32,7 +36,7 @@
     if(!document.body || document.designMode==='on'|| document.querySelector('[role="application"],[contenteditable],dialog[open]'))return
     if(!document.querySelector('i[aria-hidden=true],span[aria-hidden=true],div[aria-hidden=true]'))return
     const animations=document.getAnimations()
-    if(!animations.length || animations.length>256)return
+    if(!animations.length || animations.length>512)return
     const candidates=new WeakMap()
     // One list is sufficient. Re-reading getAnimations for each element
     // forces repeated style synchronization on busy pages.
@@ -61,11 +65,12 @@
         const a=candidates.get(e)
         if(!a)continue
         if(isIntersecting){release(e);continue}
-        if(!held.has(e) && a.playState==='running' && a.startTime!=null && a.effect?.target===e && safe(e)){
-          const record={animation:a,origin:a.startTime,time:a.currentTime}
-          held.set(e,record)
+        if(!records.has(e) && a.playState==='running' && a.startTime!=null && a.effect?.target===e && safe(e)){
+          const record={ref:new WeakRef(e),animation:a,origin:a.startTime,time:a.currentTime}
+          held.add(record.ref)
+          records.set(e,record)
           a.pause()
-          a.ready.then(()=>{record.time=a.currentTime}).catch(()=>{if(held.get(e)===record)held.delete(e)})
+          a.ready.then(()=>{record.time=a.currentTime}).catch(()=>{if(records.get(e)===record){records.delete(e);held.delete(record.ref)}})
         }
       }
     },{rootMargin:'800px'})
@@ -81,5 +86,13 @@
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true,signal})
     else arm()
   }
-  globalThis.FeatherMotion={set,stop,count:()=>held.size}
+  function count(){
+    for(const ref of held){
+      const el=ref.deref()
+      if(!el)held.delete(ref)
+      else if(!el.isConnected){release(el);observer?.unobserve(el)}
+    }
+    return held.size
+  }
+  globalThis.FeatherMotion=Object.freeze({set,stop,count})
 })()

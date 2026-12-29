@@ -168,6 +168,7 @@
     const target = document.querySelector(':target');
     let examined = 0;
     for (let i = 0, el; i < MAX_NODES && (el = walker.nextNode()); i++) {
+      if ((!render || candidates.length === MAX_BLOCKS) && (!lazy || resources.length === MAX_MEDIA)) break;
       const block = render && candidates.length < MAX_BLOCKS &&
         (el.localName === 'article' || el.localName === 'section' || el.getAttribute('role') === 'article');
       const resource = lazy && resources.length < MAX_MEDIA && (el.localName === 'img' || el.localName === 'iframe') && eligibleResource(el);

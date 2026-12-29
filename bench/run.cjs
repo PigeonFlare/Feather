@@ -11,7 +11,7 @@ const {startServer} = require('./fixtures.cjs');
 const source = fs.readFileSync(path.resolve(__dirname,'../extension/engine.js'), 'utf8');
 const adaptive = process.argv.includes('--adaptive');
 const policy = fs.readFileSync(path.resolve(__dirname,'../extension/policy.js'), 'utf8');
-const pairs = Number(process.argv[2] || '6');
+const pairs = Number((require.main === module && process.argv[2]) || '6');
 assert(Number.isInteger(pairs) && pairs > 0 && pairs <= 100);
 const viewport = {width: 1280, height: 800};
 const hash = data => createHash('sha256').update(data).digest('hex');

@@ -1,0 +1,77 @@
+{
+  "delayMs": 12,
+  "rows": [
+    {
+      "unused": {
+        "returnMs": 36.35,
+        "gcMs": 0
+      },
+      "unusedGC": {
+        "returnMs": 33.97,
+        "gcMs": 11.23
+      },
+      "live": {
+        "returnMs": 38.46,
+        "gcMs": 0
+      },
+      "liveGC": {
+        "returnMs": 49.01,
+        "gcMs": 58.38
+      }
+    },
+    {
+      "unusedGC": {
+        "returnMs": 40.42,
+        "gcMs": 9.11
+      },
+      "live": {
+        "returnMs": 55.21,
+        "gcMs": 0
+      },
+      "liveGC": {
+        "returnMs": 62.6,
+        "gcMs": 61.72
+      },
+      "unused": {
+        "returnMs": 37.21,
+        "gcMs": 0
+      }
+    },
+    {
+      "live": {
+        "returnMs": 34.24,
+        "gcMs": 0
+      },
+      "liveGC": {
+        "returnMs": 61.2,
+        "gcMs": 67.62
+      },
+      "unused": {
+        "returnMs": 37.71,
+        "gcMs": 0
+      },
+      "unusedGC": {
+        "returnMs": 54.78,
+        "gcMs": 34.63
+      }
+    },
+    {
+      "liveGC": {
+        "returnMs": 63.41,
+        "gcMs": 63.96
+      },
+      "unused": {
+        "returnMs": 39.93,
+        "gcMs": 0
+      },
+      "unusedGC": {
+        "returnMs": 40.03,
+        "gcMs": 9.29
+      },
+      "live": {
+        "returnMs": 33.08,
+        "gcMs": 0
+      }
+    }
+  ]
+}

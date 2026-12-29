@@ -1,0 +1,121 @@
+{
+  "browser": "161.0.8219.4",
+  "ubol": "2026.1228.1533",
+  "feather": "0.4.0",
+  "rows": [
+    {
+      "stock": {
+        "cpuMs": 632.973,
+        "footprintMiB": 552.04,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "maximum": {
+        "cpuMs": 623.107,
+        "footprintMiB": 544.62,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "ubol": {
+        "cpuMs": 628.707,
+        "footprintMiB": 638.93,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "both": {
+        "cpuMs": 623.922,
+        "footprintMiB": 644.53,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "feather": {
+        "cpuMs": 131.68,
+        "footprintMiB": 476.85,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      },
+      "all": {
+        "cpuMs": 123.835,
+        "footprintMiB": 595.78,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      }
+    },
+    {
+      "ubol": {
+        "cpuMs": 624.598,
+        "footprintMiB": 652.34,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "both": {
+        "cpuMs": 627.039,
+        "footprintMiB": 648.67,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "feather": {
+        "cpuMs": 105.486,
+        "footprintMiB": 482.18,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      },
+      "all": {
+        "cpuMs": 123.33,
+        "footprintMiB": 589.48,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      },
+      "stock": {
+        "cpuMs": 625.035,
+        "footprintMiB": 540.87,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "maximum": {
+        "cpuMs": 625.326,
+        "footprintMiB": 543.29,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      }
+    },
+    {
+      "feather": {
+        "cpuMs": 105.66,
+        "footprintMiB": 481.49,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      },
+      "all": {
+        "cpuMs": 114.77,
+        "footprintMiB": 591.15,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 117
+      },
+      "stock": {
+        "cpuMs": 628.104,
+        "footprintMiB": 539.49,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "maximum": {
+        "cpuMs": 630.67,
+        "footprintMiB": 540.23,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "ubol": {
+        "cpuMs": 634.5,
+        "footprintMiB": 647.73,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      },
+      "both": {
+        "cpuMs": 619.669,
+        "footprintMiB": 649.01,
+        "pixels": "7c231defd13b46d1347621d2dceb4c168e90d3319499259be3553d53aebeabaa",
+        "blocks": 0
+      }
+    }
+  ]
+}

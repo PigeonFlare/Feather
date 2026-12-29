@@ -27,7 +27,24 @@ async function main(){
     page.on('pageerror',e=>errors.push(e.message))
     await page.goto(expected+'settings.html')
     assert.deepEqual(await w.evaluate(async()=>(await chrome.permissions.getAll()).origins),[])
-    await page.waitForFunction(()=>!document.getElementById('refresh').disabled)
+    await page.waitForSelector('#recording')
+    const addon='ab'.repeat(16)
+    const upload=async input=>page.locator('#recording').setInputFiles({
+      name:'cpu.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(input))})
+    const nodes=[{id:1,callFrame:{url:'chrome-extension://'+addon+'/sensitive'}},
+      {id:2,callFrame:{url:'https://sensitive.invalid'}}]
+    await upload({nodes,samples:[1,2,2,1]})
+    await page.getByText('50.0%').waitFor()
+    assert(!(await page.locator('#analysis').innerText()).includes('sensitive'))
+    const part=(pid,id,cpuProfile)=>({name:'ProfileChunk',pid,id,args:{data:{cpuProfile}}})
+    await upload({traceEvents:[part(1,'x',{nodes}),part(1,'x',{samples:[1]}),
+      part(2,'x',{samples:[1]}),part(1,'y',{samples:[1]})]})
+    await page.getByText('33.3%').waitFor()
+    await upload({sensitive:'invalid'})
+    await page.getByText(/No usable CPU samples/).waitFor()
+    await page.click('#clear')
+    assert.equal(await page.locator('#analysis').innerText(),'')
+    console.log('PASS offline profile worker, direct counts, chunk isolation, invalid input and clear')
     if(artifacts)await page.screenshot({path:path.join(artifacts,'settings.png'),fullPage:true})
     await page.click('a[href="sample.html"]')
     await page.click('#run')
@@ -85,6 +102,14 @@ async function main(){
     let config=(await state()).config
     if(!config?.sites?.[sc])throw Error('Popup failed to enable. '+await read())
     if(!config.sites[sc].render){await click('render');await ready()}
+    const scripts=async()=>worker.evaluate(()=>chrome.scripting.getRegisteredContentScripts())
+    assert(!(await scripts())[0].js.includes('motion.js'))
+    await click('motion')
+    await ready()
+    assert((await scripts())[0].js.includes('motion.js'))
+    await click('motion')
+    await ready()
+    assert(!(await scripts())[0].js.includes('motion.js'))
     await trigger()
     assert.match(await read(),/Turn off/)
     await click('pagePause')

@@ -17,6 +17,7 @@ const reasons = {
 let site, section, tabId, enabled, paused, grantedBefore = false, busy = true
 function lock(value){
   busy=value
+  el('only').disabled=value
   el('skip').disabled=value
   el('filter').disabled=value
   el('pause').disabled=value
@@ -34,7 +35,10 @@ async function update(){
   for(const k of switches) el(k).checked = opts ? !!opts[k] : k==='lazy'
   el('pause').textContent = paused ? 'Resume all' : 'Pause all'
   el('site').textContent = site ? new URL(site).hostname : 'Protected page'
-  el('options').hidden = !site
+  const outside=opts?.only && opts.only!==section
+  el('options').hidden = !site || !!outside
+  el('only').hidden = !section || enabled || paused
+  el('only').textContent = 'Enable only on '+section+' and its subpages'
   el('toggle').hidden = !site || paused
   el('toggle').textContent = enabled ? 'Turn off for this site' : 'Enable on this site'
   el('counts').hidden=true
@@ -65,13 +69,14 @@ async function update(){
   }
   if(opts?.reviewRender && !paused)note='Offscreen rendering was reset for compatibility. Review its warning before enabling it again.'
   if(opts?.early && !paused)note+=' Prerender limits apply on reload, independently of page pause.'
-  const skipped=opts?.skip?.includes(section)
-  el('skip').hidden=!enabled || !section || paused
+  if(opts?.only && !paused)note+=' Only '+opts.only+' and its subpages are enabled.'
+  const skipped=outside || opts?.skip?.includes(section)
+  el('skip').hidden=!!opts?.only || !enabled || !section || paused
   el('skip').textContent=(skipped?'Restore Feather on ':'Always skip ')+section
   el('skip').dataset.skip=String(!skipped)
   if(skipped&&!paused){
     title='Skipped'
-    note='Chrome handles this section and its subpages. Reload after restoring.'
+    note=outside?'Only '+opts.only+' and its subpages are enabled. Chrome handles this page.':'Chrome handles this section and its subpages. Reload after restoring.'
     el('pagePause').hidden=true
     el('counts').hidden=true
   }
@@ -92,17 +97,21 @@ async function commit(operation){
   catch(e){ el('error').textContent=e.message;el('error').hidden=false }
   finally { await update() }
 }
-function save(){
+function save(only){
   const choices=Object.fromEntries(switches.map(k=>[k,el(k).checked]))
-  return Feather.change('set',{site,tabId,...choices})
+  return Feather.change('set',{site,tabId,only,...choices})
 }
-el('toggle').onclick=()=>commit(async()=>{
+function toggle(only){return commit(async()=>{
   if(enabled) return Feather.change('remove',{site})
   if(!selected()) throw new Error('Select at least one option.')
   const granted=grantedBefore || await chrome.permissions.request({origins:[Feather.pattern(site)]})
   if(!granted) throw new Error('Site access was declined. Nothing changed.')
-  return save()
-})
+  return save(only)
+})}
+el('toggle').onclick=()=>toggle()
+el('only').onclick=()=>{
+  if(section && !enabled && confirm('Save '+section+' locally and enable only this section on '+site+'? Chrome grants access for the host. This clears overlapping ad filters.'))toggle(section)
+}
 for(const k of switches) el(k).onchange=()=>{
   if(enabled) commit(()=> (!selected()) ?
     Feather.change('remove',{site}) : save())

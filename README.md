@@ -28,6 +28,10 @@ This is an unpacked preview. No Chrome Web Store approval is implied. For an exi
 | Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |
 | Editors, interactive grids, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
 
+**Enable only the part of a site that benefits**
+
+When first enabling a site, choose **Enable only on /photos and its subpages** if the gallery is under `/photos`. The path shown depends on the current URL. Chrome still grants host access. Feather saves only that top-level section name and registers scripts for that section, its query variants and descendants. Other sections avoid the cost of loading Feather. Ad filtering is unavailable with this restriction. To change scope, turn the site off and enable it again. Reload when moving between sections inside a single-page app.
+
 **Where Chrome takes over**
 
 Sites start off. On enabled hosts, the image, rendering and animation options check for eligible content at document end and exits early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.

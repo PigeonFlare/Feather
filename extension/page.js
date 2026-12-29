@@ -46,7 +46,8 @@
       if(seq!==version)return
       const opts=config?.sites?.[site]
       if(!opts)hold=null
-      if(!opts||opts.skip?.includes(Feather.section(location.href))||hidden||config.paused||(desktopEnabled&&desktopPolicy==='paused')||hold)return stop()
+      const section=Feather.section(location.href)
+      if(!opts||(opts.only && section!==opts.only)||opts.skip?.includes(section)||hidden||config.paused||(desktopEnabled&&desktopPolicy==='paused')||hold)return stop()
       if(sensitive())return protect('protected')
       listen()
       globalThis.FeatherPolicy?.setBoost(independentBoost===true)

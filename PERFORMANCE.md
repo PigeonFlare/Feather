@@ -2,7 +2,23 @@
 
 **Choose by workload.** Image hints helped delayed galleries. Two opt-in features reduced work during repeated changes to a reading column and during continuous offscreen animation. Neither result applies to ordinary browsing. The new prerender limit saved substantial memory in a deliberate stress test at the expense of the next navigation.
 
+## Final iteration on mixed sites
+
+The [section-only experiment](bench/runs/scope-0.6.0.json) compared five rotations of two pages on one host. The final build enabled images either site-wide or only for `/gallery`. Chrome created a Feather execution context on every selected gallery and on zero of five off-section resize pages in the restricted arm.
+
+| Task | Stock | Site-wide images | Gallery only |
+|---|---:|---:|---:|
+| Gallery renderer CPU, ms | 52.40 | 39.08 | 39.97 |
+| Gallery renderer memory, MiB | 113.21 | 72.83 | 72.89 |
+| Initial images requested | 56 | 5 | 5 |
+| Other section resize CPU, ms | 668.47 | 680.74 | 670.00 |
+| Other section resize memory, MiB | 168.83 | 211.94 | 169.10 |
+
+Section-only registration preserved the gallery benefit and avoided the large median memory penalty on the other page. One site-wide sample was near stock. Differences of a fraction of a MiB are inconclusive. Scope is an explicit user choice. This test does not predict how often the pattern occurs on real sites.
+
 ## Installed extension
+
+The remaining version 0.6 experiments used [the preceding revision](https://github.com/PigeonFlare/Feather/commit/dec2d3a) before adding section-only enrollment. The JSON records the corresponding executable source digests where applicable.
 
 The [four-way comparison](bench/runs/controls-0.6.0.json) used Chrome for Testing 161.0.8219.4 on Apple silicon. Each of 120 trials used a fresh browser profile. Values below are medians of three rotations. CPU is renderer main-thread time in ms and RAM is summed renderer physical footprint in MiB. Inert means installed and never enabled. Defaults enables image hints. Opt-in adds experimental rendering in Balanced mode and motion. The early prerender and ad options were off throughout. See [methods and commands](docs/bench.md).
 

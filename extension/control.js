@@ -15,23 +15,23 @@ async function reconcile(state) {
   // Let Chrome match hosts directly, without waking a worker on each navigation.
   const groups={feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],feather_early:[]}
   if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
-    groups[groupFor(opts)]?.push(pattern(site))
-    if(opts.early)groups.feather_early.push(pattern(site))
+    groups[groupFor(opts)]?.push(site)
+    if(opts.early)groups.feather_early.push(site)
   }
   const prior=await chrome.scripting.getRegisteredContentScripts({ids:Object.keys(groups)})
-  for(const [id,matches] of Object.entries(groups)){
+  for(const [id,sites] of Object.entries(groups)){
     const prev=prior.find(script=>script.id===id)
-    if(!matches.length){
+    if(!sites.length){
       if(prev)await chrome.scripting.unregisterContentScripts({ids:[id]})
       continue
     }
-    const excludeMatches=[]
-    for(const pattern of matches){
-      const site=pattern.slice(0,-2)
-      for(const section of state.sites[site].skip||[]){
-        const prefix=site+section
-        excludeMatches.push(prefix,prefix+'?*',prefix+'/*')
-      }
+    const matches=[],excludeMatches=[]
+    for(const site of sites){
+      const {only,skip}=state.sites[site]
+      const paths=section=>[site+section,site+section+'?*',site+section+'/*']
+      if(only)matches.push(...paths(only))
+      else matches.push(pattern(site))
+      for(const section of skip||[])excludeMatches.push(...paths(section))
     }
     const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id),runAt:id==='feather_early'?'document_start':'document_end',persistAcrossSessions:true}
     if(!prev)await chrome.scripting.registerContentScripts([script])
@@ -79,7 +79,7 @@ async function apply(msg) {
       await FeatherFilter.clear({site})
       delete state.sites[site]
     }
-    else if(command==='skip' && state.sites[site]){
+    else if(command==='skip' && state.sites[site] && !state.sites[site].only){
       const {section,value}=msg
       const tab=await chrome.tabs.get(tabId)
       if(!section || siteOf(tab.url)!==site || Feather.section(tab.url)!==section)
@@ -93,8 +93,15 @@ async function apply(msg) {
     }
     else if (command === 'set' && (msg.render === true || msg.lazy === true || msg.motion === true || msg.early === true)) {
       if (!await allowed(site)) throw new Error('Chrome needs permission for this site.')
-      if (tabId != null && siteOf((await chrome.tabs.get(tabId)).url) !== site)
-        throw new Error('The page changed. Reopen Feather to try again.')
+      const tab=tabId==null?null:await chrome.tabs.get(tabId)
+      if (tab && siteOf(tab.url)!==site) throw new Error('The page changed. Reopen Feather to try again.')
+      const existing=state.sites[site]
+      if(msg.only){
+        if(existing || !tab || Feather.section(tab.url)!==msg.only)throw Error('Page changed. Reopen Feather.')
+        await FeatherFilter.clear({site})
+        state.sites[site]={only:msg.only}
+      }
+      if(existing?.only && tab && Feather.section(tab.url)!==existing.only)throw Error('Open the selected section first.')
       state.sites[site] = {...state.sites[site],render:msg.render === true,renderOptIn:msg.render === true,
         lazy:msg.lazy === true,motion:msg.motion === true,early:msg.early === true}
       delete state.sites[site].reviewRender

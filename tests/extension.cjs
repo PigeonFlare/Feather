@@ -97,6 +97,7 @@ async function main(){
     const ready=()=>controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('pause')?.matches(':enabled'),null,{timeout:5000})
     const state=async()=>controller.evaluate(()=>chrome.storage.local.get('config'))
     assert.match(await read(),/127.0.0.1/)
+    assert.match(await read(),/Enable only on \/reader/)
     await click('toggle')
     await ready()
     const sc='http://127.0.0.1'

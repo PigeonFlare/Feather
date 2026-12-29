@@ -20,7 +20,7 @@ globalThis.FeatherFilter=(()=>{
     const domain=new URL(site).hostname
     return Object.entries(state.sites).some(([s,opts])=>{
       const host=new URL(s).hostname
-      return opts.skip?.length && (host===domain || host.endsWith('.'+domain))
+      return (opts.only || opts.skip?.length) && (host===domain || host.endsWith('.'+domain))
     })
   }
   // Session rules survive tab closure. Clean them only during a user action.

@@ -163,6 +163,40 @@ async function main(){
     assert(await control.evaluate(async()=>(await Feather.get()).paused))
     await blocks().waitFor({state:'detached'})
     console.log('PASS simultaneous edits, section bypass, restart, restoration and legacy pause')
+    // The disposable manifest makes loopback mandatory. Chrome must refuse
+    // the final permission release, after settings and scripts are removed.
+    const removeFixture=async()=>{
+      await assert.rejects(control.evaluate(site=>Feather.change('remove',{site}),site),/cannot remove required permissions/i)
+      assert.equal(await control.evaluate(async site=>(await Feather.get()).sites[site],site),undefined)
+    }
+    await removeFixture()
+    await control.evaluate(()=>Feather.change('pause',{value:false}))
+    await page.goto(base+'/photos/private-id?q=private#fragment')
+    const only=async section=>control.evaluate(([site,tabId,only])=>
+      Feather.change('set',{site,tabId,only,render:true,early:true}),[site,await tabId(),section])
+    await assert.rejects(only('/wrong'),/Page changed/)
+    await only('/photos')
+    const scoped=await control.evaluate(async site=>{
+      const state=await Feather.get()
+      return {config:state.sites[site],overlap:!!FeatherFilter.overlaps(state,site)}
+    },site)
+    assert.equal(scoped.config.only,'/photos')
+    assert(scoped.overlap)
+    assert.doesNotMatch(JSON.stringify(scoped),/private|fragment/)
+    for(const path of ['/photos','/photos?x=1','/photos/nested']){
+      await page.goto(base+path)
+      await trigger()
+      await blocks().waitFor({state:'attached'})
+    }
+    for(const path of ['/photo','/photoshop','/edit/photos','/?x=/photos']){
+      await page.goto(base+path)
+      assert.equal(await hasController(),false,path)
+    }
+    await rules('/photos/rules',true)
+    await rules('/photoshop/rules',false)
+    await removeFixture()
+    await rules('/photos/rules',false)
+    console.log('PASS section-only registration, exact boundaries, filter isolation and removal')
   }finally{
     if(c)await c.close()
     server.close()

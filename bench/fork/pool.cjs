@@ -85,7 +85,7 @@ async function trial(roundIndex,arm){
   const first='http://127.0.0.1:'+port+'/article/0'
   // Give the first page a command-line launch. Do not enumerate targets
   // until the process allocator has made all five decisions.
-  const b=start(direct?[...flags[arm],first]:flags[arm],!stress)
+  const b=start(flags[arm],!stress,null,direct?first:'about:blank')
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product

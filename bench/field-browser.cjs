@@ -46,12 +46,12 @@ async function configure(profile,dirs,addon,blocker,sites,verify=false){
   }finally{await c.close()}
 }
 
-function connect(profile,dirs,visible=false,executable=chromium.executablePath()){
+function connect(profile,dirs,visible=false,executable=chromium.executablePath(),initial='about:blank'){
   if(visible)assert(process.env.FEATHER_VISIBLE==='1')
   const b=spawn(executable,['--user-data-dir='+profile,'--remote-debugging-pipe',
     ...(visible?[]:['--headless']),'--mute-audio','--no-first-run','--no-default-browser-check','--disable-sync',
     '--disable-background-networking','--disable-component-update','--window-size=1280,800',
-    ...dirs,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']})
+    ...dirs,initial],{stdio:['ignore','ignore','ignore','pipe','pipe']})
   const pending=new Map(),worlds=new Map()
   let serial=0,buf=''
   b.stdio[4].setEncoding('utf8')

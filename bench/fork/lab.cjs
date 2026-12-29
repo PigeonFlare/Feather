@@ -12,10 +12,10 @@ function lab(tmp,exe,online=false){
   if(online)assert(process.env.FEATHER_PUBLIC==='1')
   assert(process.platform==='darwin'&&path.isAbsolute(exe)&&fs.statSync(exe).isFile())
   execFileSync('clang',['-O2',path.join(__dirname,'../footprint.c'),'-o',tmp+'/meter'])
-  return (flags=[],visible=false,seed=null)=>{
+  return (flags=[],visible=false,seed=null,initial='about:blank')=>{
     const profile=fs.mkdtempSync(tmp+'/profile-')
     if(seed)fs.cpSync(seed,profile,{recursive:true})
-    const b=connect(profile,['--use-mock-keychain',...(online?[]:[offline,'--no-proxy-server']),'--lang=en-US',...flags],visible,exe)
+    const b=connect(profile,['--use-mock-keychain',...(online?[]:[offline,'--no-proxy-server']),'--lang=en-US',...flags],visible,exe,initial)
     const pidMap=new Map(),cpu=cpuTracker()
     async function sample(){
       for(let i=0;i<5;i++){

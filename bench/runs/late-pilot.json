@@ -1,0 +1,227 @@
+{
+  "source": {
+    "candidate": "de3d2ae7c9edfc5c20f8c49f65ad9fbffdb827787799ae216ba145933a37d018",
+    "release": "780a81df16167a7a1c63ef44da5579c30007a95f76bd25c1e72b468d00ea8c51"
+  },
+  "settleMs": 0,
+  "repeats": 2,
+  "platform": "darwin",
+  "arch": "arm64",
+  "browser": "161.0.8219.4",
+  "modes": [
+    "stock",
+    "release",
+    "candidate",
+    "desktop"
+  ],
+  "rows": [
+    {
+      "stock": {
+        "late": {
+          "threadMs": 47.509,
+          "workMs": 45.125,
+          "fullThreadMs": 56.32,
+          "processMs": 112.357,
+          "heapMiB": 1.36,
+          "footprintMiB": 496.15,
+          "processes": 8,
+          "requested": 56,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "release": {
+        "late": {
+          "threadMs": 42.845,
+          "workMs": 39.982,
+          "fullThreadMs": 54.13,
+          "processMs": 104.393,
+          "heapMiB": 1.68,
+          "footprintMiB": 520.15,
+          "processes": 9,
+          "requested": 56,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "candidate": {
+        "late": {
+          "threadMs": 29.491,
+          "workMs": 27.382,
+          "fullThreadMs": 41.2,
+          "processMs": 72.66,
+          "heapMiB": 1.75,
+          "footprintMiB": 480.6,
+          "processes": 9,
+          "requested": 7,
+          "blocks": 0,
+          "lazy": 49,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "desktop": {
+        "late": {
+          "threadMs": 26.539,
+          "workMs": 22.609,
+          "fullThreadMs": 37.45,
+          "processMs": 69.726,
+          "heapMiB": 1.75,
+          "footprintMiB": 486,
+          "processes": 10,
+          "requested": 7,
+          "blocks": 0,
+          "lazy": 49,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      }
+    },
+    {
+      "release": {
+        "late": {
+          "threadMs": 43.849,
+          "workMs": 41.65,
+          "fullThreadMs": 55.57,
+          "processMs": 105.867,
+          "heapMiB": 1.68,
+          "footprintMiB": 512.2,
+          "processes": 9,
+          "requested": 56,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "candidate": {
+        "late": {
+          "threadMs": 30.458,
+          "workMs": 28.215,
+          "fullThreadMs": 42.3,
+          "processMs": 76.48,
+          "heapMiB": 1.75,
+          "footprintMiB": 474.56,
+          "processes": 9,
+          "requested": 7,
+          "blocks": 0,
+          "lazy": 49,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "desktop": {
+        "late": {
+          "threadMs": 29.499,
+          "workMs": 26.588,
+          "fullThreadMs": 40.89,
+          "processMs": 72.676,
+          "heapMiB": 1.75,
+          "footprintMiB": 486.75,
+          "processes": 10,
+          "requested": 7,
+          "blocks": 0,
+          "lazy": 49,
+          "paused": 0,
+          "visible": true,
+          "p95": 0,
+          "pixels": null
+        }
+      },
+      "stock": {
+        "late": {
+          "threadMs": 46.957,
+          "workMs": 44.724,
+          "fullThreadMs": 55.85,
+          "processMs": 110.258,
+          "heapMiB": 1.36,
+          "footprintMiB": 482.06,
+          "processes": 8,
+          "requested": 56,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      }
+    }
+  ],
+  "summary": {
+    "late": {
+      "stock": {
+        "threadMs": 47.23,
+        "workMs": 44.92,
+        "fullThreadMs": 56.09,
+        "processMs": 111.31,
+        "heapMiB": 1.36,
+        "footprintMiB": 489.11,
+        "processes": 8,
+        "requested": 56,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 0,
+        "p95": 0.1
+      },
+      "release": {
+        "threadMs": 43.35,
+        "workMs": 40.82,
+        "fullThreadMs": 54.85,
+        "processMs": 105.13,
+        "heapMiB": 1.68,
+        "footprintMiB": 516.17,
+        "processes": 9,
+        "requested": 56,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 0,
+        "p95": 0.1
+      },
+      "candidate": {
+        "threadMs": 29.97,
+        "workMs": 27.8,
+        "fullThreadMs": 41.75,
+        "processMs": 74.57,
+        "heapMiB": 1.75,
+        "footprintMiB": 477.58,
+        "processes": 9,
+        "requested": 7,
+        "blocks": 0,
+        "lazy": 49,
+        "paused": 0,
+        "p95": 0.1
+      },
+      "desktop": {
+        "threadMs": 28.02,
+        "workMs": 24.6,
+        "fullThreadMs": 39.17,
+        "processMs": 71.2,
+        "heapMiB": 1.75,
+        "footprintMiB": 486.38,
+        "processes": 10,
+        "requested": 7,
+        "blocks": 0,
+        "lazy": 49,
+        "paused": 0,
+        "p95": 0.05
+      }
+    }
+  }
+}

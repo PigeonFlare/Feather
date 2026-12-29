@@ -1,6 +1,7 @@
 'use strict'
 const el = id=>document.getElementById(id)
 const reasons = {
+  desktop:'Paused by the Mac app. Resume in Feather or disconnect Desktop control in Settings.',
   observing:'Watching the reading width. Waiting for repeated layout changes before skipping offscreen work.',
   waiting:'Waiting for the page to finish loading.',
   unsupported:'This document is outside the supported formats.',
@@ -15,7 +16,7 @@ function lock(value){
   busy=value
   el('pause').disabled=value
   el('toggle').disabled=value || !site || paused
-  for(const k of ['lazy','render']) el(k).disabled=value || paused || !site
+  for(const k of ['lazy','render','motion']) el(k).disabled=value || paused || !site
 }
 async function update(){
   const config = await Feather.get()
@@ -23,7 +24,7 @@ async function update(){
   const opts = config.sites[site]
   grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
   enabled = !!opts
-  if(opts) for(const k of ['render','lazy']) el(k).checked = opts[k]
+  if(opts) for(const k of ['render','lazy','motion']) el(k).checked = opts[k]
   el('pause').textContent = paused ? 'Resume all' : 'Pause all'
   el('site').textContent = site ? new URL(site).hostname : 'Protected page'
   el('options').hidden = !site
@@ -37,10 +38,10 @@ async function update(){
     const st=await chrome.tabs.sendMessage(tabId,{command:'status'},{frameId:0}).catch(()=>null)
     title='Ready'
     note='Reload to apply your settings to this page.'
-    if(st?.reason==='active'){
-      const count=st.rendered+st.lazy
+    if(st?.reason==='active'||st?.motion){
+      const count=st.rendered+st.lazy+(st.motion||0)
       title=count ? 'Active':'No changes'
-      note=count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
+      note=st.motion?st.motion+' distant animation(s) paused.':count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
       el('renderCount').textContent=st.rendered
       el('mediaCount').textContent=st.lazy
       el('counts').hidden=!count
@@ -62,19 +63,19 @@ async function commit(operation){
   finally { await update() }
 }
 function save(){
-  const render=el('render').checked, lazy=el('lazy').checked
-  if(!render && !lazy) throw new Error('Select at least one option.')
-  return Feather.change('set',{site,tabId,render,lazy})
+  const render=el('render').checked, lazy=el('lazy').checked, motion=el('motion').checked
+  if(!render && !lazy && !motion) throw new Error('Select at least one option.')
+  return Feather.change('set',{site,tabId,render,lazy,motion})
 }
 el('toggle').onclick=()=>commit(async()=>{
   if(enabled) return Feather.change('remove',{site})
-  if(!el('render').checked && !el('lazy').checked) throw new Error('Select at least one option.')
+  if(!el('render').checked && !el('lazy').checked && !el('motion').checked) throw new Error('Select at least one option.')
   const granted=grantedBefore || await chrome.permissions.request({origins:[Feather.pattern(site)]})
   if(!granted) throw new Error('Site access was declined. Nothing changed.')
   return save()
 })
-for(const k of ['render','lazy']) el(k).onchange=()=>{
-  if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked) ?
+for(const k of ['render','lazy','motion']) el(k).onchange=()=>{
+  if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked && !el('motion').checked) ?
     Feather.change('remove',{site}) : save())
 }
 el('pause').onclick=()=>commit(()=>Feather.change('pause',{value:!paused}))

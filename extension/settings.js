@@ -23,7 +23,7 @@ async function draw(){
   for(const site of keys){
     const p=sites[site], row=node('div'), title=node('div')
     row.className='row'
-    title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':''].filter(Boolean).join(' · ')))
+    title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':'',p.motion?'Decorations':''].filter(Boolean).join(' · ')))
     const btn=node('button','Remove')
     btn.className='secondary'
     btn.setAttribute('aria-label','Remove '+site)
@@ -44,6 +44,7 @@ async function snapshot(){
       d.append(node('dt',label),node('dd',value))
       $('facts').append(d)
     }
+    $('link').disabled=s.platform!=='macos'
     $('health').textContent='Companion connected. This snapshot was taken on request.'
     if(s.memoryMiB>0)add('Installed memory',(s.memoryMiB/1024).toFixed(1)+' GiB')
     if(s.pressure && s.pressure!=='unknown')add(s.platform==='macos'?'Memory pressure':'Est. memory pressure',s.pressure)
@@ -53,6 +54,7 @@ async function snapshot(){
       $('note').textContent='Resident memory summed across Chrome processes may count shared pages more than once. It cannot measure savings for this tab.'
     }
   }catch{
+    $('link').disabled=!$('link').checked
     $('health').textContent='Extension only. Page optimizations work independently. Install or repair the optional desktop companion for system readings.'
   }finally{$('refresh').disabled=false}
 }
@@ -60,3 +62,17 @@ $('refresh').onclick=snapshot
 chrome.storage.onChanged.addListener(draw)
 draw()
 snapshot()
+
+async function displayConnection(){
+  const {desktopPolicy,desktopEnabled}=await chrome.storage.local.get(['desktopPolicy','desktopEnabled'])
+  $('link').checked=!!desktopEnabled
+  $('connection').textContent=!desktopEnabled?'Independent extension controls.':
+    desktopPolicy?'Connected · '+desktopPolicy+'. Desktop controls cannot enable new sites.':
+    'Waiting for the Mac helper. After installation or repair, switch this link off and back on.'
+}
+$('link').onchange=async()=>{
+  await request('desktop',{value:$('link').checked})
+  await displayConnection()
+}
+chrome.storage.onChanged.addListener(displayConnection)
+displayConnection()

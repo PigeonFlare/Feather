@@ -17,13 +17,14 @@ final class SetupApp: NSObject, NSApplicationDelegate {
                                   styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
     private let teal = NSColor(srgbRed: 18/255, green: 97/255, blue: 79/255, alpha: 1)
 
+    private var panel: Dashboard?
     func applicationDidFinishLaunching(_ notification: Notification) {
-        window.title = "Feather Setup"
+        window.title = "Feather"
         window.appearance = NSAppearance(named: .aqua)
         window.backgroundColor = NSColor(srgbRed: 0.99, green: 0.98, blue: 0.94, alpha: 1)
         window.isReleasedWhenClosed = false
         window.center()
-        render()
+        dashboard()
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
@@ -44,8 +45,22 @@ final class SetupApp: NSObject, NSApplicationDelegate {
         button.setFrameOrigin(NSPoint(x: x, y: y))
         window.contentView?.addSubview(button)
     }
+    @objc private func dashboard() {
+        window.setContentSize(NSSize(width:522,height:470))
+        let content=Dashboard(frame:NSRect(x:0,y:0,width:522,height:470), setup:setup, target:self, settings:#selector(showSetup))
+        panel=content
+        window.contentView=content
+    }
+    @objc private func showSetup(){
+        panel?.stop()
+        panel=nil
+        window.contentView=NSView(frame:NSRect(x:0,y:0,width:516,height:386))
+        window.setContentSize(NSSize(width:516,height:386))
+        render()
+    }
     private func render(removed: Bool = false) {
         window.contentView?.subviews.forEach { $0.removeFromSuperview() }
+        button("‹ Desktop", #selector(dashboard), 284, 321)
         let installed = setup.present
         let icon = NSImageView(frame: NSRect(x: 410, y: 280, width: 78, height: 78))
         icon.image = NSApp.applicationIconImage
@@ -55,14 +70,14 @@ final class SetupApp: NSObject, NSApplicationDelegate {
         if installed {
             text("1.  Click Copy address, paste it into Chrome and press Return.\n     Turn on Developer mode and click Load unpacked.", 181)
             text("2.  Click Show folder below. Drag the selected extension\n     folder from Finder into the chooser and click Select.", 126)
-            text("Already added Feather? Click Reload on its card after a repair.", 64, size: 13)
+            text("Reload after repair. Enable Desktop control in Feather settings.", 64, size: 13)
             button("Copy address", #selector(copyAddress(_:)), 34, 40, primary: true)
             button("Show folder", #selector(reveal), 185, 40)
             button("Repair", #selector(install), 319, 40)
             button("Remove", #selector(remove), 400, 40)
         } else {
             text(removed ? "Remove Feather from chrome://extensions if it is still listed. You can close this window." :
-                 "Install the extension files and a local memory helper for your Mac account. The helper runs only when Feather asks for a reading.", 170)
+                 "Install the extension files and a local memory helper for your Mac account. Link Desktop control in the extension to receive live modes.", 170)
             text(removed ? "To use Feather again, click Install Feather." :
                  "This preview needs one manual step in Chrome. You’ll turn on Developer mode and load the extension folder.", 91)
             button("Install Feather", #selector(install), 34, 40, primary: true)

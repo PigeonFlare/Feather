@@ -1,7 +1,7 @@
 const {chromium}=require('playwright-core'),path=require('path'),os=require('os'),fs=require('fs')
 ;(async()=>{
 
-if(!process.argv[2])throw Error('Pass the path to the built Feather Setup.app')
+if(!process.argv[2])throw Error('Pass the path to the built Feather.app')
 const resources=path.resolve(process.argv[2],'Contents/Resources')
 const dir=path.join(resources,'extension')
 const host=path.join(resources,'feather-host')

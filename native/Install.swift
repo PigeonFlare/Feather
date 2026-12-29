@@ -53,6 +53,12 @@ struct Install {
         }
     }
 
+    func saveMode(_ value:String) throws {
+        try checkOwnership()
+        guard exists(root), ["auto","balanced","boost","paused"].contains(value) else { throw SetupError.incomplete }
+        try Data(value.utf8).write(to: root.appendingPathComponent("mode"),options:.atomic)
+    }
+
     func install() throws {
         try checkOwnership()
         let data = try manifest()
@@ -68,6 +74,12 @@ struct Install {
               exists(stage.appendingPathComponent("extension/manifest.json")) else { throw SetupError.incomplete }
         try Data(Self.name.utf8).write(to: stage.appendingPathComponent(".feather-install"))
         try fm.createDirectory(at: registration.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let previous = root.appendingPathComponent("mode")
+        if (try? previous.resourceValues(forKeys:[.isRegularFileKey]).isRegularFile)==true,
+           let setting = try? String(contentsOf:previous,encoding:.utf8),
+           ["auto","balanced","boost","paused"].contains(setting) {
+            try Data(setting.utf8).write(to:stage.appendingPathComponent("mode"))
+        }
         let replacing = exists(root)
         if replacing { try fm.moveItem(at: root, to: backup) }
         do {

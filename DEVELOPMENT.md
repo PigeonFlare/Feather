@@ -1,3 +1,5 @@
+> Historical 0.1.0 document. See the [0.2 full-product benchmarks and desktop changes](PERFORMANCE.md) for current behavior.
+
 # Feather development plan
 
 ## Decision and acceptance criteria

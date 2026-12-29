@@ -9,7 +9,7 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 stage=$(mktemp -d "$out/.build.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
-name='Feather Setup.app'
+name='Feather.app'
 app="$stage/$name"
 bin="$app/Contents/MacOS"
 resources="$app/Contents/Resources"
@@ -26,7 +26,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>FeatherSetup</string>
 <key>CFBundleIdentifier</key><string>app.feather.setup</string>
-<key>CFBundleName</key><string>Feather Setup</string>
+<key>CFBundleName</key><string>Feather</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$version</string>
 <key>CFBundleVersion</key><string>$version</string>
@@ -51,8 +51,9 @@ clang -Wall -Wextra -Werror -Os -fobjc-arc -mmacosx-version-min=12.0 \
     -arch arm64 -arch x86_64 -framework Foundation \
     "-DFEATHER_ORIGIN=\"chrome-extension://$id/\"" "$src/Host.m" -o "$resources/feather-host"
 for arch in arm64 x86_64; do
+    clang -Os -Wall -Wextra -Werror -arch "$arch" -mmacosx-version-min=12.0 -c "$src/Meter.c" -o "$stage/$arch.o"
     swiftc -target "$arch-apple-macosx12.0" -Osize -whole-module-optimization \
-        "$src/Install.swift" "$src/main.swift" -o "$stage/$arch"
+        -import-objc-header "$src/Meter.h" "$src/Dashboard.swift" "$stage/$arch.o" "$src/Install.swift" "$src/main.swift" -o "$stage/$arch"
 done
 lipo -create "$stage/arm64" "$stage/x86_64" -output "$bin/FeatherSetup"
 codesign --force --sign - "$resources/feather-host"

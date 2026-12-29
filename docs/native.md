@@ -1,20 +1,26 @@
 # Feather companion
 
-The extension works without the companion. The optional companion reports a local snapshot of system resources. It never receives tab addresses or page contents, changes Chrome flags, modifies browser preferences, installs a background service or alters OS settings.
+The Mac app can sample official Google Chrome across profiles for 15 seconds without the extension. It calculates average CPU for processes present in consecutive samples and average summed physical footprint. Process churn can undercount CPU. One saturated core is 100%. Keep the comparison workload, visible tabs and power source the same. The previous measurement is kept only in the dashboard while open.
+
+The optional link applies a policy to pages the user has already approved. The host watches its directory for mode changes and subscribes to system power, memory pressure and thermal events. It sends only the effective mode. Automatic selects Boost on warning or critical pressure, Low Power Mode or serious thermal load, and Balanced otherwise. Boost reacts at the first reading-width change. Balanced waits for three. Pause stops Feather changes. A mode switch does not throw away active media hints except when pausing, which restores the page and can start deferred requests. The controller cannot rewrite Chrome's engine, force recovery of live memory or enable new sites.
+
+The extension works independently of this link. The optional companion also reports a local snapshot of system resources. It never receives tab addresses or page contents, changes Chrome flags, modifies browser preferences, installs a background service or alters OS settings.
 
 ## Set up on a Mac
 
 The universal app targets macOS 12 or later on Intel and Apple silicon. This preview has an ad hoc signature. There is no Developer ID signature or Apple notarization. macOS may block downloaded copies. If that happens, use the extension alone or build from source you have reviewed.
 
-1. Open **Feather Setup.app** and click **Install Feather**. Keep the app for updates and removal.
+1. Open **Feather.app** and click **Setup → Install Feather**. Keep the app for updates and removal.
 2. Click **Copy address**, paste `chrome://extensions` in Google Chrome, press Return, enable **Developer mode** and choose **Load unpacked**.
-3. Click **Show folder** in Feather Setup. Drag the selected `extension` folder from Finder into the Chrome chooser and select that folder. Check that the Feather card appears.
+3. Click **Show folder** in the app’s setup screen. Drag the selected `extension` folder from Finder into the Chrome chooser and select that folder. Check that the Feather card appears.
+
+4. Open Feather’s Chrome settings and enable **Link the Feather Mac app** to receive live modes. Approve sites individually from the extension popup. Leave the link off for lowest memory overhead. Profile selection persists locally next to the helper. If the helper is missing or disconnects, the extension returns to its independent behavior. Use the extension’s own global pause to keep changes off regardless of link state.
 
 The files live under `~/Library/Application Support/app.feather.companion/`. Chrome reads the registration at `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/app.feather.companion.json`. Both locations belong to the current account. No administrator access is required.
 
-**Repair or update.** Open the desired version of Feather Setup, choose **Repair**, then reload the Feather card in Chrome. Repair replaces the installed folder. Keep personal files and source edits elsewhere. If Chrome lists an older copy of Feather from a different path, remove that card first. Removing the extension clears its settings.
+**Repair or update.** Open the desired version of Feather, choose **Setup → Repair**, then reload the Feather card in Chrome. Repair replaces the installed folder. Keep personal files and source edits elsewhere. If Chrome lists an older copy of Feather from a different path, remove that card first. Removing the extension clears its settings.
 
-**Uninstall.** Remove Feather from each Chrome profile using it, then choose **Remove** in Feather Setup and confirm. You can now delete the setup app. The installer refuses to replace an unmarked folder or a registration it cannot recognize.
+**Uninstall.** Remove Feather from each Chrome profile using it, then choose **Setup → Remove** in Feather and confirm. You can now delete the setup app. The installer refuses to replace an unmarked folder or a registration it cannot recognize.
 
 ## Windows and Linux preview
 
@@ -34,7 +40,7 @@ Use a permanent Python installation. The Windows launcher requires an ASCII inte
 
 ## What the numbers mean
 
-Chrome starts a separate process for each [native message](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging). The host accepts a single request up to 1,024 bytes from `chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/`. The request is `{"version":1,"type":"snapshot"}`. Each UTF-8 JSON frame starts with a four-byte native-endian length. The process writes one reply and exits.
+For one-shot measurements Chrome starts a separate process for each [native message](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging). The host accepts a single request up to 1,024 bytes from `chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/`. The request is `{"version":1,"type":"snapshot"}`. Each UTF-8 JSON frame starts with a four-byte native-endian length. The process writes one reply and exits. For the optional live link on macOS a separate port sends `{"version":1,"type":"watch"}`. The process sends the initial policy and changes, then exits when the link closes or the install directory is replaced. Disable and re-enable the link after repair if needed. Closing the GUI does not disconnect a linked browser.
 
 | Reading | Interpretation |
 | --- | --- |
@@ -52,9 +58,9 @@ Use a Mac with a current Xcode installation, Python 3 for testing and a complete
 
 ```sh
 bash native/build-macos.sh build
-python3 tests/native_macos.py 'build/Feather Setup.app'
+python3 tests/native_macos.py 'build/Feather.app'
 python3 -B tests/native_portable.py
-ditto -c -k --keepParent 'build/Feather Setup.app' build/Feather-macOS.zip
+ditto -c -k --keepParent 'build/Feather.app' build/Feather-macOS.zip
 ```
 
-The build derives the Chrome ID from the public manifest key and checks it before bundling. The Mac tests verify both architecture slices and code signing, exercise the packaged host and run a test build of the installer core inside a temporary directory. The portable tests use fixtures and a mocked registry. These tests do not load the extension into a real Chrome profile. Before distribution, verify the unpacked extension in a disposable browser profile on each supported system and sign and notarize the Mac release.
+The build derives the Chrome ID from the public manifest key and checks it before bundling. The Mac tests verify both architecture slices and code signing, exercise the packaged host and run a test build of the installer core inside a temporary directory. The portable tests use fixtures and a mocked registry. The aggregate suite also exercises the native bridge, profile change events and application of live modes in disposable Chrome for Testing profiles. Before distribution, verify the unpacked extension in a disposable browser profile on each supported system and sign and notarize the Mac release.

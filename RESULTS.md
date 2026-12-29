@@ -1,3 +1,5 @@
+> Historical 0.1.0 document. See the [0.2 full-product benchmarks and desktop changes](PERFORMANCE.md) for current behavior.
+
 # Feather 0.1.0 — what the tests showed
 
 **Use this preview selectively.** It can reduce CPU work when an article repeatedly reflows. In a gallery that assigns image addresses late, it can lower the amount of memory in use until those images are needed. On static pages the checks themselves can make performance slightly worse. The evidence does not support turning Feather on everywhere.

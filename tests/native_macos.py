@@ -73,13 +73,16 @@ def test(temp):
     assert host.samefile(registration["path"]) and registration["type"] == "stdio"
     assert ext.read_bytes() == (RESOURCES / "extension/manifest.json").read_bytes()
     exercise(host)
+    (root / "mode").write_text("paused")
     host.unlink()
     manifest.unlink()
     ext.unlink()
     run("install")
     assert host.is_file() and ext.is_file() and manifest.is_file()
+    assert (root / "mode").read_text() == "paused"
     run("install", fail=True, resources=temp / "missing")
     assert host.is_file() and ext.is_file() and manifest.is_file()
+    assert (root / "mode").read_text() == "paused"
     original = manifest.read_bytes()
     manifest.write_text("{}")
     run("remove", fail=True)

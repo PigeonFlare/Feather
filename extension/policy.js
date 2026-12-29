@@ -3,6 +3,7 @@
 (() => {
   if (globalThis.FeatherPolicy) return
   let token, watch, reason='off', handed=false, profile=''
+  let accelerated=false
   const engine=globalThis.FeatherEngine
   function status(){
     if(handed)return engine.status()
@@ -63,8 +64,26 @@
         engine.stop()
       }
       reason='active'
-      if(!render)return disconnect()
       const main=document.querySelector('main,[role="main"]')||document.body
+      // One narrow second chance for a gallery mounted after DOMContentLoaded.
+      // Observe an empty main only. Never chase mutations in an interactive tree.
+      if(lazy && main.localName==='main' && !main.firstElementChild){
+        const slots=new MutationObserver(()=>{
+          if(signal.aborted || !main.firstElementChild)return
+          slots.disconnect()
+          clearTimeout(timeout)
+          if(!main.isConnected || document.hidden || !main.querySelector(
+            'img[width][height]:not([src],[srcset],[fetchpriority],[loading])'))return reset('dynamic')
+          disconnect()
+          handed=true
+          engine.start({lazy:true})
+        })
+        const timeout=setTimeout(()=>{slots.disconnect();disconnect();reason='active'},2500)
+        signal.addEventListener('abort',()=>{slots.disconnect();clearTimeout(timeout)},{once:true})
+        slots.observe(main,{childList:true})
+        return
+      }
+      if(!render)return disconnect()
       if(!main.querySelector('article,section,[role="article"]'))return disconnect()
       reason='observing'
       let lastWidth, changes=0, lastAt=0, calls=0
@@ -77,7 +96,7 @@
         if(!moved || document.hidden)return
         changes=now-lastAt<=1400 ? changes+1 : 1
         lastAt=now
-        if(changes>=3){
+        if(changes>=(accelerated?1:3)){
           disconnect()
           handed=true
           engine.start({render:true})
@@ -89,5 +108,5 @@
     else arm()
     return status()
   }
-  globalThis.FeatherPolicy=Object.freeze({start,status,stop:()=>reset()})
+  globalThis.FeatherPolicy=Object.freeze({start,status,setBoost:value=>{accelerated=value===true},stop:()=>reset()})
 })()

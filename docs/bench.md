@@ -1,3 +1,5 @@
+> Historical 0.1.0 document. See the [0.2 full-product benchmarks and desktop changes](../PERFORMANCE.md) for current behavior.
+
 # Foreground benchmark · immediate engine mode
 
 These tables describe the first experiment, with both mechanisms started immediately. The shipped extension uses an adaptive policy. See [default policy results](../RESULTS.md) and append `--adaptive` to each benchmark command below to measure it.

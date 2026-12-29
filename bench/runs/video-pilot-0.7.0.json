@@ -1,0 +1,166 @@
+{
+  "version": "161.0.8219.4",
+  "fileBytes": 8537491,
+  "rows": [
+    {
+      "pair": 0,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 141.33
+    },
+    {
+      "pair": 0,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.72
+    },
+    {
+      "pair": 1,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 64.35
+    },
+    {
+      "pair": 1,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 143.57
+    },
+    {
+      "pair": 2,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 141.5
+    },
+    {
+      "pair": 2,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 63.02
+    },
+    {
+      "pair": 3,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.3
+    },
+    {
+      "pair": 3,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 141.49
+    },
+    {
+      "pair": 4,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 141.32
+    },
+    {
+      "pair": 4,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.68
+    },
+    {
+      "pair": 5,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.38
+    },
+    {
+      "pair": 5,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 140.66
+    },
+    {
+      "pair": 6,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 140.63
+    },
+    {
+      "pair": 6,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.71
+    },
+    {
+      "pair": 7,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 63.13
+    },
+    {
+      "pair": 7,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 141
+    },
+    {
+      "pair": 8,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 139.79
+    },
+    {
+      "pair": 8,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 63.1
+    },
+    {
+      "pair": 9,
+      "lighten": true,
+      "sent": 8650752,
+      "ready": 6,
+      "earlyBytes": 8650752,
+      "rendererMiB": 62.78
+    },
+    {
+      "pair": 9,
+      "lighten": false,
+      "sent": 51224946,
+      "ready": 6,
+      "earlyBytes": 51224946,
+      "rendererMiB": 143.35
+    }
+  ]
+}

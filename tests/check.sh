@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 for file in extension/*.js tests/*.cjs bench/*.cjs bench/lab/*.js bench/lab/*.cjs; do node --check "$file"; done
 node --test bench/lab/engine.cjs
 node tests/images.cjs
+node tests/video.cjs
 node tests/control.cjs
 node bench/readiness.cjs >/dev/null
 node tests/extension.cjs

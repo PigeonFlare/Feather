@@ -1,6 +1,6 @@
 'use strict'
 const el = id=>document.getElementById(id)
-const switches=['lazy','motion','early']
+const switches=['lazy','motion','video','early']
 const selected=()=>switches.some(k=>el(k).checked)
 const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
@@ -54,12 +54,12 @@ async function update(){
     el('pagePause').dataset.held=String(held)
     title='Ready'
     note='Chrome is handling this page. Reload after changing site access.'
-    if(st?.reason==='active'||st?.motion){
-      const count=st.lazy+(st.motion||0)
+    if(st?.reason==='active'||st?.motion||st?.video){
+      const count=st.lazy+(st.motion||0)+(st.video||0)
       title=count ? 'Active':'No changes'
-      note=st.motion?st.motion+' distant animation(s) paused.':count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
+      note=st.video?st.video+' distant video(s) using lighter preload.':st.motion?st.motion+' distant animation(s) paused.':count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
       el('motionCount').textContent=st.motion||0
-      el('mediaCount').textContent=st.lazy
+      el('mediaCount').textContent=st.lazy+(st.video||0)
       el('counts').hidden=!count
     } else if(st && reasons[st.reason]) {
       title=st.reason==='waiting'?'Checking':'Standing by'

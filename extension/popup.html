@@ -11,13 +11,14 @@
 <p id="reason" aria-live="polite"></p>
 <div id="counts" class="row" hidden>
 <div><strong id="motionCount"></strong> animations paused</div>
-<div><strong id="mediaCount"></strong> image hints</div></div>
+<div><strong id="mediaCount"></strong> media hints</div></div>
 <button id="toggle" disabled>Checking…</button>
 <button id="only" class="link" disabled hidden></button>
 </section>
 <div class="switches" id="options">
 <label><span><b>Give visible images priority</b><small>Defer distant gallery images for up to 2 seconds. Loading indicators may last longer.</small></span><input type="checkbox" role="switch" id="lazy"></label>
 <label><span><b>Pause distant decorations</b><small>Experimental · pauses some CSS loops out of view.</small></span><input type="checkbox" role="switch" id="motion"></label>
+<label><span><b>Limit video preloading</b><small>Experimental · distant videos may buffer when you play them.</small></span><input type="checkbox" role="switch" id="video"></label>
 <label><span><b>Limit prerendering</b><small>Experimental · saves RAM on some sites. Next links may open slower. Reload to apply or undo.</small></span><input type="checkbox" role="switch" id="early"></label>
 </div>
 <button class="link" hidden disabled id="skip"></button>

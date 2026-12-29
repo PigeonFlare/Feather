@@ -104,6 +104,8 @@ The [ordered reserve list](../bench/runs/reading-reserve-0.9.0.json) added seven
 
 ## What this means for Feather
 
+The [follow-up implementation study](calm-probe.md) tested three strategies in an unpacked copy of Feather and reproduced a compatibility failure with a required page control.
+
 I would keep the existing extension unchanged and treat this as a reason to investigate a separate opt-in feature. A system-wide reduction is the simpler option for people who already want less motion everywhere. This test did not change any personal system or browser settings.
 
 The most direct way for a Chrome extension to send the same emulation command would involve a debugger attachment. Chrome requires a debugger permission and shows a profile-wide warning while attached. [Chrome debugger API](https://developer.chrome.com/docs/extensions/reference/api/debugger). That is a poor fit for a lightweight extension. I found no reduced-motion control in [Chrome's content settings API](https://developer.chrome.com/docs/extensions/reference/api/contentSettings) or in a local check of the API keys on this build. A secure loopback page also reported no `navigator.preferences` interface. These checks do not rule out every future implementation.

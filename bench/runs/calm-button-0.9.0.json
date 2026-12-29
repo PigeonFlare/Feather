@@ -1,0 +1,308 @@
+{
+  "site": "https://www.mozilla.org/en-US/",
+  "harness": "5036c6220c6f012bacc90aa49994184ad915ab3fdf0e6f45bb213491dba6425f",
+  "blocker": "2026.1228.1533",
+  "rows": [
+    {
+      "pair": 0,
+      "paused": false,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "mean": 316.42,
+      "peak": 325.21,
+      "ms": 2004.31,
+      "MiB": 315.92,
+      "cpuMs": 143.93
+    },
+    {
+      "pair": 0,
+      "paused": true,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "mean": 392.61,
+      "peak": 531.73,
+      "ms": 2008.5,
+      "MiB": 318.57,
+      "cpuMs": 92.74
+    },
+    {
+      "pair": 1,
+      "paused": true,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "mean": 317.51,
+      "peak": 318.54,
+      "ms": 2008.66,
+      "MiB": 317.43,
+      "cpuMs": 64.46
+    },
+    {
+      "pair": 1,
+      "paused": false,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "mean": 395.7,
+      "peak": 552.29,
+      "ms": 2008.2,
+      "MiB": 318.74,
+      "cpuMs": 155
+    },
+    {
+      "pair": 2,
+      "paused": false,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "mean": 318.8,
+      "peak": 318.82,
+      "ms": 2008.64,
+      "MiB": 318.82,
+      "cpuMs": 131.66
+    },
+    {
+      "pair": 2,
+      "paused": true,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "mean": 391.26,
+      "peak": 532.07,
+      "ms": 2004.08,
+      "MiB": 306.76,
+      "cpuMs": 61.14
+    },
+    {
+      "pair": 3,
+      "paused": true,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "mean": 305.87,
+      "peak": 305.88,
+      "ms": 2003.27,
+      "MiB": 305.88,
+      "cpuMs": 57.06
+    },
+    {
+      "pair": 3,
+      "paused": false,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "mean": 373.56,
+      "peak": 531.59,
+      "ms": 2004.24,
+      "MiB": 282.65,
+      "cpuMs": 129.64
+    },
+    {
+      "pair": 4,
+      "paused": false,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "pause animation",
+        "chars": 5388,
+        "height": 7467,
+        "active": 12
+      },
+      "mean": 282.72,
+      "peak": 282.74,
+      "ms": 2003.84,
+      "MiB": 282.74,
+      "cpuMs": 113.82
+    },
+    {
+      "pair": 4,
+      "paused": true,
+      "before": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "after": {
+        "same": true,
+        "visible": true,
+        "control": true,
+        "label": "play animation",
+        "chars": 5387,
+        "height": 7467,
+        "active": 0
+      },
+      "mean": 394.58,
+      "peak": 496.01,
+      "ms": 2003.56,
+      "MiB": 281.21,
+      "cpuMs": 69.98
+    }
+  ],
+  "browser": "Chrome/161.0.8219.4",
+  "settings": {
+    "saver": "Maximum",
+    "rulesets": [
+      "easylist",
+      "easyprivacy",
+      "pgl",
+      "ublock-badware",
+      "ublock-filters",
+      "urlhaus-full"
+    ]
+  },
+  "initial": {
+    "same": true,
+    "visible": true,
+    "control": true,
+    "label": "pause animation",
+    "chars": 5388,
+    "height": 7467,
+    "active": 12
+  },
+  "restored": {
+    "same": true,
+    "visible": true,
+    "control": true,
+    "label": "pause animation",
+    "chars": 5388,
+    "height": 7467,
+    "active": 12
+  },
+  "postflight": true
+}

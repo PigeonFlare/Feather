@@ -6,6 +6,8 @@
 
 In a [three-round test of reduced motion](docs/calm.md), seven pages passed the CPU threshold with uBlock Origin Lite and Maximum Memory Saver. Five still passed after excluding substantial text or scroll differences. The preference was emulated by the benchmark with Feather absent. No general RAM saving was established.
 
+The [implementation follow-up](docs/calm-probe.md) tested actual registered content scripts on the seven selected pages. The JavaScript prototype met the CPU threshold on four. The mixed CSS and JavaScript preference test exposed a missing control and ruled out general deployment.
+
 ## Earlier public-page comparison
 
 The [initial public run](bench/runs/auto-public-pilot-0.9.0.json) alternated stock Chrome and the installed extension in separate temporary profiles, three times per page. Values below are medians. Read CPU is renderer main-thread CPU during a 1.8-second stationary interval after the initial load. Memory is the sum of physical footprints across the browser processes reported at that checkpoint. Each browser retained its own caches, workers and process pool. Neither a gap in memory nor a difference on an untouched page isolates the effect of Feather.

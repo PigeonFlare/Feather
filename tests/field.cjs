@@ -43,7 +43,7 @@ assert.equal(vsStack.fcp.n,1)
 assert.equal(result.coverage.all.usable,1)
 assert.throws(()=>analyze({...data,postflight:false}))
 assert.throws(()=>analyze({...data,rows:data.rows.slice(1)}))
-for(const script of ['field','field-trace','field-scroll','field-player','calm','reading','calm-window']){
+for(const script of ['field','field-trace','field-scroll','field-player','calm','reading','calm-window','calm-probe','calm-button']){
   const run=spawnSync(process.execPath,['bench/'+script+'.cjs'],{env:{...process.env,FEATHER_PUBLIC:'0'},encoding:'utf8'})
   assert(run.status!==0&&run.stderr.includes('Public network disabled'))
 }

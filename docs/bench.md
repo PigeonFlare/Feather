@@ -34,6 +34,27 @@ The two strongest early cases, GitHub and Apple, were selected during round one.
 FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/calm-window.cjs "$UBOL" > build/calm-window.json
 ```
 
+### Extension implementation probes
+
+The [per-site investigation](calm-probe.md) uses a disposable copy of Feather. The lab files are never included in the shipped extension. The target list is the seven pages that passed the earlier stacked CPU screen. The harness gives the copy access only to those exact origins and registers the active strategy on one origin at a time. The browser-level reference is the only arm emulating reduced motion. The other five arms all receive the normal preference.
+
+```sh
+node tests/calm-lab.cjs
+FEATHER_PUBLIC=1 node bench/calm-probe.cjs "$UBOL" > build/calm-probe.json 2> build/calm-probe.log
+node bench/calm-probe-report.cjs build/calm-probe.json > build/probe-summary.json
+node bench/calm-probe-report.cjs build/calm-probe.json --markdown
+```
+
+Three independent profiles use uBlock Origin Lite and Maximum Memory Saver. For each page, rotate the three profile assignments in each of two groups across three rounds. One group tests the first control, browser reference and JavaScript option concurrently. The other tests the second control, CSS option and combined option. Alternate which group goes first. Check registrations before navigation, start timing from a blank tab, wait 2.1 seconds after commit, scroll three times and finish at 3.54 seconds after commit. Collect viewport and text counts and compare the final scrolled crop with the reference after timing ends. Retain only aggregate observations. The control gap includes live-content and scheduling variability across the two groups.
+
+Compare median relative CPU, time-weighted footprint, peak, CPU per second and first paint on complete six-way trials. Reuse the ten percent CPU screen from the earlier study. Do not treat a successful CPU screen as approval for deployment. A different page variant, missing interaction or poor restoration is a separate reason to reject a strategy. The fixture intentionally exercises incompatibilities. Its passing test confirms that the failure modes can be reproduced.
+
+For an independent check of a site-owned control, the next command opens Mozilla's signed-out English homepage in a disposable profile. It alternates that page's Pause animation button and its matching resume state over five pairs. The harness checks the origin, button label, visibility and absence of an enclosing form or link before each action. It returns the button to its starting state and closes the profile. It measures steady-state work in two-second windows, excluding load, toggling and a 400 ms settling interval.
+
+```sh
+FEATHER_PUBLIC=1 node bench/calm-button.cjs "$UBOL" > build/calm-button.json
+```
+
 ### Reading sample
 
 Check a separate roster of eight articles, eight learning pages and four community links under uBlock Origin Lite and Maximum Memory Saver. Inspect the top document on arrival and after three scrolls of 90% of the viewport. Count the maximum concurrent number of qualifying cross-origin iframe boxes at least 160 × 90 CSS px. Record YouTube, Vimeo, maps and social services separately. Keep other large frames unclassified. The scan skips hidden elements, does not require them to be onscreen, and misses shadow trees, nested players, facades and some injected players. It does not show that media data downloaded or that the frame could safely be deferred. Report all attempted pages and separate failures from zeros.

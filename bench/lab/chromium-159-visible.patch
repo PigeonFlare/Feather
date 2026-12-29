@@ -1,0 +1,13 @@
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -607,4 +607,10 @@
+   if (process_reuse_policy ==
+       ProcessReusePolicy::kReusePendingOrCommittedSiteWithMainFrameThreshold) {
++    // Experimental: keep additional main frames away from renderers
++    // already servicing a visible client. Never change site eligibility.
++    if (host->VisibleClientCount() > 0) {
++      return false;
++    }
++
+     // If a threshold is specified, don't reuse `host` if it already hosts more
+     // main frames (including BFCached and prerendered) than the threshold.

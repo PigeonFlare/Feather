@@ -43,8 +43,21 @@ assert.equal(vsStack.fcp.n,1)
 assert.equal(result.coverage.all.usable,1)
 assert.throws(()=>analyze({...data,postflight:false}))
 assert.throws(()=>analyze({...data,rows:data.rows.slice(1)}))
-for(const script of ['field','field-trace','field-scroll','field-player','calm','reading','calm-window','calm-probe','calm-button','site-calm','pause-screen','site-video']){
+for(const script of ['field','field-trace','field-scroll','field-player','calm','reading','calm-window','calm-probe','calm-button','site-calm','pause-screen','site-video','browser-pages']){
   const run=spawnSync(process.execPath,['bench/'+script+'.cjs'],{env:{...process.env,FEATHER_PUBLIC:'0'},encoding:'utf8'})
   assert(run.status!==0&&run.stderr.includes('Public network disabled'))
 }
 console.log('PASS field opt-in, PID churn, weighted footprint, paired comparisons and missing trials')
+const {summarize}=require('../bench/browser-report.cjs')
+const cross={solo:['docs'],rounds:1,arms:['chrome','repeat','firefox'],rows:['chrome','repeat','firefox'].map((arm,i)=>({
+  arm,round:0,visits:{docs:{cpu:100+i*20,ms:500,mib:50,processes:4,settledRate:30}},bundle:{valid:false}
+}))}
+const resultCross=summarize(cross)
+assert.equal(resultCross.docs.cpu.control,110)
+assert.equal(resultCross.docs.cpu.gap,20)
+assert.equal(resultCross.docs.cpu.firefoxDelta,30)
+assert.equal(resultCross.bundle.complete,0)
+cross.rows[0].visits.docs={skip:'timeout'}
+assert.equal(summarize(cross).docs.complete,0)
+assert.throws(()=>summarize({...cross,rows:cross.rows.slice(1)}))
+console.log('PASS cross-browser controls, missing visits and group completeness')

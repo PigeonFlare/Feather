@@ -2,6 +2,22 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Chrome and Firefox
+
+See [the results and limitations](browsers.md). These macOS-only research tools use clang, Node and the existing Playwright dependencies. The local fixtures require installed Chrome and Firefox release bundles. Set `FEATHER_FIREFOX` to the full Firefox .app path if it is outside /Applications. The public runs use Playwright's own Firefox build, installed with the Playwright CLI for the matching version. Set `FEATHER_FF` to the executable if using a separate Playwright browser cache. No personal profiles are used.
+
+```sh
+mkdir -p build
+node bench/browser-pool.cjs 3 1 chrome firefox repeat > build/one.json
+node bench/browser-pool.cjs 3 8 > build/eight.json
+node bench/browser-pool.cjs 3 8 chrome bounded2 bounded4 repeat > build/bounded.json
+node bench/browser-pool.cjs 3 8 chrome site repeat --split > build/split.json
+FEATHER_PUBLIC=1 node bench/browser-pages.cjs 3 > build/pages.json
+node bench/browser-report.cjs build/eight.json
+```
+
+Run serially. Only the last benchmark makes intentional public page visits. The local browsers can still run their normal startup services. The native helper samples only the test browser process tree. The reporting command accepts any one of the raw files. The bounded variants change specific experimental allocation settings on loopback. Avoid using them on a normal browsing profile. The split case changes only the hidden fixture URLs to a second loopback hostname and uses the same split in both controls.
+
 ## Reduced motion and reading pages
 
 This is an opt-in comparison of browser preferences. No Feather extension is involved. Use the same verified unpacked uBlock Origin Lite directory, Mac, Chrome for Testing and external dependencies as the field study. Run without other benchmarks at the same time. No signed-in profiles are used. The public site lists are fixed in the [field data](../bench/runs/field-0.9.0.json) and [reading check](../bench/reading.cjs).

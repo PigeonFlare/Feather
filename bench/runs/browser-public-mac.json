@@ -1,0 +1,3031 @@
+{
+  "solo": [
+    "mdn",
+    "github",
+    "hackernews",
+    "steam"
+  ],
+  "wiki": [
+    "https://en.wikipedia.org/wiki/Google_Chrome",
+    "https://en.wikipedia.org/wiki/Firefox",
+    "https://en.wikipedia.org/wiki/Web_browser",
+    "https://en.wikipedia.org/wiki/HTML",
+    "https://en.wikipedia.org/wiki/CSS",
+    "https://en.wikipedia.org/wiki/JavaScript"
+  ],
+  "rounds": 3,
+  "arms": [
+    "chrome",
+    "firefox",
+    "repeat",
+    "site"
+  ],
+  "versions": {
+    "chrome": "159.0.8154.113",
+    "firefox": "162.0.1",
+    "repeat": "159.0.8154.113",
+    "site": "159.0.8154.113"
+  },
+  "rows": [
+    {
+      "arm": "chrome",
+      "round": 0,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2941.72,
+          "cpu": 1170.17,
+          "settledRate": 336.08,
+          "mib": 521.09,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3697,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3702,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2864.22,
+          "cpu": 2166.71,
+          "settledRate": 640.17,
+          "mib": 675.77,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3864,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3864,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2430.12,
+          "cpu": 261.32,
+          "settledRate": 39.75,
+          "mib": 404.57,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2798.87,
+          "cpu": 1732.6,
+          "settledRate": 569.24,
+          "mib": 810.57,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1503.12,
+          "cpu": 871.8,
+          "settledRate": 513.57,
+          "mib": 695.65,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125839,
+            "scroll": 0,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125839,
+            "scroll": 1200,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1555.67,
+          "cpu": 921.29,
+          "settledRate": 454.94,
+          "mib": 861.78,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 20448,
+            "scroll": 0,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 20448,
+            "scroll": 1200,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1329.46,
+          "cpu": 706.84,
+          "settledRate": 415.49,
+          "mib": 882.04,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68253,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68253,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1224.27,
+          "cpu": 586.63,
+          "settledRate": 411.52,
+          "mib": 995.11,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 59859,
+            "scroll": 0,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59859,
+            "scroll": 1200,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1853.7,
+          "cpu": 697.44,
+          "settledRate": 313.13,
+          "mib": 1097,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 58825,
+            "scroll": 0,
+            "height": 24841,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 58825,
+            "scroll": 1200,
+            "height": 24841,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1406.99,
+          "cpu": 652.95,
+          "settledRate": 327.4,
+          "mib": 1206.83,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 41.93,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 11110.85,
+        "cpu": 5068.01,
+        "mib": 1089.34,
+        "baseline": 511.32
+      }
+    },
+    {
+      "arm": "firefox",
+      "round": 0,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1194.9000244140625,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2375.61,
+          "cpu": 2278,
+          "settledRate": 642.78,
+          "mib": 535.48,
+          "processes": 5
+        },
+        "github": {
+          "first": {
+            "chars": 3684,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3686,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 4512.74,
+          "cpu": 3469.35,
+          "settledRate": 493.45,
+          "mib": 1063.76,
+          "processes": 5
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3853,
+            "scroll": 0,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3853,
+            "scroll": 487.3333435058594,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2408.11,
+          "cpu": 400.69,
+          "settledRate": 119.11,
+          "mib": 516.56,
+          "processes": 5
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5547,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5565,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2878.77,
+          "cpu": 3170.84,
+          "settledRate": 1097.84,
+          "mib": 900.79,
+          "processes": 5
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 134884,
+            "scroll": 0,
+            "height": 49280,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 134884,
+            "scroll": 1200,
+            "height": 49280,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1430.04,
+          "cpu": 1213.14,
+          "settledRate": 735,
+          "mib": 696.86,
+          "processes": 6
+        },
+        {
+          "first": {
+            "chars": 126585,
+            "scroll": 0,
+            "height": 47246,
+            "controls": 3561,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 126719,
+            "scroll": 1200,
+            "height": 47246,
+            "controls": 3561,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1332.49,
+          "cpu": 2099.78,
+          "settledRate": 1457.53,
+          "mib": 913.91,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 20448,
+            "scroll": 0,
+            "height": 7654,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 20448,
+            "scroll": 1200,
+            "height": 7654,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1262.42,
+          "cpu": 823.33,
+          "settledRate": 501.12,
+          "mib": 1053.3,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1295.45,
+          "cpu": 1267.74,
+          "settledRate": 842.95,
+          "mib": 1230.27,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27703,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27703,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1371.9,
+          "cpu": 1408.74,
+          "settledRate": 913.8,
+          "mib": 1403.99,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 58827,
+            "scroll": 0,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 58827,
+            "scroll": 1200,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1373.78,
+          "cpu": 1199,
+          "settledRate": 701.63,
+          "mib": 1554.84,
+          "processes": 12
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 23.69,
+        "processes": 11,
+        "renderers": null,
+        "ms": 11162.96,
+        "cpu": 9973.44,
+        "mib": 1490.7,
+        "baseline": 529.75
+      }
+    },
+    {
+      "arm": "repeat",
+      "round": 0,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 3364.57,
+          "cpu": 1480.57,
+          "settledRate": 408.94,
+          "mib": 531.85,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3708,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3712,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2775.67,
+          "cpu": 2310.58,
+          "settledRate": 707.73,
+          "mib": 673.15,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3853,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3853,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2330.87,
+          "cpu": 315.79,
+          "settledRate": 49.15,
+          "mib": 431.18,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2858.16,
+          "cpu": 1942.51,
+          "settledRate": 623.46,
+          "mib": 791.93,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 134884,
+            "scroll": 0,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 134884,
+            "scroll": 1200,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1557.07,
+          "cpu": 673.34,
+          "settledRate": 348.33,
+          "mib": 627.62,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125208,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125208,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1274.6,
+          "cpu": 682.21,
+          "settledRate": 465.34,
+          "mib": 747.21,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 21825,
+            "scroll": 0,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21959,
+            "scroll": 1200,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1229.75,
+          "cpu": 751.64,
+          "settledRate": 549.65,
+          "mib": 832.79,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68253,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68253,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1234.39,
+          "cpu": 613.35,
+          "settledRate": 430.56,
+          "mib": 932.89,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 59859,
+            "scroll": 0,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59859,
+            "scroll": 1200,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1297.46,
+          "cpu": 650.11,
+          "settledRate": 436.82,
+          "mib": 1039.91,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1241.71,
+          "cpu": 824.62,
+          "settledRate": 594.89,
+          "mib": 1192.74,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 38.65,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 10078.3,
+        "cpu": 5039.54,
+        "mib": 1074.58,
+        "baseline": 502.48
+      }
+    },
+    {
+      "arm": "site",
+      "round": 0,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2940.36,
+          "cpu": 1430.77,
+          "settledRate": 392.6,
+          "mib": 534.92,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3768,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3773,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2997.77,
+          "cpu": 2276.7,
+          "settledRate": 679.52,
+          "mib": 670.56,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3853,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3853,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2416.67,
+          "cpu": 311.83,
+          "settledRate": 45.89,
+          "mib": 425.23,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2845.73,
+          "cpu": 1893.68,
+          "settledRate": 619.21,
+          "mib": 806.63,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1547.38,
+          "cpu": 905.6,
+          "settledRate": 534.05,
+          "mib": 681.74,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125839,
+            "scroll": 0,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125839,
+            "scroll": 1200,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1343.14,
+          "cpu": 803.2,
+          "settledRate": 459.3,
+          "mib": 787.92,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 21079,
+            "scroll": 0,
+            "height": 7937,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21079,
+            "scroll": 1200,
+            "height": 7937,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1277.68,
+          "cpu": 821.31,
+          "settledRate": 561.16,
+          "mib": 799.03,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 68253,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68253,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1286.87,
+          "cpu": 659.92,
+          "settledRate": 406.83,
+          "mib": 826.54,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1337.85,
+          "cpu": 712.38,
+          "settledRate": 367.83,
+          "mib": 874.98,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1304.98,
+          "cpu": 802.96,
+          "settledRate": 496.42,
+          "mib": 970.23,
+          "processes": 8
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 29.31,
+        "processes": 7,
+        "renderers": 3,
+        "ms": 10325.63,
+        "cpu": 5440.45,
+        "mib": 844.43,
+        "baseline": 506.43
+      }
+    },
+    {
+      "arm": "firefox",
+      "round": 1,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1194.9000244140625,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2356.68,
+          "cpu": 2228.17,
+          "settledRate": 647.58,
+          "mib": 533.45,
+          "processes": 5
+        },
+        "github": {
+          "first": {
+            "chars": 3684,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3692,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2668.11,
+          "cpu": 3434.58,
+          "settledRate": 1027.82,
+          "mib": 962.76,
+          "processes": 5
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3853,
+            "scroll": 0,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3853,
+            "scroll": 487.3333435058594,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2322.19,
+          "cpu": 793.98,
+          "settledRate": 319.13,
+          "mib": 525.15,
+          "processes": 5
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5547,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5565,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2898.31,
+          "cpu": 3107.64,
+          "settledRate": 1033.51,
+          "mib": 924.78,
+          "processes": 5
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 134886,
+            "scroll": 0,
+            "height": 49280,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 134886,
+            "scroll": 1200,
+            "height": 49280,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1444.45,
+          "cpu": 1426.96,
+          "settledRate": 755.46,
+          "mib": 689.17,
+          "processes": 6
+        },
+        {
+          "first": {
+            "chars": 126585,
+            "scroll": 0,
+            "height": 47246,
+            "controls": 3561,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 126719,
+            "scroll": 1200,
+            "height": 47246,
+            "controls": 3561,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1335.17,
+          "cpu": 2013.36,
+          "settledRate": 1367.98,
+          "mib": 909.28,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 21079,
+            "scroll": 0,
+            "height": 7952,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21079,
+            "scroll": 1200,
+            "height": 7952,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1295.39,
+          "cpu": 1077.72,
+          "settledRate": 711.87,
+          "mib": 1078.27,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1380.42,
+          "cpu": 1385.25,
+          "settledRate": 889.98,
+          "mib": 1243.08,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27703,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27703,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1300.45,
+          "cpu": 1331.48,
+          "settledRate": 890.29,
+          "mib": 1414.79,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 58825,
+            "scroll": 0,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 58825,
+            "scroll": 1200,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1297.5,
+          "cpu": 1266.91,
+          "settledRate": 829.1,
+          "mib": 1574.38,
+          "processes": 12
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 24.36,
+        "processes": 11,
+        "renderers": null,
+        "ms": 11150.37,
+        "cpu": 10508.91,
+        "mib": 1511.88,
+        "baseline": 553.82
+      }
+    },
+    {
+      "arm": "repeat",
+      "round": 1,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2834.62,
+          "cpu": 1522.95,
+          "settledRate": 427.67,
+          "mib": 534.49,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3738,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3743,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2801.27,
+          "cpu": 2323.03,
+          "settledRate": 716.41,
+          "mib": 673.38,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3853,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3853,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2424.66,
+          "cpu": 367.31,
+          "settledRate": 65.13,
+          "mib": 426.41,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2797.56,
+          "cpu": 1996.62,
+          "settledRate": 676.53,
+          "mib": 803.63,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1595.1,
+          "cpu": 934.74,
+          "settledRate": 547.61,
+          "mib": 686.01,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125210,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125210,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1249.52,
+          "cpu": 683.44,
+          "settledRate": 473.35,
+          "mib": 807,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 20450,
+            "scroll": 0,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 20450,
+            "scroll": 1200,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1280.05,
+          "cpu": 628.38,
+          "settledRate": 370.61,
+          "mib": 831.58,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68251,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68251,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1323.46,
+          "cpu": 654.02,
+          "settledRate": 366.78,
+          "mib": 944.95,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1237.21,
+          "cpu": 782.45,
+          "settledRate": 555.33,
+          "mib": 1090.58,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 58825,
+            "scroll": 0,
+            "height": 24841,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 58825,
+            "scroll": 1200,
+            "height": 24841,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1283.57,
+          "cpu": 937.88,
+          "settledRate": 671.05,
+          "mib": 1207.83,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 44.45,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 10207.23,
+        "cpu": 5399.54,
+        "mib": 1083.16,
+        "baseline": 494.15
+      }
+    },
+    {
+      "arm": "site",
+      "round": 1,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2818.19,
+          "cpu": 1388.54,
+          "settledRate": 379.57,
+          "mib": 534.68,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3735,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3740,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2641.91,
+          "cpu": 2236.49,
+          "settledRate": 691.99,
+          "mib": 673.7,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2413.33,
+          "cpu": 343.6,
+          "settledRate": 53.2,
+          "mib": 429.6,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2823.67,
+          "cpu": 2049.85,
+          "settledRate": 672.74,
+          "mib": 779.18,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1542.43,
+          "cpu": 914.23,
+          "settledRate": 537.3,
+          "mib": 674.84,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125839,
+            "scroll": 0,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125839,
+            "scroll": 1200,
+            "height": 47041,
+            "controls": 3551,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1340.89,
+          "cpu": 780.16,
+          "settledRate": 431.05,
+          "mib": 776.64,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 21079,
+            "scroll": 0,
+            "height": 7937,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21079,
+            "scroll": 1200,
+            "height": 7937,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1258.66,
+          "cpu": 734.96,
+          "settledRate": 498.56,
+          "mib": 806.76,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1271.61,
+          "cpu": 683.62,
+          "settledRate": 422.1,
+          "mib": 844.4,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1291.09,
+          "cpu": 678.78,
+          "settledRate": 397.95,
+          "mib": 903.21,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1307.95,
+          "cpu": 846.38,
+          "settledRate": 524.67,
+          "mib": 977.23,
+          "processes": 8
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 34.38,
+        "processes": 7,
+        "renderers": 3,
+        "ms": 10242.22,
+        "cpu": 5187.12,
+        "mib": 836.56,
+        "baseline": 502.88
+      }
+    },
+    {
+      "arm": "chrome",
+      "round": 1,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2805.9,
+          "cpu": 1353.49,
+          "settledRate": 343.35,
+          "mib": 539.35,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3714,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3724,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2785.52,
+          "cpu": 2305.41,
+          "settledRate": 720.5,
+          "mib": 670.73,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2425.13,
+          "cpu": 256.96,
+          "settledRate": 35.46,
+          "mib": 428.57,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2708.75,
+          "cpu": 1651.32,
+          "settledRate": 556.88,
+          "mib": 782.38,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1712.53,
+          "cpu": 922.5,
+          "settledRate": 525.05,
+          "mib": 676.76,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125210,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125210,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1251.61,
+          "cpu": 636.91,
+          "settledRate": 425.79,
+          "mib": 792.86,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 20450,
+            "scroll": 0,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 20450,
+            "scroll": 1200,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1266.82,
+          "cpu": 548.19,
+          "settledRate": 305.72,
+          "mib": 836.65,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68251,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68251,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1231.85,
+          "cpu": 578.19,
+          "settledRate": 387.66,
+          "mib": 936.34,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 59857,
+            "scroll": 0,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59857,
+            "scroll": 1200,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1244.44,
+          "cpu": 586.87,
+          "settledRate": 389.09,
+          "mib": 1048.61,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1232.83,
+          "cpu": 755.29,
+          "settledRate": 538.71,
+          "mib": 1194.49,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 29.42,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 10159.78,
+        "cpu": 4695.39,
+        "mib": 1178.58,
+        "baseline": 493.18
+      }
+    },
+    {
+      "arm": "repeat",
+      "round": 2,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2904.75,
+          "cpu": 1362.69,
+          "settledRate": 368.11,
+          "mib": 533.63,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3666,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3671,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2807.85,
+          "cpu": 2285.98,
+          "settledRate": 699.13,
+          "mib": 677.95,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2318.24,
+          "cpu": 271.42,
+          "settledRate": 36.34,
+          "mib": 427.71,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2690.52,
+          "cpu": 1656.26,
+          "settledRate": 500.58,
+          "mib": 781.57,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49650,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1528.31,
+          "cpu": 882.59,
+          "settledRate": 516.5,
+          "mib": 671.96,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125208,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125208,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1312.48,
+          "cpu": 645.23,
+          "settledRate": 434.63,
+          "mib": 790.45,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 20450,
+            "scroll": 0,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 20450,
+            "scroll": 1200,
+            "height": 7638,
+            "controls": 1275,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1260.42,
+          "cpu": 533.34,
+          "settledRate": 294.37,
+          "mib": 840,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68253,
+            "scroll": 0,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68253,
+            "scroll": 1200,
+            "height": 28151,
+            "controls": 2264,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1227.71,
+          "cpu": 570.57,
+          "settledRate": 390.23,
+          "mib": 941.34,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 59857,
+            "scroll": 0,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59857,
+            "scroll": 1200,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1294.27,
+          "cpu": 633.57,
+          "settledRate": 344.12,
+          "mib": 1042.3,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1328.38,
+          "cpu": 822.04,
+          "settledRate": 484.95,
+          "mib": 1194.28,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 39.05,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 10179.43,
+        "cpu": 4882.45,
+        "mib": 1079.88,
+        "baseline": 498.73
+      }
+    },
+    {
+      "arm": "site",
+      "round": 2,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2930.45,
+          "cpu": 1447.38,
+          "settledRate": 396.83,
+          "mib": 536.51,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3709,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3718,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2829.35,
+          "cpu": 2274.17,
+          "settledRate": 741.3,
+          "mib": 676.35,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2506.33,
+          "cpu": 376.59,
+          "settledRate": 69.49,
+          "mib": 431.37,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2920.25,
+          "cpu": 1918.28,
+          "settledRate": 654.66,
+          "mib": 813.77,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 134884,
+            "scroll": 0,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 134884,
+            "scroll": 1200,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1522.71,
+          "cpu": 702.36,
+          "settledRate": 365.01,
+          "mib": 632.88,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125210,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125210,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1313.6,
+          "cpu": 663.7,
+          "settledRate": 429.94,
+          "mib": 734.81,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 21825,
+            "scroll": 0,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21959,
+            "scroll": 1200,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1272.21,
+          "cpu": 691.55,
+          "settledRate": 452.23,
+          "mib": 796.2,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1320.88,
+          "cpu": 832.04,
+          "settledRate": 545.78,
+          "mib": 828.71,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 59857,
+            "scroll": 0,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59857,
+            "scroll": 1200,
+            "height": 27263,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1295.6,
+          "cpu": 676.29,
+          "settledRate": 397.41,
+          "mib": 869.06,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1318.43,
+          "cpu": 744.53,
+          "settledRate": 443.66,
+          "mib": 935.93,
+          "processes": 8
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 44.68,
+        "processes": 7,
+        "renderers": 3,
+        "ms": 10278.38,
+        "cpu": 5049.08,
+        "mib": 792.71,
+        "baseline": 516.37
+      }
+    },
+    {
+      "arm": "chrome",
+      "round": 2,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1200,
+            "height": 18159,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2917.34,
+          "cpu": 1501.97,
+          "settledRate": 406.33,
+          "mib": 517.88,
+          "processes": 8
+        },
+        "github": {
+          "first": {
+            "chars": 3656,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3666,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2789.93,
+          "cpu": 2336.51,
+          "settledRate": 732.79,
+          "mib": 679.96,
+          "processes": 7
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 449,
+            "height": 1249,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2358.34,
+          "cpu": 320.27,
+          "settledRate": 61.23,
+          "mib": 404.31,
+          "processes": 7
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5536,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5555,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 3104.27,
+          "cpu": 1981.8,
+          "settledRate": 661.6,
+          "mib": 810.31,
+          "processes": 7
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 134886,
+            "scroll": 0,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 134886,
+            "scroll": 1200,
+            "height": 49166,
+            "controls": 4120,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1680.19,
+          "cpu": 718.99,
+          "settledRate": 349.7,
+          "mib": 636.46,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 125210,
+            "scroll": 0,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125210,
+            "scroll": 1200,
+            "height": 46742,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1524.69,
+          "cpu": 710.46,
+          "settledRate": 291,
+          "mib": 756.59,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 21825,
+            "scroll": 0,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21959,
+            "scroll": 1200,
+            "height": 8122,
+            "controls": 1385,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1263.17,
+          "cpu": 777.28,
+          "settledRate": 564.7,
+          "mib": 836.56,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28449,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1230.29,
+          "cpu": 727.84,
+          "settledRate": 521.69,
+          "mib": 973.83,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 60488,
+            "scroll": 0,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 60488,
+            "scroll": 1200,
+            "height": 27562,
+            "controls": 1506,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1659.65,
+          "cpu": 948.35,
+          "settledRate": 509.16,
+          "mib": 1126.38,
+          "processes": 12
+        },
+        {
+          "first": {
+            "chars": 59456,
+            "scroll": 0,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59456,
+            "scroll": 1200,
+            "height": 25140,
+            "controls": 1915,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1445.9,
+          "cpu": 966.56,
+          "settledRate": 547.3,
+          "mib": 1279.66,
+          "processes": 13
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 38.92,
+        "processes": 12,
+        "renderers": 8,
+        "ms": 11027.33,
+        "cpu": 5522.05,
+        "mib": 1156.41,
+        "baseline": 508.34
+      }
+    },
+    {
+      "arm": "firefox",
+      "round": 2,
+      "visits": {
+        "mdn": {
+          "first": {
+            "chars": 17578,
+            "scroll": 0,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 17578,
+            "scroll": 1195.9832763671875,
+            "height": 18113,
+            "controls": 1686,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2329.33,
+          "cpu": 2441.27,
+          "settledRate": 795.88,
+          "mib": 534.15,
+          "processes": 5
+        },
+        "github": {
+          "first": {
+            "chars": 3649,
+            "scroll": 0,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3655,
+            "scroll": 1200,
+            "height": 8410,
+            "controls": 189,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2678.99,
+          "cpu": 3858.87,
+          "settledRate": 1115.07,
+          "mib": 974.29,
+          "processes": 5
+        },
+        "hackernews": {
+          "first": {
+            "chars": 3852,
+            "scroll": 0,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 3852,
+            "scroll": 487.3333435058594,
+            "height": 1287,
+            "controls": 201,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2311.9,
+          "cpu": 807.44,
+          "settledRate": 331.82,
+          "mib": 535.78,
+          "processes": 5
+        },
+        "steam": {
+          "first": {
+            "chars": 13933,
+            "scroll": 0,
+            "height": 5547,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 14341,
+            "scroll": 1200,
+            "height": 5565,
+            "controls": 362,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 2729.93,
+          "cpu": 3071.75,
+          "settledRate": 1038.03,
+          "mib": 924.54,
+          "processes": 5
+        }
+      },
+      "articles": [
+        {
+          "first": {
+            "chars": 136261,
+            "scroll": 0,
+            "height": 49765,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 136395,
+            "scroll": 1200,
+            "height": 49765,
+            "controls": 4230,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1523.24,
+          "cpu": 1964,
+          "settledRate": 1358.4,
+          "mib": 726.37,
+          "processes": 6
+        },
+        {
+          "first": {
+            "chars": 125208,
+            "scroll": 0,
+            "height": 46762,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 125208,
+            "scroll": 1200,
+            "height": 46762,
+            "controls": 3451,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1335.74,
+          "cpu": 1335.13,
+          "settledRate": 813.05,
+          "mib": 918,
+          "processes": 8
+        },
+        {
+          "first": {
+            "chars": 21079,
+            "scroll": 0,
+            "height": 7952,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 21079,
+            "scroll": 1200,
+            "height": 7952,
+            "controls": 1375,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1329.14,
+          "cpu": 1013.7,
+          "settledRate": 639.11,
+          "mib": 1084.68,
+          "processes": 9
+        },
+        {
+          "first": {
+            "chars": 68882,
+            "scroll": 0,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 68882,
+            "scroll": 1200,
+            "height": 28680,
+            "controls": 2364,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1292.12,
+          "cpu": 1538.53,
+          "settledRate": 1028.49,
+          "mib": 1264.63,
+          "processes": 10
+        },
+        {
+          "first": {
+            "chars": 59857,
+            "scroll": 0,
+            "height": 27405,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 59857,
+            "scroll": 1200,
+            "height": 27405,
+            "controls": 1406,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1284.35,
+          "cpu": 1142,
+          "settledRate": 738.85,
+          "mib": 1411.63,
+          "processes": 11
+        },
+        {
+          "first": {
+            "chars": 58827,
+            "scroll": 0,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "last": {
+            "chars": 58827,
+            "scroll": 1200,
+            "height": 24919,
+            "controls": 1815,
+            "visible": true,
+            "challenge": false
+          },
+          "ms": 1285.28,
+          "cpu": 1077.06,
+          "settledRate": 660.64,
+          "mib": 1566.62,
+          "processes": 12
+        }
+      ],
+      "bundle": {
+        "active": 6,
+        "tabs": 6,
+        "valid": true,
+        "returnMs": 31.72,
+        "processes": 11,
+        "renderers": null,
+        "ms": 11156.57,
+        "cpu": 10081.74,
+        "mib": 1501.15,
+        "baseline": 557.22
+      }
+    }
+  ]
+}

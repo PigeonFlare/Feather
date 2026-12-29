@@ -1,0 +1,627 @@
+{
+  "version": "Chrome/161.0.8219.4",
+  "sites": {
+    "github": "https://github.com/",
+    "cloudflare": "https://www.cloudflare.com/",
+    "steam": "https://store.steampowered.com/"
+  },
+  "source": "8babf24c41f9162db5209e7f73635abc482748511de7bfde7bb0c565e409083b",
+  "rows": [
+    {
+      "site": "github",
+      "phase": "early",
+      "ms": 4004.41,
+      "cpu": {
+        "browser": 99.59,
+        "renderer": 1283.48,
+        "GPU": 1011.08,
+        "network.mojom.NetworkService": 24.22,
+        "storage.mojom.StorageService": 1.28
+      },
+      "metrics": {
+        "ThreadTime": 911.1,
+        "ScriptDuration": 152.2,
+        "LayoutDuration": 5.77,
+        "RecalcStyleDuration": 106.47,
+        "TaskDuration": 850.27,
+        "LayoutCount": 99,
+        "RecalcStyleCount": 242
+      },
+      "start": {
+        "videos": 2,
+        "playing": 0,
+        "sourced": 2,
+        "decoded": 4,
+        "animations": 19,
+        "canvas": 3,
+        "visible": true
+      },
+      "end": {
+        "videos": 2,
+        "playing": 0,
+        "sourced": 2,
+        "decoded": 4,
+        "animations": 24,
+        "canvas": 3,
+        "visible": true
+      },
+      "samples": 2004,
+      "scripts": [
+        [
+          "(idle)",
+          3106.53
+        ],
+        [
+          "(program)",
+          794.03
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js",
+          89.31
+        ],
+        [
+          "github.githubassets.com/34948-193fdb8f30ea8a6b.js",
+          10.36
+        ],
+        [
+          "(garbage collector)",
+          4.89
+        ],
+        [
+          "github.githubassets.com/core-a17bd490b690d8da.js",
+          2.04
+        ],
+        [
+          "github.githubassets.com/react-dom-client-1601a12e3a58714f.js",
+          2.03
+        ],
+        [
+          "github.githubassets.com/96683-4e0d0bbb3a2d927d.js",
+          1.95
+        ],
+        [
+          "getAnimations",
+          1.9
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          3106.53
+        ],
+        [
+          "(program)",
+          794.03
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js anonymous",
+          20.48
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js compose",
+          9.14
+        ],
+        [
+          "(garbage collector)",
+          4.89
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js uniformMatrix3fv",
+          4.24
+        ],
+        [
+          "github.githubassets.com/34948-193fdb8f30ea8a6b.js t",
+          4.23
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js init",
+          4.03
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js applyMatrix4",
+          3.95
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js render",
+          3.88
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js bindVertexArray",
+          3.88
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js clear",
+          3.79
+        ]
+      ]
+    },
+    {
+      "site": "github",
+      "phase": "late",
+      "ms": 4002.05,
+      "cpu": {
+        "browser": 61.86,
+        "renderer": 1262.04,
+        "GPU": 1039.81,
+        "network.mojom.NetworkService": 2.2,
+        "storage.mojom.StorageService": 0
+      },
+      "metrics": {
+        "ThreadTime": 805.69,
+        "ScriptDuration": 108.38,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 92.87,
+        "TaskDuration": 745.84,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 241
+      },
+      "start": {
+        "videos": 2,
+        "playing": 0,
+        "sourced": 2,
+        "decoded": 4,
+        "animations": 18,
+        "canvas": 3,
+        "visible": true
+      },
+      "end": {
+        "videos": 2,
+        "playing": 0,
+        "sourced": 2,
+        "decoded": 4,
+        "animations": 18,
+        "canvas": 3,
+        "visible": true
+      },
+      "samples": 2063,
+      "scripts": [
+        [
+          "(idle)",
+          3215.18
+        ],
+        [
+          "(program)",
+          692
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js",
+          81.09
+        ],
+        [
+          "github.githubassets.com/landing-pages-156955076a7c1ee9.js",
+          11.49
+        ],
+        [
+          "github.githubassets.com/react-dom-client-1601a12e3a58714f.js",
+          3.78
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          3215.18
+        ],
+        [
+          "(program)",
+          692
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js anonymous",
+          29.08
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js multiplyMatrices",
+          4.11
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js useProgram",
+          3.96
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js drawElements",
+          3.95
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js uniformMatrix4fv",
+          3.77
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js clear",
+          3.77
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js uniform3f",
+          3.73
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js setup",
+          3.67
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js updateMatrixWorld",
+          2.42
+        ],
+        [
+          "github.githubassets.com/37473-d7232e6b1d7c8fed.js lerp",
+          2.34
+        ]
+      ]
+    },
+    {
+      "site": "cloudflare",
+      "phase": "early",
+      "ms": 4006.05,
+      "cpu": {
+        "browser": 10.72,
+        "renderer": 1718.4,
+        "GPU": 754.32,
+        "network.mojom.NetworkService": 0.28,
+        "storage.mojom.StorageService": 0.94
+      },
+      "metrics": {
+        "ThreadTime": 1347.79,
+        "ScriptDuration": 97.59,
+        "LayoutDuration": 18.59,
+        "RecalcStyleDuration": 649.13,
+        "TaskDuration": 1302.5,
+        "LayoutCount": 142,
+        "RecalcStyleCount": 180
+      },
+      "start": {
+        "videos": 1,
+        "playing": 1,
+        "sourced": 1,
+        "decoded": 33,
+        "animations": 231,
+        "canvas": 1,
+        "visible": true
+      },
+      "end": {
+        "videos": 1,
+        "playing": 1,
+        "sourced": 1,
+        "decoded": 153,
+        "animations": 228,
+        "canvas": 1,
+        "visible": true
+      },
+      "samples": 2066,
+      "scripts": [
+        [
+          "(idle)",
+          2613.11
+        ],
+        [
+          "(program)",
+          1221.9
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js",
+          142.11
+        ],
+        [
+          "www.cloudflare.com/_shipping.CHgV-VVX.js",
+          13.28
+        ],
+        [
+          "www.cloudflare.com/proxy.Zs9tcg7y.js",
+          13.08
+        ],
+        [
+          "www.cloudflare.com/client.NJmn-zt1.js",
+          8.58
+        ],
+        [
+          "anonymous",
+          3.81
+        ],
+        [
+          "set __gppLocator",
+          1.89
+        ],
+        [
+          "getAnimations",
+          1.89
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          2613.11
+        ],
+        [
+          "(program)",
+          1221.9
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js u",
+          74.06
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js Dr",
+          23.02
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js e.render",
+          22.28
+        ],
+        [
+          "www.cloudflare.com/_shipping.CHgV-VVX.js getBoundingClientRect",
+          9.36
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js render",
+          7.2
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js qi",
+          6.38
+        ],
+        [
+          "www.cloudflare.com/client.NJmn-zt1.js Rc",
+          4.75
+        ],
+        [
+          "anonymous",
+          3.81
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js $e",
+          3.09
+        ],
+        [
+          "www.cloudflare.com/proxy.Zs9tcg7y.js $i",
+          2.82
+        ]
+      ]
+    },
+    {
+      "site": "cloudflare",
+      "phase": "late",
+      "ms": 4009.86,
+      "cpu": {
+        "browser": 4.41,
+        "renderer": 1957.71,
+        "GPU": 720.95,
+        "network.mojom.NetworkService": 1.62,
+        "storage.mojom.StorageService": 0
+      },
+      "metrics": {
+        "ThreadTime": 1316.46,
+        "ScriptDuration": 88.22,
+        "LayoutDuration": 16.62,
+        "RecalcStyleDuration": 633.85,
+        "TaskDuration": 1271.42,
+        "LayoutCount": 126,
+        "RecalcStyleCount": 155
+      },
+      "start": {
+        "videos": 1,
+        "playing": 1,
+        "sourced": 1,
+        "decoded": 334,
+        "animations": 228,
+        "canvas": 1,
+        "visible": true
+      },
+      "end": {
+        "videos": 1,
+        "playing": 1,
+        "sourced": 1,
+        "decoded": 454,
+        "animations": 228,
+        "canvas": 1,
+        "visible": true
+      },
+      "samples": 2039,
+      "scripts": [
+        [
+          "(idle)",
+          2633.56
+        ],
+        [
+          "(program)",
+          1199.04
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js",
+          135.33
+        ],
+        [
+          "(garbage collector)",
+          15.35
+        ],
+        [
+          "www.cloudflare.com/proxy.Zs9tcg7y.js",
+          11.84
+        ],
+        [
+          "www.cloudflare.com/client.NJmn-zt1.js",
+          8.47
+        ],
+        [
+          "www.cloudflare.com/_shipping.CHgV-VVX.js",
+          5.76
+        ],
+        [
+          "www.cloudflare.com/_infinite-slider.Ccg8W9AS.js",
+          1.93
+        ],
+        [
+          "getAnimations",
+          1.9
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          2633.56
+        ],
+        [
+          "(program)",
+          1199.04
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js u",
+          76.16
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js e.render",
+          22.56
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js Dr",
+          17.97
+        ],
+        [
+          "(garbage collector)",
+          15.35
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js $e",
+          6.99
+        ],
+        [
+          "www.cloudflare.com/client.NJmn-zt1.js Zc",
+          6.6
+        ],
+        [
+          "www.cloudflare.com/_shipping.CHgV-VVX.js getBoundingClientRect",
+          5.76
+        ],
+        [
+          "www.cloudflare.com/proxy.Zs9tcg7y.js fl",
+          5.4
+        ],
+        [
+          "www.cloudflare.com/index.DEuOKImm.js render",
+          3.84
+        ],
+        [
+          "www.cloudflare.com/proxy.Zs9tcg7y.js m",
+          3.81
+        ]
+      ]
+    },
+    {
+      "site": "steam",
+      "phase": "early",
+      "ms": 4003.5,
+      "cpu": {
+        "browser": 20.4,
+        "renderer": 1657.85,
+        "GPU": 521.67,
+        "network.mojom.NetworkService": 0.75,
+        "storage.mojom.StorageService": 0.41
+      },
+      "metrics": {
+        "ThreadTime": 580.86,
+        "ScriptDuration": 1.05,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 77.71,
+        "TaskDuration": 519.18,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 241
+      },
+      "start": {
+        "videos": 44,
+        "playing": 1,
+        "sourced": 44,
+        "decoded": 53,
+        "animations": 2,
+        "canvas": 0,
+        "visible": true
+      },
+      "end": {
+        "videos": 44,
+        "playing": 1,
+        "sourced": 44,
+        "decoded": 149,
+        "animations": 2,
+        "canvas": 0,
+        "visible": true
+      },
+      "samples": 2034,
+      "scripts": [
+        [
+          "(idle)",
+          3495.14
+        ],
+        [
+          "(program)",
+          511.29
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          3495.14
+        ],
+        [
+          "(program)",
+          511.29
+        ]
+      ]
+    },
+    {
+      "site": "steam",
+      "phase": "late",
+      "ms": 4003.92,
+      "cpu": {
+        "browser": 9.96,
+        "renderer": 1757.7,
+        "GPU": 486.57,
+        "network.mojom.NetworkService": 4.53,
+        "storage.mojom.StorageService": 0.03
+      },
+      "metrics": {
+        "ThreadTime": 563.23,
+        "ScriptDuration": 0.86,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 77.45,
+        "TaskDuration": 505.44,
+        "LayoutCount": 0,
+        "RecalcStyleCount": 241
+      },
+      "start": {
+        "videos": 44,
+        "playing": 1,
+        "sourced": 44,
+        "decoded": 293,
+        "animations": 2,
+        "canvas": 0,
+        "visible": true
+      },
+      "end": {
+        "videos": 44,
+        "playing": 1,
+        "sourced": 44,
+        "decoded": 388,
+        "animations": 2,
+        "canvas": 0,
+        "visible": true
+      },
+      "samples": 2025,
+      "scripts": [
+        [
+          "(idle)",
+          3538.61
+        ],
+        [
+          "(program)",
+          466.61
+        ]
+      ],
+      "frames": [
+        [
+          "(idle)",
+          3538.61
+        ],
+        [
+          "(program)",
+          466.61
+        ]
+      ]
+    }
+  ]
+}

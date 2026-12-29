@@ -2,7 +2,7 @@
 
 Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Use Auto across HTTPS sites or choose individual sites and sections. There is no desktop app, account, telemetry or remote code.
 
-[Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
+[20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
 
 ## Install
 
@@ -20,7 +20,7 @@ This is an unpacked preview. It has not been published to the Chrome Web Store. 
 - **For automatic checks across HTTPS sites**, open **Settings → Auto on HTTPS sites**, approve Chrome’s access prompt and reload open tabs. This broader grant is optional. HTTP pages still require individual approval. Existing site and section rules take priority.
 - **To opt out**, choose **Turn off for this site**. Under the broader mode this saves a local host exception. Restore it in Settings. Turn off the HTTPS switch to release that broad permission. A separate site rule can remain active with its own grant.
 
-Auto checks once at document end. It looks for at least 32 distant decorative CSS loops or three distant eligible videos and leaves other content alone. These thresholds are estimates. Auto can miss content added later, and even a check that makes no changes costs CPU and memory. On most public pages we tested there was nothing to optimize. For the lowest overhead use Auto on selected sites.
+Auto checks once at document end. It looks for at least 32 distant decorative CSS loops or three distant eligible videos and leaves other content alone. These thresholds are estimates. Auto can miss content added later, and even a check that makes no changes costs CPU and memory. Auto acted on one of 20 signed-out pages in our [field study](docs/field.md). Adding Auto to uBlock Origin Lite and Memory Saver showed no reliable CPU or memory saving. Start with selected sites.
 
 Auto replaces the individual page options. It never enables image deferral, ad filtering or prerender limits on its own. It does not save the pages it checks or send browsing data anywhere. The popup reports the current state when opened. Pause all stops future checks until resumed.
 

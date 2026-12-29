@@ -1,0 +1,50 @@
+'use strict'
+const assert=require('node:assert/strict')
+const {spawnSync}=require('node:child_process')
+const {cpuTracker,footprint}=require('../bench/field-metrics.cjs')
+const {median,paired,acted,hasEmbed,valid,pooled,analyze}=require('../bench/field-report.cjs')
+const cpu=cpuTracker()
+assert.equal(cpu([{id:1,cpuTime:1},{id:2,cpuTime:0.3}]),0)
+assert.equal(cpu([{id:1,cpuTime:1.1},{id:3,cpuTime:0.1}]),200)
+assert.equal(cpu([{id:3,cpuTime:0.2}]),300)
+const samples=[{ms:5,MiB:50,cpuMs:0},{ms:15,MiB:150,cpuMs:50},{ms:45,MiB:250,cpuMs:100}]
+assert.deepEqual(footprint(samples),{peak:250,mean:175})
+assert.throws(()=>footprint(samples.slice().reverse()))
+assert.throws(()=>footprint([{ms:0,MiB:null},samples[1]]))
+assert.equal(median([9,5,1,7]),6)
+assert.equal(median([]),null)
+assert.deepEqual(paired([[100,80],[10,11]],x=>x),{n:2,base:55,test:45.5,deltaPct:-5,absPct:15,lower:1,min:-20,max:10})
+assert(!acted({before:{controller:true},after:{skip:true}}))
+assert(acted({before:{motion:12},after:{motion:0}}))
+assert(acted({after:{video:2}}))
+const embeds={youtube:0,map:0,social:0,vimeo:0,otherLarge:1,small:3}
+assert(!hasEmbed({embeds}))
+assert(hasEmbed({embeds,initialEmbeds:{...embeds,map:1}}))
+const arms=['stock','auto','stack','repeat','all']
+const data={postflight:true,arms,groups:[{a:'a',b:'b'}],rows:arms.map(arm=>({
+  arm,group:0,settleMs:42000,workers:[],ms:45,cpuMs:100,mean:175,peak:250,samples,
+  tabs:[{site:'a',scroll:1300,embeds,initialEmbeds:embeds,fcp:100},{site:'b',scroll:1700,embeds,initialEmbeds:embeds,fcp:200}],
+  returned:{visible:true,scroll:1300,chars:900,ms:25}
+}))}
+assert.equal(pooled([]),null)
+const ref=data.rows[0]
+assert.deepEqual(pooled([[ref,{...ref,cpuMs:125,mean:140}]]),{cpuMs:25,mean:-20,peak:0,ms:0})
+const last=data.rows.at(-1)
+assert(valid(last))
+last.returned.scroll=500
+assert(!valid(last))
+last.returned.scroll=1300
+last.tabs[1].skip='challenge'
+const result=analyze(data)
+const vsStack=result.comparisons.find(c=>c.arm==='all'&&c.baseline==='stack')
+assert.equal(vsStack.complete.mean.n,0)
+assert.equal(vsStack.attempted.mean.n,1)
+assert.equal(vsStack.fcp.n,1)
+assert.equal(result.coverage.all.usable,1)
+assert.throws(()=>analyze({...data,postflight:false}))
+assert.throws(()=>analyze({...data,rows:data.rows.slice(1)}))
+for(const script of ['field','field-trace','field-scroll','field-player']){
+  const run=spawnSync(process.execPath,['bench/'+script+'.cjs'],{env:{...process.env,FEATHER_PUBLIC:'0'},encoding:'utf8'})
+  assert(run.status!==0&&run.stderr.includes('Public network disabled'))
+}
+console.log('PASS field opt-in, PID churn, weighted footprint, paired comparisons and missing trials')

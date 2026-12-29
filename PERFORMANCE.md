@@ -1,8 +1,8 @@
 # Feather 0.9.0 · Auto on public websites
 
-**Recommendation.** Start with individual sites. Auto intervened on one of seven usable public pages. The clearest live effect was fewer layouts on a page with a large animated graphic. We did not establish lower overall CPU or memory across ordinary browsing. Turning on Auto for all HTTPS sites trades the convenience of automatic discovery for permission to check each page and a small injection cost.
+**Recommendation.** Start with individual sites. In the [20-page field study](docs/field.md) Auto intervened only on Cloudflare. Adding Auto to uBlock Origin Lite and Maximum Memory Saver changed median paired CPU by +0.62% and time-weighted RAM by +2.60%. Both were within the typical gap between identical setups. The clearest live effect was fewer layouts on a page with a large animated graphic. We did not establish lower overall CPU or memory across ordinary browsing. Turning on Auto for all HTTPS sites trades the convenience of automatic discovery for permission to check each page and a small injection cost.
 
-## Public-page comparison
+## Earlier public-page comparison
 
 The [initial public run](bench/runs/auto-public-pilot-0.9.0.json) alternated stock Chrome and the installed extension in separate temporary profiles, three times per page. Values below are medians. Read CPU is renderer main-thread CPU during a 1.8-second stationary interval after the initial load. Memory is the sum of physical footprints across the browser processes reported at that checkpoint. Each browser retained its own caches, workers and process pool. Neither a gap in memory nor a difference on an untouched page isolates the effect of Feather.
 
@@ -77,6 +77,8 @@ The [fast-feed comparison](bench/runs/journey-spread-0.8.0.json) used six rounds
 |---|---:|---:|---:|---:|
 | Article main thread, ms | 31.45 | 33.14 | 33.14 | +1.67 |
 | Mean of five feed samples, MiB | 426.49 | 436.72 | 407.44 | −18.80 |
+| Time-weighted footprint across sampled feed and playback, MiB | 433.48 | 444.51 | 409.01 | −20.73 |
+| Sampled peak including playback, MiB | 489.28 | 500.14 | 474.01 | −14.05 |
 | Sampled peak before playback, MiB | 481.22 | 485.26 | 456.81 | −24.57 |
 | Footprint at 3 seconds, MiB | 252.50 | 264.81 | 231.57 | −19.25 |
 | Cumulative CPU through 3 seconds, ms | 629.17 | 680.26 | 580.65 | −51.30 |

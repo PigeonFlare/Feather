@@ -2,7 +2,41 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
-## Version 0.9.0
+## Public sessions for 0.9.0
+
+Use the [field study](field.md) to judge ordinary browsing claims. Local fixtures still test safety, rollback and specific mechanisms. The eight-site test below is an earlier pilot. Run public tests only with explicit permission for the named public sites. Use a quiet Mac, clang, the Node dependencies in the README, and a verified unpacked Chromium release of uBlock Origin Lite. Supply its directory as `UBOL`. Keep personal profiles closed to the harness. Neither browsing history nor Chrome preferences are inputs.
+
+```sh
+mkdir -p build
+FEATHER_PUBLIC=1 node bench/field.cjs "$UBOL" > build/field.json 2> build/field.log
+node bench/field-report.cjs build/field.json > build/summary.json
+FEATHER_PUBLIC=1 node bench/field-trace.cjs > build/trace.json
+FEATHER_PUBLIC=1 node bench/field-scroll.cjs > build/scroll.json
+FEATHER_PUBLIC=1 node bench/field-player.cjs "$UBOL" > build/player.json
+```
+
+Run these sequentially. The main study takes roughly nine minutes. It uses five independent temporary profiles, with one active workload at a time. The other browsers remain open on blank pages. Memory includes each measured browser's own processes. The test uses a temporary manifest with only the twenty listed origins granted. Normal users still choose where to allow Auto.
+
+- **stock** has no test extensions and Memory Saver off. **auto** adds per-site Auto.
+- **stack** uses uBlock Origin Lite with its enabled rulesets and Maximum Memory Saver. **repeat** independently repeats this baseline. **all** adds Auto to that baseline.
+- The harness configures Memory Saver in Chrome's UI. It verifies the controls, ruleset IDs and Auto registration before and after the run. It closes setup, restarts without Playwright auto-attachment, waits at least 40 seconds and rejects a live Feather worker at the start of any group. Workers that wake during the session count toward the result.
+- The group list and site order are fixed. Rotate arm order by one for each group. Each arm runs once in each ordinal position. Load one new tab per site, wait 2.1 seconds after the navigation response, send three wheel events, observe the page again, detach and leave it open. Switch back to the first tab and wait two animation frames, then sample for at least another 1.2 seconds. Close the four tabs before the next group. Profiles retain caches across groups.
+- Sample the macOS footprint of Chrome's reported process tree about twice per second, including navigation and tab return. Reject incomplete PID snapshots after retries. Integrate successive readings by the trapezoidal rule. Peak means the highest observed sample. CPU sums per-PID cumulative changes and includes new processes. Short-lived processes and work between a PID's last sample and exit can be missed. CPU per second helps check variation in network and session length.
+- Exclude incomplete, sparse, challenged, redirected or unpainted visits, missing Auto worlds and failed document scrolls on tall pages. A complete pair requires four valid visits on each side and a visible, populated return within 100 px of the saved position. Keep attempted results separately. The stricter sensitivity check also requires per-page text lengths within a factor of 1.25 and scroll differences within 300 px. These coarse checks cannot prove identical content or detect every consent overlay. First paint uses valid page pairs individually.
+- Compare **all** against **stack** first and **repeat** second. Include non-interventions in the primary denominator. Report median within-group percentage changes, wins, ranges and pooled results. For identical setups, look at median absolute differences. The five groups are distinct tasks. Each page has one observation per setup. A 5% point estimate alone is insufficient. Require a repeatable benefit relative to both controls beyond their own variation, without worse interaction or loading behavior. Repeat across days, machines and page mixes before recommending a change broadly.
+
+The separate CPU profiles summarize sampled frames and Chrome process counters during two four-second windows. The scroll check observes an untouched page at the top, three viewport heights down and back. The player test uses one deliberately selected real YouTube iframe on a loopback page. Warm up once, then alternate order over four pairs. Load immediately or reserve the same space until 3.2 seconds, then load in both cases. Verify the paused player UI and reject unavailable or broken players. A failed validation makes the test inconclusive. Never count this fixture in site coverage.
+
+For video compatibility, run the original instant jump and a second test with a 750 ms pause after scrolling. Both use a local generated test clip. Keep first-frame latency, stalls, playback progress and the final footprint. The weighted and peak rows include all available feed samples on playback trials. These fixtures do not measure memory during the preceding article or the return to the draft.
+
+```sh
+node bench/journey.cjs 6 --paired --auto --stress > build/jump.json
+node bench/journey.cjs 6 --paired --auto --stress --lead > build/lead.json
+node bench/journey-report.cjs build/jump.json
+node bench/journey-report.cjs build/lead.json
+```
+
+## Earlier 0.9.0 pilot
 
 These commands run public network tests only when explicitly requested. They are excluded from the normal test suite. Use a quiet machine, macOS with clang for memory readings, and Chrome for Testing with Playwright Core. Each public run creates disposable profiles, grants the test copy only the specified host patterns and stores aggregate timings and counts. No sign-in, challenge solving, ad clicks, request interception or personal profiles. Actual pages, redirects and network costs will change.
 

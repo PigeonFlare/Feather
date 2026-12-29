@@ -9,6 +9,7 @@ node tests/video.cjs
 node tests/visibility.cjs
 node tests/control.cjs
 node tests/auto.cjs
+node tests/field.cjs
 node bench/readiness.cjs >/dev/null
 node tests/extension.cjs
 node tests/sections.cjs

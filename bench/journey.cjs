@@ -11,6 +11,8 @@ const automatic=process.argv.includes('--auto')
 const stress=process.argv.includes('--stress')
 const spread=stress||process.argv.includes('--spread')
 const paired=process.argv.includes('--paired')
+const leadMs=process.argv.includes('--lead')?750:0
+assert(!leadMs||spread,'Use --lead with --spread or --stress so every pair plays')
 const harness=hash(fs.readFileSync(__filename))
 assert(Number.isInteger(rounds)&&rounds>0&&rounds<=50)
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feather-journey-'))
@@ -105,9 +107,13 @@ async function session(base,arm,pair,ext){
     row.ready=await p.evaluate(()=>ready.size)
     row.preload=await p.evaluate(()=>Array.from(document.querySelectorAll('video'),v=>[v.preload,v.readyState]))
     if(row.play){
-      row.playMs=await p.evaluate(async index=>{
+      if(leadMs){
+        await p.evaluate(i=>document.querySelectorAll('video')[i].scrollIntoView(),row.index)
+        await p.waitForTimeout(leadMs)
+      }
+      row.playMs=await p.evaluate(async ([index,lead])=>{
         const v=document.querySelectorAll('video')[index]
-        v.scrollIntoView()
+        if(!lead)v.scrollIntoView()
         v.muted=true
         window.stalls=0
         const start=performance.now()
@@ -117,8 +123,8 @@ async function session(base,arm,pair,ext){
         await Promise.race([v.play(),deadline])
         v.addEventListener('waiting',()=>window.stalls++)
         try{return await Promise.race([first,deadline])}finally{clearTimeout(timer)}
-      },row.index)
-      for(const ms of [3500,4200,5000])await sample(ms)
+      },[row.index,leadMs])
+      for(const ms of [3500,4200,5000])await sample(ms+leadMs)
       row.playback=await p.evaluate(index=>{
         const videos=document.querySelectorAll('video'),v=videos[index]
         return {stalls:window.stalls,dropped:v.getVideoPlaybackQuality().droppedVideoFrames,
@@ -146,7 +152,7 @@ async function run(){
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   try{
     let version
-    const report=()=>console.log(JSON.stringify({version,automatic,stress,spread,paired,sources,fileBytes:data.length,harness,rows},null,2))
+    const report=()=>console.log(JSON.stringify({version,automatic,stress,spread,paired,leadMs,sources,fileBytes:data.length,harness,rows},null,2))
     try{
       for(let pair=0;pair<rounds;pair++){
         for(let i=names.length-1;i>0;i--){

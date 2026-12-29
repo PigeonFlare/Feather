@@ -1,0 +1,140 @@
+{
+  "browser": "Chrome/161.0.8219.4",
+  "settings": {
+    "saver": "Maximum",
+    "rulesets": [
+      "easylist",
+      "easyprivacy",
+      "pgl",
+      "ublock-badware",
+      "ublock-filters",
+      "urlhaus-full"
+    ]
+  },
+  "url": "https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?autoplay=0",
+  "blocker": "2026.1228.1533",
+  "harness": "5a05b744ebc968c5b898f1a6867964be7fd322bf8b7fa783ea9040963f573a7b",
+  "rows": [
+    {
+      "pair": -1,
+      "held": false,
+      "initial": {
+        "ok": false,
+        "error": false,
+        "player": true,
+        "play": false,
+        "paused": true
+      },
+      "state": {
+        "ok": false,
+        "error": false,
+        "player": true,
+        "play": false,
+        "paused": true
+      },
+      "samples": [
+        {
+          "ms": 296.7,
+          "MiB": 483.9,
+          "cpuMs": 0
+        },
+        {
+          "ms": 403.77,
+          "MiB": 500.29,
+          "cpuMs": 90.31
+        },
+        {
+          "ms": 803.98,
+          "MiB": 469.93,
+          "cpuMs": 405.09
+        },
+        {
+          "ms": 1207.25,
+          "MiB": 601.28,
+          "cpuMs": 655.67
+        },
+        {
+          "ms": 1608.58,
+          "MiB": 601.25,
+          "cpuMs": 710.3
+        },
+        {
+          "ms": 2008.65,
+          "MiB": 599.26,
+          "cpuMs": 758.02
+        },
+        {
+          "ms": 2409.04,
+          "MiB": 387.26,
+          "cpuMs": 778.99
+        },
+        {
+          "ms": 2809.08,
+          "MiB": 365.2,
+          "cpuMs": 797.6
+        },
+        {
+          "ms": 3208.83,
+          "MiB": 365.21,
+          "cpuMs": 819.04
+        },
+        {
+          "ms": 3607.92,
+          "MiB": 367.18,
+          "cpuMs": 869.3
+        },
+        {
+          "ms": 4008.14,
+          "MiB": 367.2,
+          "cpuMs": 886.12
+        },
+        {
+          "ms": 4408.08,
+          "MiB": 367.2,
+          "cpuMs": 905.09
+        },
+        {
+          "ms": 4808.78,
+          "MiB": 366.37,
+          "cpuMs": 922.94
+        },
+        {
+          "ms": 5208.95,
+          "MiB": 362.46,
+          "cpuMs": 939.2
+        },
+        {
+          "ms": 5606.79,
+          "MiB": 359.93,
+          "cpuMs": 953.46
+        },
+        {
+          "ms": 6008.77,
+          "MiB": 359.92,
+          "cpuMs": 968.62
+        },
+        {
+          "ms": 6407.32,
+          "MiB": 357.98,
+          "cpuMs": 984.19
+        }
+      ],
+      "before": {
+        "mean": 493.89,
+        "peak": 601.28,
+        "ms": 3208.83,
+        "MiB": 365.21,
+        "cpuMs": 819.04
+      },
+      "full": {
+        "mean": 425.89,
+        "peak": 601.28,
+        "ms": 6407.32,
+        "MiB": 357.98,
+        "cpuMs": 984.19
+      }
+    }
+  ],
+  "workers": [],
+  "invalid": true
+}

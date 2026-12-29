@@ -9,7 +9,7 @@ globalThis.FeatherSkip=(()=>{
   const main=document.querySelector('main')
   if(main && (!main.firstElementChild ||
      (main.childElementCount===1 && main.firstElementChild.matches('h1,h2'))))return false
-  if(document.querySelector('img[width][height]:not([src],[srcset],[loading],[fetchpriority]),iframe[width][height][sandbox=""]:not([loading]),i[aria-hidden=true]:empty,span[aria-hidden=true]:empty,div[aria-hidden=true]:empty'))return false
+  if(document.querySelector('img[width][height]:not([src],[srcset],[loading],[fetchpriority]),i[aria-hidden=true]:empty,span[aria-hidden=true]:empty,div[aria-hidden=true]:empty'))return false
   const first=(main||body).querySelector('article,section,[role="article"]')
   return !first || !(main||body).querySelector('p ~ p')
 })()

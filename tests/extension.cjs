@@ -102,7 +102,13 @@ async function main(){
     const sc='http://127.0.0.1'
     let config=(await state()).config
     if(!config?.sites?.[sc])throw Error('Popup failed to enable. '+await read())
-    if(!config.sites[sc].render){await click('render');await ready()}
+    assert.equal(config.sites[sc].render,false)
+    assert.equal(config.sites[sc].motion,false)
+    assert.equal(config.sites[sc].early,false)
+    assert.equal(config.sites[sc].lazy,true)
+    await click('render');await ready()
+    config=(await state()).config
+    assert.equal(config.sites[sc].renderOptIn,true)
     const scripts=async()=>controller.evaluate(()=>chrome.scripting.getRegisteredContentScripts())
     assert(!(await scripts())[0].js.includes('motion.js'))
     await click('motion')

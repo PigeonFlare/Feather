@@ -24,7 +24,7 @@ async function draw(){
   for(const site of keys){
     const p=sites[site], row=node('div'), title=node('div')
     row.className='row'
-    title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':'',p.motion?'Decorations':''].filter(Boolean).join(' · ')))
+    title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':'',p.motion?'Decorations':'',p.early?'Limit prerendering':'',p.reviewRender?'Rendering reset · review in toolbar':''].filter(Boolean).join(' · ')))
     if(p.skip?.length)title.append(node('small','Skipped sections · '+p.skip.join(', ')))
     const btn=node('button','Remove')
     btn.className='secondary'

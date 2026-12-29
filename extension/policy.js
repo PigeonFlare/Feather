@@ -59,7 +59,7 @@
             image.hasAttribute('width') && image.hasAttribute('height') &&
             !image.hasAttribute('loading') && !image.hasAttribute('fetchpriority'))return true
         }
-        return !!document.querySelector('iframe[width][height][sandbox=""]:not([loading])')
+        return false
       }
       if(lazy && pending()){
         const media=engine.start({lazy:true})

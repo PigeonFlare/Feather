@@ -10,6 +10,9 @@ The extension has one job. Reduce avoidable work in active tabs while retaining 
 
 4. Extension views serialize configuration changes with Web Locks and repair registrations when opened. Chrome handles navigation. Site permissions stay optional. No ad filter is installed until the user opts in. The toolbar, site removal and Settings can clear matching rules. See [activation and permission details](docs/engine.md).
 
+5. Version 0.6.0 makes images the only preselected option. Rendering requires a fresh decision on upgrade, including for Boost users. The counter guard cannot make skipped text readable to scripts. Keep disarming on interaction and navigation. Never override native text getters.
+6. The optional early registration avoids some speculative renderers. The tradeoff includes a visible DOM change and slower subsequent navigation. Keep this independent of ordinary image grants. Never infer saved memory from total browser footprint without an inactive extension control.
+
 ## Competitor lessons
 
 Store counts are approximate snapshots. Popularity motivated investigation and carries no performance guarantee.

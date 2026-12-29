@@ -1,0 +1,167 @@
+{
+  "version": "161.0.8219.4",
+  "rows": [
+    {
+      "kind": "parser",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "script",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "later",
+      "mode": "end",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "parser",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "script",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "later",
+      "mode": "end",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "parser",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "parser",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "script",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "end",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "script",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "stock",
+      "requests": 1,
+      "early": 1
+    },
+    {
+      "kind": "later",
+      "mode": "end",
+      "requests": 1,
+      "early": 0
+    },
+    {
+      "kind": "later",
+      "mode": "native",
+      "requests": 1,
+      "early": 0
+    }
+  ]
+}

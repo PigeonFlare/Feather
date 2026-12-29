@@ -50,7 +50,9 @@
       if(sensitive())return protect('protected')
       listen()
       globalThis.FeatherPolicy?.setBoost(independentBoost===true)
-      globalThis.FeatherPolicy?.start(opts)
+      // Older releases preselected rendering. Require a new explicit choice even
+      // before any extension view has migrated the stored configuration.
+      globalThis.FeatherPolicy?.start({lazy:opts.lazy,render:opts.render && opts.renderOptIn===true})
       globalThis.FeatherMotion?.set(opts.motion===true)
     }catch{if(seq===version)stop()}
   }

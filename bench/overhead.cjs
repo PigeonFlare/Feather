@@ -9,12 +9,14 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http
 const n=Number(process.argv[2]||8)
 assert(Number.isInteger(n)&&n>=2&&n<=32)
 const origin='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb'
-const tasks=['spreadsheet','grid']
+const compare=process.argv.includes('--profiles')
+const tasks=compare?['grid','single','controls']:['spreadsheet','grid']
+const {fixture}=require('./fixtures.cjs')
 const server=http.createServer((req,res)=>{
   const name=req.url.slice(1)
   if(!tasks.includes(name))return res.writeHead(204).end()
   res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'})
-  res.end(domain(name))
+  res.end(domain(name,fixture))
 })
 async function main(){
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feather-cost-'))
@@ -34,11 +36,23 @@ async function main(){
     await settings.goto(id+'/settings.html')
     await settings.evaluate(site=>Feather.change('set',{site,render:true,lazy:true,motion:true}),origin)
     const rows=[]
+    // With --profiles the same image option runs through either gate.
+    // An early-only arm measures the cost on pages without speculation rules.
+    const modes=compare?['paused','generic','images','early','render']:['enabled','paused']
     for(let round=-1;round<n;round++){
       const row={}
-      for(const mode of round%2?['enabled','paused']:['paused','enabled']){
+      const i=(round+modes.length)%modes.length
+      for(const mode of [...modes.slice(i),...modes.slice(0,i)]){
         row[mode]={}
         await settings.evaluate(value=>Feather.change('pause',{value}),mode==='paused')
+        if(compare&&mode!=='paused')await settings.evaluate(async([site,mode])=>{
+          await Feather.change('set',{site,lazy:mode!=='early',render:mode==='render',early:mode==='early'})
+          if(mode==='generic'){
+            const [registration]=await chrome.scripting.getRegisteredContentScripts()
+            const js=['gate.js',...registration.js.slice(1)]
+            await chrome.scripting.updateContentScripts([{id:registration.id,js}])
+          }
+        },[origin,mode])
         for(const name of tasks){
           const page=await c.newPage()
           try{
@@ -52,14 +66,17 @@ async function main(){
             await page.goto(origin+':'+server.address().port+'/'+name)
             await afterPaint(page)
             const start=await counters(cd)
-            assert.equal(injected,mode==='enabled')
+            assert.equal(injected,mode!=='paused')
             await page.evaluate(exercise,name)
             const end=await counters(cd)
             const controller=await settings.evaluate(async()=>{
               const [active]=await chrome.tabs.query({active:true,currentWindow:true})
               return chrome.tabs.sendMessage(active.id,{command:'status'},{frameId:0}).catch(()=>null)
             })
-            assert.equal(controller,null)
+            if(['generic','render'].includes(mode) && name!=='grid'){
+              assert(controller)
+              assert.equal(controller.rendered+controller.lazy,0)
+            }else assert.equal(controller,null)
             row[mode][name]={paintMs:+(start.ThreadTime*1000).toFixed(3),
               editsMs:duration(start,end).threadCPUms,heapKiB:Math.round(start.JSHeapUsedSize/1024),injected}
           }finally{await page.close()}

@@ -1,4 +1,58 @@
-# Feather 0.5.1 performance report
+# Feather 0.6.0 performance report
+
+**Choose by workload.** Image hints helped delayed galleries. Two opt-in features reduced work during repeated changes to a reading column and during continuous offscreen animation. Neither result applies to ordinary browsing. The new prerender limit saved substantial memory in a deliberate stress test at the expense of the next navigation.
+
+## Installed extension
+
+The [four-way comparison](bench/runs/controls-0.6.0.json) used Chrome for Testing 161.0.8219.4 on Apple silicon. Each of 120 trials used a fresh browser profile. Values below are medians of three rotations. CPU is renderer main-thread time in ms and RAM is summed renderer physical footprint in MiB. Inert means installed and never enabled. Defaults enables image hints. Opt-in adds experimental rendering in Balanced mode and motion. The early prerender and ad options were off throughout. See [methods and commands](docs/bench.md).
+
+| Workload | Stock CPU | Inert CPU | Default CPU | Opt-in CPU | Stock RAM | Inert RAM | Default RAM | Opt-in RAM |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Grid edits | 123.1 | 111.8 | 117.3 | 116.1 | 85.6 | 85.8 | 86.4 | 86.2 |
+| Single long article | 667.8 | 673.1 | 663.7 | 672.5 | 167.1 | 183.8 | 167.6 | 185.9 |
+| Feed with controls | 677.9 | 666.7 | 676.6 | 678.0 | 175.3 | 174.9 | 193.1 | 172.1 |
+| Same-page navigation | 658.0 | 663.5 | 660.6 | 671.8 | 169.0 | 169.3 | 169.6 | 170.6 |
+| Viewport resizing | 87.9 | 89.0 | 92.0 | 88.0 | 70.7 | 70.4 | 71.8 | 71.5 |
+| Scroll to end | 88.0 | 93.6 | 87.3 | 95.0 | 72.6 | 72.6 | 73.1 | 73.3 |
+| 32 column changes | 664.2 | 673.8 | 685.5 | 178.3 | 168.9 | 168.9 | 212.2 | 94.6 |
+| Reserved gallery | 48.1 | 49.3 | 37.1 | 36.6 | 113.7 | 114.1 | 73.1 | 72.8 |
+| Late gallery | 50.7 | 49.4 | 38.5 | 37.7 | 115.6 | 114.2 | 77.1 | 76.6 |
+| 360 CSS loops | 127.1 | 139.8 | 153.5 | 50.4 | 85.8 | 85.8 | 87.0 | 72.4 |
+
+At the first checkpoint the two gallery cases requested 5 and 7 of 56 images with defaults. Chrome requested all 56. Scrolling verified every image eventually decoded. The savings are temporary. Defaults did worse on the resize and animation tasks. The feed, article and same-page cases changed width repeatedly but were ineligible or disarmed. Small deltas are inconclusive. Some integration checks ran on the same machine during the first rotation.
+
+A key correction to older results is the control. Across these tasks the median difference in non-renderer footprint relative to stock was −4.4 MiB even for the inactive extension. That is close to the −4.2 MiB for defaults. The old 26-of-27 whole-browser result cannot establish a general memory benefit. The previous three-round 4.7% change is also too small a sample to establish a version improvement.
+
+A [five-rotation follow-up](bench/runs/gate-0.6.0.json) reproduced the image-only resize regression. Stock median renderer memory was 168.72 MiB, inactive Feather 168.80, an unconditional early return 192.29, a selector without the live images collection 211.69 and defaults 211.64. After another 700 ms defaults were still at 212.99. Individual defaults varied from 169.8 to 213.7. This also happens when Feather performs no page work. The data do not identify the cause or show a leak. Changing the selector did not resolve it.
+
+## Skipped pages still cost CPU
+
+In [five same-profile rotations](bench/runs/profiles-0.6.0.json), an image-specific check reduced the median CPU through first paint from 40.41 to 38.52 ms on a single long article, and from 40.84 to 38.95 ms on a feed with controls. Both had previously loaded a controller despite having no eligible images. Paused values were 36.10 and 36.88 ms. On a grid the new and old checks took 25.19 and 25.22 ms. The early prerender option by itself took 25.95 ms on that grid and 39.30 and 40.34 ms on the other two pages, despite finding no rules. Leaving a site off or skipping a section avoids this injection.
+
+## Text and numbering
+
+In a [six-rotation CSS test](bench/runs/containment-0.6.0.json), 32 column changes took 632.8 ms with no containment, 627.3 with layout containment, 640.9 with paint containment and 66.5 with automatic content visibility. Only the last cut `body.innerText` from 258,063 characters to 6,487. This idealized test excludes setup and extension cost. Neither narrower option justified a new default. The [installed regression tests](tests/semantics.cjs) check full text with defaults, old settings and rollback, and compare chapter 61 with reference pixels for 61 and 1. Opting in can still truncate script-visible text. The counter check cannot anticipate later stylesheet changes.
+
+## Prerender memory versus navigation
+
+The [five-rotation standalone test](bench/runs/prerender-0.6.0.json) asked Chrome to preload three hidden pages. Each held 24 MiB of synthetic data. The table gives medians. Navigation includes an artificial 80 ms server delay on a cold load.
+
+| Mode | Hidden pages | Renderer MiB | Process tree MiB | Navigation ms |
+|---|---:|---:|---:|---:|
+| Stock | 3 | 231.17 | 368.23 | 9.0 |
+| Empty extension | 3 | 231.06 | 366.89 | 8.9 |
+| Document end | 3 | 232.63 | 367.95 | 9.4 |
+| Document start | 0 | 113.24 | 245.90 | 100.4 |
+
+The early script avoided all three requests in every round. A separate prefetch still ran. The late script saved nothing. An initial pilot lost a short-lived PID during sampling. The final harness resamples the complete tree on a race. We did not measure how often sites use qualifying rules. The result is a conditional saving on this synthetic workload.
+
+## Frame loading
+
+In the [27 frame trials](bench/runs/frames-0.6.0.json), parser-created and script-inserted frames with a source always requested it before scrolling, with or without a document-end hint. Native lazy loading specified at creation worked. A hint also worked when set before a delayed source assignment, but the former engine required an existing source to check its origin. Feather now leaves frames alone. Rewriting URLs or guessing the future origin would change site behavior.
+
+---
+
+## Historical results for 0.5.1
 
 ## What changed
 
@@ -25,7 +79,7 @@ The [installed comparison](bench/runs/selected-0.5.1.json) ran three rotations o
 | triple | 112.2 | 123.2 | 125.7 | +2.0% | +0.2 |
 | burst | 149.8 | 132.7 | 131.7 | -0.7% | -0.2 |
 
-Compared with 0.5, the clearest CPU improvement was repeated resizing at 4.7% less main-thread time, faster in all three rounds. The renderer footprint showed no consistent general improvement. The grid took 5.7 ms longer than 0.5 and 11.8 ms longer than stock in this small comparison. Grid protection keeps the application untouched. It does not establish a speedup. The original spreadsheet case did not reproduce its earlier 8.7 ms gap against stock.
+The 0.5.1 resize median was 4.7% lower than 0.5 in this small sample. A version gain of that size remains unproven. The renderer footprint showed no consistent general improvement. The grid took 5.7 ms longer than 0.5 and 11.8 ms longer than stock in this small comparison. Grid protection keeps the application untouched. It does not establish a speedup. The original spreadsheet case did not reproduce its earlier 8.7 ms gap against stock.
 
 ## Where the changes help
 

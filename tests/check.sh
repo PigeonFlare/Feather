@@ -6,6 +6,7 @@ for file in extension/*.js tests/*.cjs bench/*.cjs; do node --check "$file"; don
 node --test tests/engine.cjs
 node tests/extension.cjs
 node tests/sections.cjs
+node tests/semantics.cjs
 node bench/filter.cjs 1 >/dev/null
 echo "PASS optional ad filter, unrelated requests, site isolation and rollback"
 node tests/motion.cjs

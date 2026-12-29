@@ -1,0 +1,516 @@
+{
+  "browser": "161.0.8219.4",
+  "source": "172d067f8c0110b548e58c39a611d80a7ac8a86b38293e4e4db39c6537a0828f",
+  "rows": [
+    {
+      "paused": {
+        "grid": {
+          "paintMs": 23.909,
+          "editsMs": 85.506,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "single": {
+          "paintMs": 35.978,
+          "editsMs": 635.459,
+          "heapKiB": 1290,
+          "injected": false
+        },
+        "controls": {
+          "paintMs": 36.884,
+          "editsMs": 643.298,
+          "heapKiB": 1290,
+          "injected": false
+        }
+      },
+      "generic": {
+        "grid": {
+          "paintMs": 25.217,
+          "editsMs": 83.171,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 41.284,
+          "editsMs": 631.354,
+          "heapKiB": 1722,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.912,
+          "editsMs": 642.727,
+          "heapKiB": 1722,
+          "injected": true
+        }
+      },
+      "images": {
+        "grid": {
+          "paintMs": 25.269,
+          "editsMs": 86.1,
+          "heapKiB": 1538,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 38.409,
+          "editsMs": 631.41,
+          "heapKiB": 1629,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 38.834,
+          "editsMs": 635.568,
+          "heapKiB": 1629,
+          "injected": true
+        }
+      },
+      "early": {
+        "grid": {
+          "paintMs": 26.562,
+          "editsMs": 84.273,
+          "heapKiB": 1626,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.973,
+          "editsMs": 632.055,
+          "heapKiB": 1775,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.649,
+          "editsMs": 640.854,
+          "heapKiB": 1782,
+          "injected": true
+        }
+      },
+      "render": {
+        "grid": {
+          "paintMs": 25.083,
+          "editsMs": 81.307,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.221,
+          "editsMs": 649.002,
+          "heapKiB": 1714,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 41.905,
+          "editsMs": 655.086,
+          "heapKiB": 1714,
+          "injected": true
+        }
+      }
+    },
+    {
+      "generic": {
+        "grid": {
+          "paintMs": 25.629,
+          "editsMs": 80.251,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.211,
+          "editsMs": 640.873,
+          "heapKiB": 1722,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 41.246,
+          "editsMs": 647.391,
+          "heapKiB": 1722,
+          "injected": true
+        }
+      },
+      "images": {
+        "grid": {
+          "paintMs": 25.194,
+          "editsMs": 84.08,
+          "heapKiB": 1538,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.038,
+          "editsMs": 628.99,
+          "heapKiB": 1629,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.587,
+          "editsMs": 635.574,
+          "heapKiB": 1629,
+          "injected": true
+        }
+      },
+      "early": {
+        "grid": {
+          "paintMs": 25.697,
+          "editsMs": 97.509,
+          "heapKiB": 1626,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.298,
+          "editsMs": 647.835,
+          "heapKiB": 1775,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.92,
+          "editsMs": 637.744,
+          "heapKiB": 1782,
+          "injected": true
+        }
+      },
+      "render": {
+        "grid": {
+          "paintMs": 25.384,
+          "editsMs": 85.216,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.699,
+          "editsMs": 643.964,
+          "heapKiB": 1714,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.895,
+          "editsMs": 652.21,
+          "heapKiB": 1714,
+          "injected": true
+        }
+      },
+      "paused": {
+        "grid": {
+          "paintMs": 24.772,
+          "editsMs": 85.06,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "single": {
+          "paintMs": 36.099,
+          "editsMs": 633.938,
+          "heapKiB": 1290,
+          "injected": false
+        },
+        "controls": {
+          "paintMs": 37.001,
+          "editsMs": 636.491,
+          "heapKiB": 1290,
+          "injected": false
+        }
+      }
+    },
+    {
+      "images": {
+        "grid": {
+          "paintMs": 25.048,
+          "editsMs": 82.774,
+          "heapKiB": 1538,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 37.531,
+          "editsMs": 624.913,
+          "heapKiB": 1629,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 38.597,
+          "editsMs": 647.14,
+          "heapKiB": 1629,
+          "injected": true
+        }
+      },
+      "early": {
+        "grid": {
+          "paintMs": 26.143,
+          "editsMs": 90.366,
+          "heapKiB": 1626,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.155,
+          "editsMs": 635.621,
+          "heapKiB": 1775,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 39.951,
+          "editsMs": 633.906,
+          "heapKiB": 1782,
+          "injected": true
+        }
+      },
+      "render": {
+        "grid": {
+          "paintMs": 24.998,
+          "editsMs": 88.876,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.352,
+          "editsMs": 636.127,
+          "heapKiB": 1726,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.468,
+          "editsMs": 640.421,
+          "heapKiB": 1714,
+          "injected": true
+        }
+      },
+      "paused": {
+        "grid": {
+          "paintMs": 22.921,
+          "editsMs": 89.56,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "single": {
+          "paintMs": 40.431,
+          "editsMs": 638.188,
+          "heapKiB": 1290,
+          "injected": false
+        },
+        "controls": {
+          "paintMs": 36.679,
+          "editsMs": 635.011,
+          "heapKiB": 1290,
+          "injected": false
+        }
+      },
+      "generic": {
+        "grid": {
+          "paintMs": 24.824,
+          "editsMs": 86.451,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.531,
+          "editsMs": 631.063,
+          "heapKiB": 1722,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.843,
+          "editsMs": 629.68,
+          "heapKiB": 1722,
+          "injected": true
+        }
+      }
+    },
+    {
+      "early": {
+        "grid": {
+          "paintMs": 25.551,
+          "editsMs": 88.261,
+          "heapKiB": 1626,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 38.978,
+          "editsMs": 633.39,
+          "heapKiB": 1775,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.103,
+          "editsMs": 638.059,
+          "heapKiB": 1782,
+          "injected": true
+        }
+      },
+      "render": {
+        "grid": {
+          "paintMs": 25.201,
+          "editsMs": 98.301,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.91,
+          "editsMs": 642.011,
+          "heapKiB": 1714,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.584,
+          "editsMs": 637.123,
+          "heapKiB": 1714,
+          "injected": true
+        }
+      },
+      "paused": {
+        "grid": {
+          "paintMs": 22.476,
+          "editsMs": 97.388,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "single": {
+          "paintMs": 36.385,
+          "editsMs": 639.803,
+          "heapKiB": 1290,
+          "injected": false
+        },
+        "controls": {
+          "paintMs": 36.869,
+          "editsMs": 654.954,
+          "heapKiB": 1290,
+          "injected": false
+        }
+      },
+      "generic": {
+        "grid": {
+          "paintMs": 24.897,
+          "editsMs": 97.954,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.406,
+          "editsMs": 646.021,
+          "heapKiB": 1722,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.372,
+          "editsMs": 644.811,
+          "heapKiB": 1722,
+          "injected": true
+        }
+      },
+      "images": {
+        "grid": {
+          "paintMs": 25.912,
+          "editsMs": 89.263,
+          "heapKiB": 1538,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 38.538,
+          "editsMs": 638.102,
+          "heapKiB": 1629,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 39.614,
+          "editsMs": 659.457,
+          "heapKiB": 1629,
+          "injected": true
+        }
+      }
+    },
+    {
+      "render": {
+        "grid": {
+          "paintMs": 24.821,
+          "editsMs": 95.113,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 40.322,
+          "editsMs": 642.232,
+          "heapKiB": 1714,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.747,
+          "editsMs": 654.149,
+          "heapKiB": 1714,
+          "injected": true
+        }
+      },
+      "paused": {
+        "grid": {
+          "paintMs": 23.049,
+          "editsMs": 83.763,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "single": {
+          "paintMs": 36.014,
+          "editsMs": 632.734,
+          "heapKiB": 1290,
+          "injected": false
+        },
+        "controls": {
+          "paintMs": 36.894,
+          "editsMs": 641.113,
+          "heapKiB": 1290,
+          "injected": false
+        }
+      },
+      "generic": {
+        "grid": {
+          "paintMs": 25.426,
+          "editsMs": 88.195,
+          "heapKiB": 1536,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.606,
+          "editsMs": 632.858,
+          "heapKiB": 1722,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.172,
+          "editsMs": 635.549,
+          "heapKiB": 1722,
+          "injected": true
+        }
+      },
+      "images": {
+        "grid": {
+          "paintMs": 24.79,
+          "editsMs": 101.042,
+          "heapKiB": 1538,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 38.518,
+          "editsMs": 633.689,
+          "heapKiB": 1629,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 38.948,
+          "editsMs": 629.907,
+          "heapKiB": 1629,
+          "injected": true
+        }
+      },
+      "early": {
+        "grid": {
+          "paintMs": 25.951,
+          "editsMs": 93.79,
+          "heapKiB": 1626,
+          "injected": true
+        },
+        "single": {
+          "paintMs": 39.396,
+          "editsMs": 643.967,
+          "heapKiB": 1775,
+          "injected": true
+        },
+        "controls": {
+          "paintMs": 40.335,
+          "editsMs": 634.095,
+          "heapKiB": 1782,
+          "injected": true
+        }
+      }
+    }
+  ]
+}

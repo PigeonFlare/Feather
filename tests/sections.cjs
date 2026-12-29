@@ -8,6 +8,15 @@ const site='http://127.0.0.1'
 const settings='chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/settings.html'
 const server=http.createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':'text/html'})
+  if(req.url.endsWith('/rules'))return res.end(`<!doctype html><head>
+    <script type="speculationrules">{"prerender":[{"urls":["/next"]}]}</script>
+    <script type="speculationrules">{"prerender":[{"urls":["/other"],"eagerness":"immediate"}]}</script>
+    <script type="speculationrules">{"prefetch":[{"urls":["/keep"]}]}</script>
+    <script type="speculationrules">{"prerender":[{"urls":["/hover"],"eagerness":"moderate"}]}</script>
+    <script type="speculationrules">{"prerender":[{"urls":["/mixed"]}],"prefetch":[{"urls":["/file"]}]}</script>
+    <script type="speculationrules" id="site">{"prerender":[{"urls":["/identified"]}]}</script>
+    <script type="speculationrules">bad JSON</script>
+    </head><body><script type="speculationrules">{"prerender":[{"urls":["/body"]}]}</script>`)
   if(req.url==='/motion')return res.end(fixture('reader').replace('</main>',
     '</main><style>i{display:block;height:20px;animation:test 1s infinite}@keyframes test{to{color:red}}</style><i aria-hidden="true"></i>'))
   if(req.url==='/grid')return res.end('<!doctype html><main role="grid"><div aria-hidden="true"></div></main>')
@@ -121,6 +130,33 @@ async function main(){
     await page.reload()
     await trigger()
     await blocks().waitFor({state:'attached'})
+    const setEarly=early=>control.evaluate(([site,early])=>Feather.change('set',{site,early,lazy:!early}),[site,early])
+    async function rules(path,limited){
+      await page.goto(base+path)
+      const scripts=await page.locator('script[type=speculationrules]').allTextContents()
+      assert.equal(scripts.length,limited?6:8)
+      for(const name of ['/next','/other'])assert.equal(scripts.some(s=>s.includes(name)),!limited)
+      assert.equal(await hasController(),false)
+    }
+    await rules('/rules',false)
+    await setEarly(true)
+    assert.equal(await page.locator('script').count(),8) // no retroactive rewrite
+    await rules('/rules',true)
+    await rules('/edit/rules',true)
+    await skip(true)
+    await rules('/edit/rules',false)
+    await rules('/rules',true)
+    await control.evaluate(()=>Feather.change('pause',{value:true}))
+    await rules('/rules',false)
+    await control.evaluate(()=>Feather.change('pause',{value:false}))
+    await rules('/rules',true)
+    await setEarly(false)
+    await rules('/rules',false)
+    await control.evaluate(site=>Feather.change('set',{site,render:true}),site)
+    await page.goto(base+'/editor')
+    await trigger()
+    await blocks().waitFor({state:'attached'})
+    console.log('PASS selective prerender limits, excluded paths, disable and reload')
     await control.evaluate(()=>chrome.storage.local.set({desktopEnabled:true,desktopPolicy:'paused'}))
     await control.reload()
     await control.evaluate(()=>Feather.ready)

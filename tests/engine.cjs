@@ -81,6 +81,26 @@ test('Feather engine in Chromium', async t => {
     }
   });
 
+  await t.test('nested, adopted and inline counter styles leave text alone and images reversible', async t => {
+    for (const style of ['nested','adopted','inline','budget']) {
+      const p = await fixture(t, pageBody(natural + photo));
+      await p.evaluate(style => {
+        if (style === 'inline') document.body.style.counterReset = 'chapter';
+        else if (style === 'nested') document.styleSheets[0].insertRule('@media screen { h2::before { content: counter(chapter) } }');
+        else {
+          const sheet = new CSSStyleSheet();
+          sheet.replaceSync(style === 'adopted' ? 'main {counter-set: chapter 0}' : '.unknown {color: red}'.repeat(1501));
+          document.adoptedStyleSheets = [sheet];
+        }
+      },style);
+      const state = await p.evaluate(opts => FeatherEngine.start(opts),on);
+      assert.equal(state.rendered,0,style);
+      assert.equal(state.lazy,1,style);
+      await p.evaluate(() => FeatherEngine.stop());
+      assert.equal(await p.locator('#photo').getAttribute('loading'),null);
+    }
+  });
+
   await t.test('closer text margin does not move the media boundary', async t => {
     const p = await fixture(t, '<!doctype html><style>body{margin:0;padding-top:1650px}article{height:200px}</style>' +
       article('eligible') + photo);
@@ -123,9 +143,9 @@ test('Feather engine in Chromium', async t => {
       '<iframe width="640" height="360" src="/frame"></iframe>' +
       '<iframe id="sandbox" width="640" height="360" sandbox="" src="/frame"></iframe>'));
     const state = await p.evaluate(opt => FeatherEngine.start(opt), on);
-    assert.deepEqual(state, {active:true, rendered:1, lazy:1, reason:'active'});
+    assert.deepEqual(state, {active:true, rendered:1, lazy:0, reason:'active'});
     assert.equal(await p.locator('#natural').evaluate(el => el.style.contentVisibility), 'auto');
-    assert.equal(await p.locator('#sandbox').getAttribute('loading'), 'lazy');
+    assert.equal(await p.locator('#sandbox').getAttribute('loading'), null);
     assert.equal(await p.locator('#eager').getAttribute('loading'), 'eager');
   });
 

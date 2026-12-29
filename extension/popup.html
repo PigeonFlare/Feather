@@ -15,9 +15,10 @@
 <button id="toggle" disabled>Checking…</button>
 </section>
 <div class="switches" id="options">
-<label><span><b>Offscreen rendering</b><small>Skip distant text during repeated reflows.</small></span><input type="checkbox" role="switch" id="render" checked></label>
-<label><span><b>Load media later</b><small>Ask Chrome to defer eligible images and embeds.</small></span><input type="checkbox" role="switch" id="lazy" checked></label>
+<label><span><b>Load images later</b><small>Ask Chrome to defer eligible images.</small></span><input type="checkbox" role="switch" id="lazy" checked></label>
+<label><span><b>Offscreen rendering</b><small>Experimental · can hide text from scripts and change numbering.</small></span><input type="checkbox" role="switch" id="render"></label>
 <label><span><b>Pause distant decorations</b><small>Experimental · pauses some CSS loops out of view.</small></span><input type="checkbox" role="switch" id="motion"></label>
+<label><span><b>Limit prerendering</b><small>Experimental · saves RAM on some sites. Next links may open slower. Reload to apply or undo.</small></span><input type="checkbox" role="switch" id="early"></label>
 </div>
 <button class="link" hidden disabled id="skip"></button>
 <div id="filterBox"  hidden>

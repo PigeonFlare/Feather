@@ -1,0 +1,150 @@
+{
+  "browser": "161.0.8219.4",
+  "fixture": "6f2bb43491a0e430662a24179969fd098895d47794b329ac7e771bc5e01fe914",
+  "rows": [
+    {
+      "round": 0,
+      "mode": "none",
+      "ms": 633.842,
+      "length": 258063
+    },
+    {
+      "round": 0,
+      "mode": "layout",
+      "ms": 627.44,
+      "length": 258063
+    },
+    {
+      "round": 0,
+      "mode": "paint",
+      "ms": 642.879,
+      "length": 258063
+    },
+    {
+      "round": 0,
+      "mode": "auto",
+      "ms": 86.337,
+      "length": 6487
+    },
+    {
+      "round": 1,
+      "mode": "layout",
+      "ms": 627.055,
+      "length": 258063
+    },
+    {
+      "round": 1,
+      "mode": "paint",
+      "ms": 635.548,
+      "length": 258063
+    },
+    {
+      "round": 1,
+      "mode": "auto",
+      "ms": 68.528,
+      "length": 6487
+    },
+    {
+      "round": 1,
+      "mode": "none",
+      "ms": 627.65,
+      "length": 258063
+    },
+    {
+      "round": 2,
+      "mode": "paint",
+      "ms": 630.316,
+      "length": 258063
+    },
+    {
+      "round": 2,
+      "mode": "auto",
+      "ms": 63.148,
+      "length": 6487
+    },
+    {
+      "round": 2,
+      "mode": "none",
+      "ms": 643.368,
+      "length": 258063
+    },
+    {
+      "round": 2,
+      "mode": "layout",
+      "ms": 624.201,
+      "length": 258063
+    },
+    {
+      "round": 3,
+      "mode": "auto",
+      "ms": 83.006,
+      "length": 6487
+    },
+    {
+      "round": 3,
+      "mode": "none",
+      "ms": 628.906,
+      "length": 258063
+    },
+    {
+      "round": 3,
+      "mode": "layout",
+      "ms": 626.506,
+      "length": 258063
+    },
+    {
+      "round": 3,
+      "mode": "paint",
+      "ms": 638.884,
+      "length": 258063
+    },
+    {
+      "round": 4,
+      "mode": "none",
+      "ms": 637.199,
+      "length": 258063
+    },
+    {
+      "round": 4,
+      "mode": "layout",
+      "ms": 634.779,
+      "length": 258063
+    },
+    {
+      "round": 4,
+      "mode": "paint",
+      "ms": 653.917,
+      "length": 258063
+    },
+    {
+      "round": 4,
+      "mode": "auto",
+      "ms": 61.988,
+      "length": 6487
+    },
+    {
+      "round": 5,
+      "mode": "layout",
+      "ms": 629.758,
+      "length": 258063
+    },
+    {
+      "round": 5,
+      "mode": "paint",
+      "ms": 655.167,
+      "length": 258063
+    },
+    {
+      "round": 5,
+      "mode": "auto",
+      "ms": 64.371,
+      "length": 6487
+    },
+    {
+      "round": 5,
+      "mode": "none",
+      "ms": 631.685,
+      "length": 258063
+    }
+  ]
+}

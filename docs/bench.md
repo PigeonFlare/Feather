@@ -2,7 +2,27 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Version 0.6.0
+
+Run from the repository root. The prerender test requires macOS and clang. Use a quiet test machine and close other performance tests first.
+
+```sh
+mkdir -p build
+node bench/prerender.cjs 5 > build/prerender.json
+node bench/frames.cjs > build/frames.json
+FEATHER_ISOLATE=1 FEATHER_CONTROL=1 FEATHER_CASES=grid,single,controls,spa,windowSize,finish,resize,gallery,late,loops node bench/product.cjs 3 > build/controls.json
+FEATHER_ISOLATE=1 FEATHER_CONTROL=1 FEATHER_GATE_CHECK=1 FEATHER_CASES=resize node bench/product.cjs 5 > build/gate.json
+node bench/overhead.cjs 5 --profiles > build/profiles.json
+node bench/containment.cjs > build/containment.json
+```
+
+The controls comparison loads four fresh profiles per task. Stock has no extension. Inert loads Feather, opens Settings and verifies zero registrations. Defaults enables images only. Candidate enables images, rendering and motion in Balanced. None enables ad filtering or prerender limits. The window case measures viewport changes, not dragging a native window. Its timing includes two animation frames per step. Full reading scrolls to the end in 32 steps. The same-profile overhead study separately compares paused, the generic gate with only images enabled, the image gate, prerender only and rendering plus images. It records CPU through first paint and separately through 32 edits after one warm-up rotation.
+
+The standalone prerender benchmark starts Chrome for Testing directly without attaching DevTools. It loads just the shipped early script through a loopback-only test manifest for the start and end cases. The inert arm loads the same empty manifest with no scripts. The installed dynamic registration and rollback are tested separately in `tests/sections.cjs`. Three synthetic targets each touch and retain 24 MiB. The server delays responses by 80 ms. After 1.8 seconds, the harness samples descendant processes, follows one link and measures elapsed time to a callback at the target’s first animation frame. Check both hidden-state reports and navigation activation. A request alone proves neither. Do not compare these absolute footprints with the Playwright harness.
+
 ## Reproducing the 0.5.1 comparison
+
+Use commit `63ae961` for the historical harness and candidate.
 
 Run these commands from the checkout with the external test dependencies installed. The git archive command needs Git history. An extracted 0.5 extension also works as the reference folder.
 

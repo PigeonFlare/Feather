@@ -1,5 +1,7 @@
 'use strict'
 const el = id=>document.getElementById(id)
+const switches=['render','lazy','motion','early']
+const selected=()=>switches.some(k=>el(k).checked)
 const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
   protected:'Paused for editing, playback or fullscreen use. Resume when finished or reload.',
@@ -20,7 +22,7 @@ function lock(value){
   el('pause').disabled=value
   el('pagePause').disabled=value
   el('toggle').disabled=value || !site || paused
-  for(const k of ['lazy','render','motion']) el(k).disabled=value || paused || !site
+  for(const k of switches) el(k).disabled=value || paused || !site
 }
 async function update(){
   const [config,{independentBoost}]=await Promise.all([Feather.get(),chrome.storage.local.get('independentBoost')])
@@ -29,7 +31,7 @@ async function update(){
   const opts = config.sites[site]
   grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
   enabled = !!opts
-  if(opts) for(const k of ['render','lazy','motion']) el(k).checked = opts[k]
+  for(const k of switches) el(k).checked = opts ? !!opts[k] : k==='lazy'
   el('pause').textContent = paused ? 'Resume all' : 'Pause all'
   el('site').textContent = site ? new URL(site).hostname : 'Protected page'
   el('options').hidden = !site
@@ -61,6 +63,8 @@ async function update(){
       note=st.reason==='observing'&&independentBoost?'Boost is ready for the next change in reading width.':reasons[st.reason]
     }
   }
+  if(opts?.reviewRender && !paused)note='Offscreen rendering was reset for compatibility. Review its warning before enabling it again.'
+  if(opts?.early && !paused)note+=' Prerender limits apply on reload, independently of page pause.'
   const skipped=opts?.skip?.includes(section)
   el('skip').hidden=!enabled || !section || paused
   el('skip').textContent=(skipped?'Restore Feather on ':'Always skip ')+section
@@ -89,19 +93,18 @@ async function commit(operation){
   finally { await update() }
 }
 function save(){
-  const render=el('render').checked, lazy=el('lazy').checked, motion=el('motion').checked
-  if(!render && !lazy && !motion) throw new Error('Select at least one option.')
-  return Feather.change('set',{site,tabId,render,lazy,motion})
+  const choices=Object.fromEntries(switches.map(k=>[k,el(k).checked]))
+  return Feather.change('set',{site,tabId,...choices})
 }
 el('toggle').onclick=()=>commit(async()=>{
   if(enabled) return Feather.change('remove',{site})
-  if(!el('render').checked && !el('lazy').checked && !el('motion').checked) throw new Error('Select at least one option.')
+  if(!selected()) throw new Error('Select at least one option.')
   const granted=grantedBefore || await chrome.permissions.request({origins:[Feather.pattern(site)]})
   if(!granted) throw new Error('Site access was declined. Nothing changed.')
   return save()
 })
-for(const k of ['render','lazy','motion']) el(k).onchange=()=>{
-  if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked && !el('motion').checked) ?
+for(const k of switches) el(k).onchange=()=>{
+  if(enabled) commit(()=> (!selected()) ?
     Feather.change('remove',{site}) : save())
 }
 el('skip').onclick=()=>commit(async()=>{

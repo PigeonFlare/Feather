@@ -16,7 +16,12 @@ const files={candidate:path.resolve(__dirname,'../extension')}
 if(process.argv[3]) files.release=path.resolve(process.argv[3])
 const isolated=process.env.FEATHER_ISOLATE==='1'
 const domains=require('./domains.cjs')
-const modes=['stock',...(files.release?['release']:[]),'candidate',...(isolated?[]:['boost'])]
+const controls=process.env.FEATHER_CONTROL==='1'
+if(controls)assert(isolated,'Use FEATHER_ISOLATE=1 for control comparisons')
+// Isolate the cost of creating an isolated world vs inspecting the document.
+const gateCheck=process.env.FEATHER_GATE_CHECK==='1'
+if(gateCheck)assert(isolated && controls && !files.release && process.platform==='darwin')
+const modes=gateCheck?['stock','inert','empty','selector','defaults']:['stock',...(controls?['inert','defaults']:[]),...(files.release?['release']:[]),'candidate',...(isolated?[]:['boost'])]
 const mac=process.platform==='darwin'
 function digest(dir){
   return hash(fs.readdirSync(dir).filter(x=>x.endsWith('.js')||x==='manifest.json').sort().map(f=>f+':'+hash(fs.readFileSync(path.join(dir,f)))).join('\n'))
@@ -25,6 +30,7 @@ const fixtures=['read','resize','gallery','loaded','motion','forms','late','colu
 const items=process.env.FEATHER_CASES?.split(',')||fixtures
 assert(items.length>0 && items.every(x=>fixtures.includes(x)))
 
+if(gateCheck)assert(items.every(n=>['resize','controls','loops'].includes(n)))
 function layout(name){
   if(domains.names.includes(name))return domains.domain(name,fixture)
   if(name==='gallery'||name==='loaded')return fixture(name==='gallery'?'delayed':'static')
@@ -80,10 +86,17 @@ async function footprint(session){
 }
 async function setup(mode,base){
   const dir=fs.mkdtempSync(root+'/run-'), ext=dir+'/addon', profile=dir+'/chrome'
-  const args=[]
+  const args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']
   if(mode!=='stock'){
     fs.cpSync(files[mode]||files.candidate,ext,{recursive:true})
     const manifest=JSON.parse(fs.readFileSync(ext+'/manifest.json'))
+    if(mode==='empty'||mode==='selector'){
+      const gate=ext+'/image-gate.js'
+      const original=fs.readFileSync(gate,'utf8')
+      const variant=mode==='empty'?'globalThis.FeatherSkip=true':original.replace('!document.images.length ||','')
+      assert.notEqual(variant,original)
+      fs.writeFileSync(gate,variant)
+    }
     manifest.host_permissions=[site+'/*'] // fixture only, no native permission dialog
     fs.writeFileSync(ext+'/manifest.json',JSON.stringify(manifest))
     args.push('--disable-extensions-except='+ext,'--load-extension='+ext)
@@ -98,7 +111,10 @@ async function setup(mode,base){
       }
       await first.goto(id+'settings.html')
       if(mode==='boost')await first.evaluate(()=>chrome.storage.local.set({independentBoost:true}))
-      await first.evaluate(site=>Feather.change('set',{site,render:true,lazy:true,motion:true}),site)
+      if(mode==='inert'){
+        await first.evaluate(()=>Feather.ready)
+        assert.equal(await first.evaluate(async()=>(await chrome.scripting.getRegisteredContentScripts()).length),0)
+      }else await first.evaluate(([site,defaults])=>Feather.change('set',{site,render:!defaults,lazy:true,motion:!defaults}),[site,gateCheck||mode==='defaults'])
     }
     if(isolated){
       const clean=await c.newPage()
@@ -124,7 +140,18 @@ async function sample(env,name){
     await afterPaint(p)
     await p.waitForTimeout(120)
     const begin=await counters(cd)
-    const metrics=domains.names.includes(name)?await p.evaluate(domains.exercise,name):await p.evaluate(async name=>{
+    const resizeWindow=async()=>{
+      const times=[]
+      for(let i=0;i<16;i++){
+        const t=performance.now()
+        await p.setViewportSize({width:i%2?1280:1160,height:800})
+        await afterPaint(p)
+        times.push(performance.now()-t)
+      }
+      assert.equal(await p.evaluate(()=>innerWidth),1280)
+      return {initial:null,final:null,p95:times.sort((a,b)=>a-b)[15]}
+    }
+    const metrics=name==='windowSize'?await resizeWindow():domains.names.includes(name)?await p.evaluate(domains.exercise,name):await p.evaluate(async name=>{
       if(document.hidden||!document.hasFocus())throw Error('not foreground')
       if(name==='late'||name==='heading'){
         const main=document.querySelector('main')
@@ -159,6 +186,10 @@ async function sample(env,name){
     if(name==='gallery'||name==='loaded'||name==='late'||name==='heading')await p.waitForFunction(()=>[...document.images].every(i=>i.loading==='lazy'||i.naturalWidth===1600))
     const end=await counters(cd)
     const mem=await footprint(env.bs)
+    if(gateCheck){
+      await p.waitForTimeout(700)
+      mem.after700MiB=(await footprint(env.bs)).rendererSumMiB
+    }
     const state=await p.evaluate(()=>({
       blocks:document.querySelectorAll('article[style*="content-visibility"]').length,
       lazy:document.querySelectorAll('img[loading=lazy]').length,
@@ -172,9 +203,11 @@ async function sample(env,name){
       assert.equal(await p.locator('button').innerText(),'Saved')
       assert.equal(await p.locator('[contenteditable]').innerText(),'Keep me')
     }
-    if(env.mode!=='stock'&&name==='resize')assert(state.blocks>0)
-    if(env.mode!=='stock'&&name==='gallery')assert(state.lazy>0)
-    if(['boost','candidate'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
+    if(gateCheck||['stock','defaults','inert'].includes(env.mode))assert.equal(state.blocks+state.paused,0)
+    else if(name==='resize')assert(state.blocks>0)
+    if(['stock','inert'].includes(env.mode)&&name==='gallery')assert.equal(state.lazy,0)
+    if(!['stock','inert'].includes(env.mode)&&name==='gallery')assert(state.lazy>0)
+    if(['boost','candidate','defaults'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
     if(['boost','candidate'].includes(env.mode)&&name==='column')assert(state.blocks>0)
     if(domains.names.includes(name)&&name!=='burst'&&name!=='triple'&&name!=='native'&&(name!=='pair'||env.mode!=='release'))
       assert.equal(state.blocks+state.lazy+state.paused,0,name)
@@ -201,7 +234,7 @@ async function sample(env,name){
     return {threadMs:duration(nav,end).threadCPUms,workMs:duration(begin,end).threadCPUms,
       fullThreadMs:+(end.ThreadTime*1000).toFixed(2),processMs:duration(nav,end).processCPUms,
       heapMiB:+(end.JSHeapUsedSize/1048576).toFixed(2),...mem,requested, ...state,p95:metrics.p95,
-      pixels:['read','resize','forms','column'].includes(name)?hash(await p.screenshot()):null}
+      pixels:['read','resize','forms','column','finish','single','controls','windowSize','spa'].includes(name)?hash(await p.screenshot()):null}
   }finally{await p.close()}
 }
 async function main(){
@@ -210,7 +243,7 @@ async function main(){
     if(mac)execFileSync('clang',['-O2',__dirname+'/footprint.c','-o',root+'/footprint'])
     const service=await serve();server=service.server
     const rows=[], summary={}
-    const data={isolated,source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
+    const data={isolated,gateCheck,source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
     for(let r=0;r<repeats;r++){
       const row={}
       rows.push(row)

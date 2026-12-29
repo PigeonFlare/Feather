@@ -1,6 +1,6 @@
 # Feather
 
-Feather is an open-source Chrome extension for long articles, delayed galleries and costly offscreen animations. It also offers a narrow, optional filter for ad scripts. Feather runs on sites you approve and uses Chrome's own rendering and loading features. No desktop app, account, remote rules or telemetry.
+Feather is an open-source Chrome extension for long articles, delayed galleries and costly offscreen animations. It also offers optional limits on speculative prerendering and an ad script filter. Feather runs on sites you approve and uses Chrome's own rendering and loading features. No desktop app, account, remote rules or telemetry.
 
 [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md)
 
@@ -14,18 +14,27 @@ This is an unpacked preview. No Chrome Web Store approval is implied. For an exi
 
 ## What to turn on
 
+**Version 0.6.0 starts with only image hints selected.** All sites still require permission. Older rendering choices are reset because previous versions preselected them. Review each site before enabling rendering again. Reload open pages after updating to clear old scripts.
+
+**Offscreen rendering can hide text from scripts and other extensions that read `innerText`.** It can also affect CSS numbering. Feather checks for counters before rendering, but styles can change after the check. Leave this experiment off where text extraction or numbering matters. If you enable it, pause the page or disable the option and reload to recover.
+
 | Situation | Setting |
 |---|---|
-| Long articles that resize as panels open | **Offscreen rendering**. Balanced waits for three width changes within 350 ms. |
+| Long articles that resize as panels open | **Offscreen rendering** is experimental. Balanced waits for three width changes within 350 ms. |
 | Rapid changes that happen in short bursts | **Boost** in Settings responds to the first change. It costs extra on isolated changes. |
-| Galleries with reserved slots populated later | **Load media later** lets Chrome defer eligible distant images. Existing downloads cannot be undone. |
+| Galleries with reserved slots populated later | **Load images later** lets Chrome defer eligible distant images. Existing downloads cannot be undone. |
 | Repeating, offscreen CSS decoration | **Pause distant decorations** is experimental and off by default. It can alter animation events. |
+| Sites that prerender several heavy pages you rarely open | **Limit prerendering** trades slower link navigation for lower peak memory. Off by default. |
 | Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |
 | Editors, interactive grids, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
 
 **Where Chrome takes over**
 
-Sites start off. On enabled hosts, Feather checks for eligible content at document end and exits early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.
+Sites start off. On enabled hosts, the image, rendering and animation options check for eligible content at document end and exits early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.
+
+**Limit prerendering**
+
+On sites you choose, this experimental option removes simple inline speculation rules in the document head that ask Chrome to prerender an immediate list of URLs. It runs at document start, before editing or playback protection. It leaves mixed rules, separate prefetch rules, HTTP headers and later additions alone. Sites can notice a missing rule. There may be no saving, and a link you follow may take longer to load. Reload after switching. **Pause page** cannot undo this action. Turn the option off, skip the section or pause all, then reload.
 
 **Optional ad filtering**
 
@@ -33,7 +42,7 @@ On Chrome 145+ choose **Block ad loaders in this tab** on an enabled site withou
 
 Save your work before reloading. Blocking can break a page. Turn it off in the toolbar and reload to restore scripts. **Pause all** clears rules. **Settings → Clear filters and release extra access** also releases optional permissions except hosts separately enabled as sites. Automatic editing and playback protection reverses page changes only. It cannot restore blocked requests.
 
-**Pause page** reverses changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
+**Pause page** reverses image, rendering and animation changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
 
 **Settings → Open the test page** runs an offline layout experiment. **Settings → Choose file** reads an uncompressed Chrome Performance JSON trace or CPU profile up to 32 MiB in a temporary worker. It ranks direct samples by extension ID. Check IDs in Developer mode, disable one optional add-on at a time and repeat the same task. Samples may include idle time and do not capture every indirect cost. Keep recordings private. Files never leave the device.
 

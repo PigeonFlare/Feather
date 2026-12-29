@@ -86,7 +86,7 @@
     const managed = [...blocks.keys(), ...media];
     for (const record of records) {
       const el = record.target;
-      if (record.type === 'attributes' && el.matches('img,iframe') &&
+      if (record.type === 'attributes' && el.localName === 'img' &&
           ['src', 'srcset', 'sizes'].includes(record.attributeName) && media.has(el)) continue;
       for (const item of managed) {
         if (!item.isConnected || item.contains(el) ||
@@ -126,11 +126,28 @@
     if (el.hasAttribute('loading') || el.hasAttribute('fetchpriority') ||
         el.matches('[usemap],[ismap],[onload],[onerror]') || el.closest('picture,a') ||
         !(Number(el.getAttribute('width')) >= 160 && Number(el.getAttribute('height')) >= 90)) return false;
-    if (el.localName === 'img') return !el.complete || (!el.hasAttribute('src') && !el.hasAttribute('srcset'));
-    // Only fully sandboxed, same-origin, static frames, never a player or an app.
-    if (el.getAttribute('sandbox') !== '' || !el.hasAttribute('src') ||
-        el.matches('[srcdoc],[allow],[allowfullscreen],[name]')) return false;
-    try { return new URL(el.src).origin === location.origin; } catch { return false; }
+    return !el.complete || (!el.hasAttribute('src') && !el.hasAttribute('srcset'));
+  }
+
+  // Style containment scopes counters. Decline the entire rendering pass when
+  // numbering may cross block boundaries or author styles cannot be inspected.
+  function counterRisk() {
+    let remaining = 1500;
+    function unsafe(rules, depth) {
+      if (depth > 12 || rules.length > remaining) return true;
+      remaining -= rules.length;
+      for (const rule of rules) {
+        if (rule.type === CSSRule.IMPORT_RULE) return true;
+        if (rule.style && /counter(?:s?\(|-(?:reset|set|increment)\s*:)/i.test(rule.style.cssText)) return true;
+        if (rule.cssRules && unsafe(rule.cssRules, depth + 1)) return true;
+      }
+      return false;
+    }
+    try {
+      for (const sheet of [...document.styleSheets, ...document.adoptedStyleSheets])
+        if (!sheet.disabled && unsafe(sheet.cssRules, 0)) return true;
+      return !!document.querySelector('[style*="counter" i]');
+    } catch { return true; }
   }
 
   // Reject unsuitable structures before querying computed styles. Reuse one
@@ -166,6 +183,7 @@
 
   function scan() {
     if (!document.body || document.body.closest(SENSITIVE) || interactive()) return clear('interactive');
+    if (render && counterRisk()) render = false;
     reason = 'active';
     edits = 0;
     const mediaFloor = innerHeight + Math.max(innerHeight * 2, 1200);
@@ -178,7 +196,7 @@
       if ((!render || candidates.length === MAX_BLOCKS) && (!lazy || resources.length === MAX_MEDIA)) break;
       const block = render && candidates.length < MAX_BLOCKS &&
         (el.localName === 'article' || el.localName === 'section' || el.getAttribute('role') === 'article');
-      const resource = lazy && resources.length < MAX_MEDIA && (el.localName === 'img' || el.localName === 'iframe') && eligibleResource(el);
+      const resource = lazy && resources.length < MAX_MEDIA && el.localName === 'img' && eligibleResource(el);
       if ((!block && !resource) || !(el instanceof HTMLElement)) continue;
       if (++examined > 512) break;
       const box = el.getBoundingClientRect();

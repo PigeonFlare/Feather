@@ -2,18 +2,21 @@
 // without starting a background renderer on install, startup or each edit.
 (() => {
 const {siteOf,get,pattern} = Feather
-const scriptFiles=id=>id==='feather_motion_only'
+const scriptFiles=id=>id==='feather_early'?['immediate.js']
+  : id==='feather_motion_only'
   ? ['gate.js','common.js','motion.js','page.js']
-  : ['gate.js','common.js','engine.js','policy.js',...(id==='feather_motion'?['motion.js']:[]),'page.js']
-const groupFor=opts=>opts.motion?(opts.render||opts.lazy?'feather_motion':'feather_motion_only'):'feather_main'
+  : [id==='feather_images'?'image-gate.js':'gate.js','common.js','engine.js','policy.js',...(id==='feather_motion'?['motion.js']:[]),'page.js']
+const groupFor=opts=>opts.motion?(opts.render||opts.lazy?'feather_motion':'feather_motion_only'):
+  opts.render?'feather_main':opts.lazy?'feather_images':null
 async function allowed(site) {
   return chrome.permissions.contains({ origins:[pattern(site)] })
 }
 async function reconcile(state) {
   // Let Chrome match hosts directly, without waking a worker on each navigation.
-  const groups={feather_main:[],feather_motion:[],feather_motion_only:[]}
+  const groups={feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],feather_early:[]}
   if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
-    groups[groupFor(opts)].push(pattern(site))
+    groups[groupFor(opts)]?.push(pattern(site))
+    if(opts.early)groups.feather_early.push(pattern(site))
   }
   const prior=await chrome.scripting.getRegisteredContentScripts({ids:Object.keys(groups)})
   for(const [id,matches] of Object.entries(groups)){
@@ -30,7 +33,7 @@ async function reconcile(state) {
         excludeMatches.push(prefix,prefix+'?*',prefix+'/*')
       }
     }
-    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id),runAt:'document_end',persistAcrossSessions:true}
+    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id),runAt:id==='feather_early'?'document_start':'document_end',persistAcrossSessions:true}
     if(!prev)await chrome.scripting.registerContentScripts([script])
     else if(JSON.stringify((prev.excludeMatches||[]).sort())!==JSON.stringify(script.excludeMatches) ||
       prev.runAt!==script.runAt || JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
@@ -46,6 +49,12 @@ async function repair() {
     changed=true
   }
   for (const site of Object.keys(state.sites)) {
+    const opts=state.sites[site]
+    if(opts.render && opts.renderOptIn!==true){
+      opts.render=false
+      opts.reviewRender=true
+      changed=true
+    }
     if (siteOf(site) !== site || !(await allowed(site))) {
       if(siteOf(site))await FeatherFilter.clear({site})
       delete state.sites[site]
@@ -82,23 +91,27 @@ async function apply(msg) {
       }else skip.delete(section)
       state.sites[site].skip=[...skip]
     }
-    else if (command === 'set' && (msg.render === true || msg.lazy === true || msg.motion === true)) {
+    else if (command === 'set' && (msg.render === true || msg.lazy === true || msg.motion === true || msg.early === true)) {
       if (!await allowed(site)) throw new Error('Chrome needs permission for this site.')
       if (tabId != null && siteOf((await chrome.tabs.get(tabId)).url) !== site)
         throw new Error('The page changed. Reopen Feather to try again.')
-      state.sites[site] = {...state.sites[site],render:msg.render === true,lazy:msg.lazy === true,motion:msg.motion === true}
+      state.sites[site] = {...state.sites[site],render:msg.render === true,renderOptIn:msg.render === true,
+        lazy:msg.lazy === true,motion:msg.motion === true,early:msg.early === true}
+      delete state.sites[site].reviewRender
     } else throw new Error('Invalid site settings.')
   } else throw new Error('This page is unsupported.')
-  // A registration alone is inert. Write the allowlist only once installation succeeds.
-  if (command === 'set' || (command === 'pause' && !state.paused)) {
+  // The parser-time script must run synchronously. Its registration IS the
+  // opt-in, so update it last, and roll back if the settings write fails.
+  const previous = await get()
+  try {
     await reconcile(state)
     await chrome.storage.local.set({config:state})
-  } else {
-    await chrome.storage.local.set({config:state})
-    await reconcile(state)
+  } catch (err) {
+    await reconcile(previous)
+    throw err
   }
   if (command === 'remove') await chrome.permissions.remove({origins:[pattern(site)]})
-  if (command === 'set' && !state.paused && Number.isInteger(tabId)) {
+  if (command === 'set' && groupFor(msg) && !state.paused && Number.isInteger(tabId)) {
     try {
       await chrome.scripting.executeScript({target:{tabId},files:scriptFiles(groupFor(msg))})
     } catch { return {reload:true} }

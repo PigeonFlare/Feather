@@ -16,9 +16,10 @@ async function run(){
     await other.focus()
     const state=()=>page.run(()=>[document.hidden,document.querySelector('video').preload])
     await page.run(()=>{
-      document.body.innerHTML='<div style="height:6000px"></div><video width="320" height="180" preload="auto" src="/clip"></video>'
+      const clip='<div style="height:6000px"></div><video width="320" height="180" preload="auto" src="/clip"></video>'
+      document.body.innerHTML='<input value="draft">'+clip.repeat(2)
       // Isolate switching from the short network-readiness deadline.
-      Object.defineProperty(document.querySelector('video'),'readyState',{value:4})
+      for(const v of document.querySelectorAll('video'))Object.defineProperty(v,'readyState',{value:4})
       const listeners={addListener(){}}
       window.chrome={runtime:{onMessage:listeners},storage:{onChanged:listeners,local:{
         get:async()=>({config:{sites:{'http://127.0.0.1':{video:true}}}})
@@ -39,8 +40,15 @@ async function run(){
     await page.focus()
     await wait(80)
     assert.deepEqual(await state(),[false,'metadata'])
-    await page.run(()=>FeatherVideo.stop())
-    assert.deepEqual(await state(),[false,'auto'])
+    const hints=()=>page.run(()=>Array.from(document.querySelectorAll('video'),v=>v.preload))
+    await page.run(()=>document.querySelector('video').dispatchEvent(new Event('play')))
+    assert.deepEqual(await hints(),['auto','metadata'])
+    await page.run(()=>document.querySelector('input').focus({preventScroll:true}))
+    assert.deepEqual(await hints(),['auto','auto'])
+    await other.focus()
+    await page.focus()
+    await wait(80)
+    assert.deepEqual(await hints(),['auto','auto'])
     console.log('PASS background open, foreground activation, switch away, return and restoration')
   }finally{await b.close();server.close()}
 }

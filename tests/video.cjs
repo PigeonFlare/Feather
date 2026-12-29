@@ -78,6 +78,9 @@ async function run(){
     assert.equal(await p.locator('#v1').getAttribute('preload'),'metadata')
     await p.evaluate(()=>FeatherVideo.stop())
     assert.equal(await p.locator('#v1').getAttribute('preload'),'auto')
+    await p.addStyleTag({content:'html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto}'})
+    await start()
+    assert.equal(await p.locator('video[preload=metadata]').count(),0,'body scroll container')
     console.log('PASS video guards, timeout, explicit pause, author changes and geometry rollback')
   }finally{await b.close()}
 }

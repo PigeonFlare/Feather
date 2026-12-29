@@ -52,16 +52,17 @@
     return v.childElementCount===1 && source.localName==='source' &&
       !source.matches('[media],[onerror]') && localSource(source)
   }
+  function clips(el){
+    const style=getComputedStyle(el)
+    return style.overflowY!=='visible'||style.overflowX!=='visible'
+  }
   function eligible(v){
     if(v.preload!=='auto'||!v.hasAttribute('preload')||v.hasAttribute('loading')||v.srcObject||
       v.autoplay||v.loop||v.played.length||v.currentTime||!v.paused||v.error||v.mediaKeys||
       v.matches('[onload],[onloadeddata],[onloadedmetadata],[oncanplay],[oncanplaythrough],[onprogress]')||
       v.closest('dialog,form,[hidden],[inert],[aria-live],[aria-busy=true],[contenteditable]')||!simplePlayer(v))return false
     // A viewport margin cannot see through an inner scrolling clip.
-    for(let p=v.parentElement;p&&p!==document.body;p=p.parentElement){
-      const s=getComputedStyle(p)
-      if(s.overflowY!=='visible'||s.overflowX!=='visible')return false
-    }
+    for(let p=v.parentElement;p&&p!==document.body;p=p.parentElement)if(clips(p))return false
     const box=v.getBoundingClientRect()
     return box.top>=innerHeight+Math.max(2*innerHeight,1800) && box.width>=160 && box.height>=90 &&
       getComputedStyle(v).position==='static'
@@ -70,7 +71,9 @@
     if(!enabled)return stop()
     if(session||document.hidden||top!==self)return
     const videos=document.getElementsByTagName('video')
-    if(videos.length>64)return
+    if(!videos.length||videos.length>64||!document.body)return
+    // In an app shell the body can scroll independently of the viewport.
+    if(clips(document.documentElement)&&clips(document.body))return
     const targets=Array.from(videos).filter(eligible)
     if(!targets.length)return
     session=new AbortController()

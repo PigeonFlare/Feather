@@ -2,9 +2,31 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
-## Version 0.6.0
+## Version 0.7.0
 
-The initial measurements used revision `dec2d3a`. For the section-only follow-up run the current revision. Run from the repository root. The prerender test requires macOS and clang. Use a quiet test machine and close other performance tests first.
+Use the external dependencies in the README. macOS and clang are required for process footprints. The alternatives and video tests also use FFmpeg with libvpx. Test pages and video files are synthesized locally. Use a checkout of the referenced revision for an exact historical comparison.
+
+```sh
+mkdir -p build
+node bench/states.cjs 20 > build/states.json
+node bench/readiness.cjs > build/readiness.json
+node bench/alternatives.cjs > build/alternatives.json
+node bench/worker.cjs > build/worker.json
+FEATHER_ISOLATE=1 FEATHER_CONTROL=1 FEATHER_CASES=resize,gallery,late,loops,finish node bench/product.cjs 3 > build/installed.json
+node bench/video.cjs > build/video-pilot.json
+node bench/video.cjs --installed > build/video.json
+```
+
+- The first 0.7 pilot used `982000b`. The installed video iteration with early restoration used `5ca6e3f`. The resize correction used `8de1d56`. The final video run also uses weak references for distant players. The earlier image-wait test runs with `node bench/readiness.cjs /path/to/0.6.0/extension`. A comparison path reports outcomes without enforcing the new release deadline.
+- The memory-state experiment rotates fresh stock, a minimal isolated script and a retained 300 KiB typed array allocated in the page. The 32 changes affect both width and font size. CPU ends before tracing. Each trial records renderer footprint, starts memory-infra tracing, takes one dump, ends tracing, samples again, requests collection once and samples once more. Report the count under 185 MiB, from 185 to under 205 MiB and at or above 205 MiB. These are descriptive cutoffs for this machine. Memory dump categories overlap. Do not add them together. The benchmark saves aggregates, never raw traces.
+- The worker comparison launches paired headless browsers with separate profiles and no debugging connection. It samples all descendants at three and forty seconds. Both pages are idle. The product comparison runs fresh profiles with automation attached, so an active worker may contribute to footprint throughout. The inert arm has no site enabled. The imagesOnly arm explicitly selects images, and candidate selects images and motion. The gallery checkpoint measures initial requests, then requires actual loading without scrolling and decoding on scroll.
+- The width-only alternative removes the font change, alters the column from 500 to 1,020 CSS pixels and checks in-flight dimensions. The stacking case compares screen pixels with and without a layer hint. The video pilot in alternatives uses generated 15-second clips and changes preload before insertion.
+- The dedicated video test uses six same-origin 45-second VP8 clips at a controlled server chunk rate and samples at 2.4 seconds. The basic arm applies a raw DOM change at DOMContentLoaded. The installed arm compares the same installed extension paused and enabled, in alternating order across ten pairs, with a fresh page each time. It requires six distinct readiness events, verifies the hint count, scrolls to the first video, tests playback and checks restoration. A server byte count is bytes handed to the response stream, not a client-side cache or decoding measurement.
+- Historical containment tests use the retired engine under `bench/lab/`. It is intentionally excluded from the extension. Use current installed tests for performance claims.
+
+## Historical version 0.6.0
+
+The initial measurements used revision `dec2d3a`. For the section-only follow-up use revision `638955f`. Run from the repository root. The prerender test requires macOS and clang. Use a quiet test machine and close other performance tests first.
 
 ```sh
 mkdir -p build
@@ -68,7 +90,7 @@ FEATHER_CASES=column,heading,loops bash bench/compare.sh build/focused 4
 node bench/tune.cjs 5 > build/thresholds.json
 ```
 
-This compares stock, the extension at commit 1a95a5c, the working tree in Balanced and the working tree in Boost. Without Git history set FEATHER_RELEASE_DIR to an extracted 0.3 extension folder. The temporary manifest pregrants access only to the loopback fixture. All switches including experimental decorations are enabled for the product comparison. The harness rotates configuration order. The ten cases share a profile per configuration within a round. Memory can carry over after image decoding.
+The current comparison script uses stock, the 0.6.0 extension at commit `638955f` and the working tree with image and motion options selected. Without Git history set FEATHER_RELEASE_DIR to an extracted 0.3 extension folder. The temporary manifest pregrants access only to the loopback fixture. All switches including experimental decorations are enabled for the product comparison. The harness rotates configuration order. The ten cases share a profile per configuration within a round. Memory can carry over after image decoding.
 
 The CPU field is cumulative renderer main-thread ThreadTime measured at the end of the test after enabling performance counters before navigation. The script latency column covers synchronous frame work. The macOS footprint sample uses the Apple toolchain and sums the accessible physical footprints of processes reported by the test browser. It includes extension processes. It can count shared pages across processes. It is not per-tab memory. The driver and local server are outside the browser.
 

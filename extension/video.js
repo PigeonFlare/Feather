@@ -1,15 +1,26 @@
 // Only change the preload hint. Never change a URL, call load() or start playback.
 (() => {
   if(globalThis.FeatherSkip||globalThis.FeatherVideo)return
-  const managed=new Map()
+  // Offscreen videos can be removed by a virtualized feed. Do not keep a
+  // detached player or its decoder alive solely to restore an attribute.
+  const managed=new WeakMap(),refs=new Set()
+  function* current(){
+    for(const ref of refs){
+      const video=ref.deref()
+      if(video)yield video
+      else refs.delete(ref)
+    }
+  }
   let session,near,edits,timer
   function restore(video){
-    const original=managed.get(video)
-    if(!original)return
+    const record=managed.get(video)
+    if(!record)return
+    const {original,ref}=record
+    refs.delete(ref)
     managed.delete(video)
     near?.unobserve(video)
     if(video.getAttribute('preload')==='metadata')video.setAttribute('preload',original)
-    if(!managed.size)disconnect()
+    if(!refs.size)disconnect()
   }
   function disconnect(){
     session?.abort()
@@ -20,7 +31,7 @@
   }
   function stop(){
     disconnect()
-    for(const video of managed.keys())restore(video)
+    for(const video of current())restore(video)
   }
   function eligible(v){
     if(v.preload!=='auto'||!v.hasAttribute('preload')||!v.hasAttribute('src')||v.srcObject||
@@ -48,7 +59,7 @@
       addEventListener(event,stop,options)
     window.navigation?.addEventListener('navigatesuccess',stop,options)
     near=new IntersectionObserver(entries=>{
-      for(const entry of entries)if(entry.isIntersecting)restore(entry.target)
+      for(const entry of entries)if(entry.isIntersecting||!entry.target.isConnected)restore(entry.target)
     },{rootMargin:'1400px'})
     edits=new MutationObserver(records=>{
       for(const record of records)restore(record.target)
@@ -56,7 +67,9 @@
     const root=document.documentElement,height=root.scrollHeight,width=root.scrollWidth
     const boxes=targets.map(v=>v.getBoundingClientRect())
     for(const video of targets){
-      managed.set(video,video.getAttribute('preload'))
+      const ref=new WeakRef(video)
+      refs.add(ref)
+      managed.set(video,{ref,original:video.getAttribute('preload')})
       video.preload='metadata'
       for(const event of ['play','seeking','pointerdown','focus','error','emptied','encrypted'])
         video.addEventListener(event,()=>restore(video),options)
@@ -69,8 +82,8 @@
     }))return stop()
     // If the page could be waiting for canplaythrough, give control back.
     timer=setTimeout(()=>{
-      for(const v of managed.keys())if(v.readyState<4||!v.isConnected)restore(v)
+      for(const v of current())if(v.readyState<4||!v.isConnected)restore(v)
     },2500)
   }
-  globalThis.FeatherVideo=Object.freeze({set,stop,count:()=>managed.size})
+  globalThis.FeatherVideo=Object.freeze({set,stop,count:()=>Array.from(current()).length})
 })()

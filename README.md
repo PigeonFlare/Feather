@@ -1,6 +1,6 @@
 # Feather
 
-Feather is an open-source Chrome extension for long articles, delayed galleries and costly offscreen animations. It also offers optional limits on speculative prerendering and an ad script filter. Feather runs on sites you approve and uses Chrome's own rendering and loading features. No desktop app, account, remote rules or telemetry.
+Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Choose a feature for a specific site or section. There is no desktop app, account, telemetry or remote code.
 
 [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md)
 
@@ -8,25 +8,22 @@ Feather is an open-source Chrome extension for long articles, delayed galleries 
 
 1. Extract the extension ZIP into a permanent folder. From a source checkout, use the `extension` folder.
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
-3. Pin Feather, visit an ordinary reading page and choose **Enable on this site**. Chrome may ask for permission for this exact scheme and host across all ports. Reload once for early media hints. Other sites remain off.
+3. Pin Feather and open a regular web page. Select a feature and choose the current section or **Enable on this site**. Chrome asks for access to the scheme and host across all ports. Reload the page to apply early options.
 
-This is an unpacked preview. No Chrome Web Store approval is implied. For an existing unpacked installation, update the files in the same extension folder and click **Reload** on its card. Open the toolbar or Settings once after reinstalling or reloading the extension so it can restore any missing Chrome registrations. Then reload open pages. If upgrading from the Mac installer, see [retiring the helper](#retiring-the-helper) first.
+This is an unpacked preview. It has not been published to the Chrome Web Store. For an update, replace the old extension folder contents, click **Reload** on the extension card, open Settings, then reload your tabs. Keep the extension in its own folder.
+
+**Upgrading to 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
 
 ## What to turn on
 
-**Version 0.6.0 starts with only image hints selected.** All sites still require permission. Older rendering choices are reset because previous versions preselected them. Review each site before enabling rendering again. Reload open pages after updating to clear old scripts.
-
-**Offscreen rendering can hide text from scripts and other extensions that read `innerText`.** It can also affect CSS numbering. Feather checks for counters before rendering, but styles can change after the check. Leave this experiment off where text extraction or numbering matters. If you enable it, pause the page or disable the option and reload to recover.
-
-| Situation | Setting |
+| Situation | Setting and tradeoff |
 |---|---|
-| Long articles that resize as panels open | **Offscreen rendering** is experimental. Balanced waits for three width changes within 350 ms. |
-| Rapid changes that happen in short bursts | **Boost** in Settings responds to the first change. It costs extra on isolated changes. |
-| Galleries with reserved slots populated later | **Load images later** lets Chrome defer eligible distant images. Existing downloads cannot be undone. |
-| Repeating, offscreen CSS decoration | **Pause distant decorations** is experimental and off by default. It can alter animation events. |
-| Sites that prerender several heavy pages you rarely open | **Limit prerendering** trades slower link navigation for lower peak memory. Off by default. |
+| A gallery fills empty image slots after loading | **Give visible images priority** temporarily defers groups of distant images. It can delay a loading indicator for about two seconds. |
+| Several unplayed videos below the fold | **Limit video preloading** is experimental. A video may take longer to start. Leave it off where buffering or media events are important. |
+| Repeating offscreen decoration | **Pause distant decorations** is experimental and can alter animation timing. |
+| Sites that prerender several heavy pages you rarely open | **Limit prerendering** trades slower link navigation for lower peak memory. |
 | Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |
-| Editors, interactive grids, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
+| Ordinary reading, browsers with no matching workload, apps and editors | Leave Feather off. Even checking whether an option can help has a cost. |
 
 **Enable only the part of a site that benefits**
 
@@ -34,7 +31,7 @@ When first enabling a site, choose **Enable only on /photos and its subpages** i
 
 **Where Chrome takes over**
 
-Sites start off. On enabled hosts, the image, rendering and animation options check for eligible content at document end and exits early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.
+Sites start off. On enabled hosts, the image, video and animation options check for eligible content at document end and exit early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Matching is case-sensitive, so `/Mail` and `/mail` are distinct. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.
 
 **Limit prerendering**
 
@@ -46,17 +43,13 @@ On Chrome 145+ choose **Block ad loaders in this tab** on an enabled site withou
 
 Save your work before reloading. Blocking can break a page. Turn it off in the toolbar and reload to restore scripts. **Pause all** clears rules. **Settings → Clear filters and release extra access** also releases optional permissions except hosts separately enabled as sites. Automatic editing and playback protection reverses page changes only. It cannot restore blocked requests.
 
-**Pause page** reverses image, rendering and animation changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
+**Pause page** reverses image, video and animation changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
 
-**Settings → Open the test page** runs an offline layout experiment. **Settings → Choose file** reads an uncompressed Chrome Performance JSON trace or CPU profile up to 32 MiB in a temporary worker. It ranks direct samples by extension ID. Check IDs in Developer mode, disable one optional add-on at a time and repeat the same task. Samples may include idle time and do not capture every indirect cost. Keep recordings private. Files never leave the device.
+**Settings → Choose file** reads an uncompressed Chrome Performance JSON trace or CPU profile up to 32 MiB in a temporary worker. It ranks direct samples by extension ID. Check IDs in Developer mode, disable one optional add-on at a time and repeat the same task. Samples may include idle time and do not capture every indirect cost. Keep recordings private. Files never leave the device.
 
 ## Limits
 
 Feather leaves garbage collection, tab lifetimes, codec selection and browser files to Chrome. The [collector experiment](PERFORMANCE.md#garbage-collection) runs only in disposable Chrome for Testing profiles. The site controls require activeTab, storage, scripting and optional site permissions. No debugger or native messaging permission ships.
-
-## Retiring the helper
-
-If you previously installed through Feather for Mac, turn off the old link. If the extension folder is inside the helper's installation directory, make a separate permanent copy containing the new extension files before uninstalling. Note your site choices. Removing an unpacked extension can erase its settings. Remove the old unpacked extension from Chrome, then use **Setup → Remove** in the previous Mac app to unregister its helper. Install this version from its independent folder. If the old host was paused during an in-place upgrade, Feather preserves a global pause. The [previous application and removal instructions](https://github.com/PigeonFlare/Feather/blob/1a95a5c2886a4cdb7f7c564641a9febd2e033338/docs/native.md) remain in project history.
 
 ## Verify from source
 

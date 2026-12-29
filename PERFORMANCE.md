@@ -1,4 +1,54 @@
-# Feather 0.6.0 performance report
+# Feather 0.7.0 performance report
+
+All results here are synthetic, local tests on an Apple silicon Mac using Chrome for Testing 161.0.8219.4. The extension is standalone. No feature or site is selected by default. There is no general CPU or RAM saving across websites. See the [reproduction guide](docs/bench.md).
+
+## Distant video preload
+
+In [ten installed pairs](bench/runs/video-0.7.0.json), six distant 45-second videos used a median **88.0 MiB** of summed renderer footprint with the video option versus **167.4 MiB** with Feather paused. Paired differences ranged from 77.6 to 81.2 MiB at 2.4 seconds. Median bytes sent by the local server fell from 48.9 to 8.2 MiB. The two arms used the same installed extension and permission grants.
+
+All six videos reached canplaythrough in every trial. Scrolling restored the first player's hint. The first video began playing and all six attributes returned to auto on playback. We did not test every codec, network or player. This is a temporary reduction in buffering and can make later playback slower. The option is experimental and off by default.
+
+The [initial prototype](bench/runs/video-pilot-0.7.0.json) applied a preload change directly during DOMContentLoaded. In the [first installed version](bench/runs/video-resize-0.7.0.json), the renderer medians were 167.45 MiB paused and 131.31 MiB enabled. All six hints had disappeared by the checkpoint. A captured resize event from the media elements themselves caused early restoration. Restricting the resize listener to the window preserved the hints in [ten further pairs](bench/runs/video-timing-0.7.0.json). The final build uses weak references to avoid retaining detached players.
+
+## Loading and text correctness
+
+With [0.6.0](bench/runs/readiness-0.6.0.json), a page waiting for scripted image load events did not become ready within six seconds without scrolling, for both one image and eight images. In the [revised test](bench/runs/readiness-0.7.0.json) the single image finished at 313 ms and the opt-in gallery at 2,035 ms. The same gallery with hints off finished at 315 ms. The option intentionally delays distant images briefly, and a site can still wait for them. Timing depends on scheduling, visibility and network conditions. Native scrolling is no longer required to complete the test.
+
+The shipped extension does not apply text containment. Tests check entire body and distant article text, the pixels of chapter 61, nested quotes, editing, playback, geometry rollback and migration. The old CPU win on repeated reflows required a feature that changed what scripts could read. It is no longer a product benefit.
+
+A [width-only screen](bench/runs/alternatives-0.7.0.json) removed the font-size change in the older workload. For 32 changes the six-rotation medians were 260.1 ms with no hints, 266.9 ms with layout containment and 104.1 ms with pinned widths. Pinning exposed a stale 500 px width when the correct width was 1,020 px. Removing will-change altered stacking pixels in the overlap control. Both experiments were rejected.
+
+## The high-memory resize state
+
+The [60 trials](bench/runs/states-0.7.0.json) used the original mixed width and font-size fixture. The empty script here is a bare `void 0` in its own minimal extension. The older empty arm still loaded the rest of Feather's files after an early-return flag. They are different experiments.
+
+| Condition | Under 185 MiB | 185 to under 205 MiB | At least 205 MiB | Median before | Median after GC |
+|---|---:|---:|---:|---:|---:|
+| Stock | 20 | 0 | 0 | 169.48 | 90.31 |
+| Minimal isolated script | 20 | 0 | 0 | 169.50 | 90.62 |
+| Page retains 300 KiB | 3 | 8 | 9 | 198.55 | 89.08 |
+
+In the 17 elevated trials the median renderer footprint was 209.47 MiB versus 169.49 in the other 43. Blink's managed heap was 149.38 versus 109.63 MiB. Its allocated-object category differed by only about 2 MiB. Tile memory was 15 MiB in both groups. Other renderer CPU was 72.63 versus 39.80 ms. The large footprint gap disappeared after collection, consistent with heap growth or collection timing. This does not establish the exact trigger, prove a leak or explain every older trial. The dump itself perturbed memory. Collection took roughly 28 ms and remains confined to the benchmark.
+
+## Installation and active-tab costs
+
+The [worker check](bench/runs/worker-0.7.0.json) compared three pairs of fresh browsers without DevTools. At three seconds the median sum of renderer footprints was 131.10 MiB with Feather and 113.44 MiB stock. By 40 seconds both had three renderers, with medians of 72.22 and 72.53 MiB. An idle settings worker can stop. There is still a transient cost at installation and when managing options.
+
+In the [initial installed pilot](bench/runs/pilot-0.7.0.json), the extension worker was present at measurement. The three-rotation medians below include it. This pilot preceded the video feature. The opt-in profile enabled only images and motion. These early gallery checkpoints describe temporary deferral. All images had to load without scrolling before the subsequent decode check.
+
+| Workload | Stock main CPU ms | Opt-in CPU ms | Stock renderer MiB | Opt-in renderer MiB |
+|---|---:|---:|---:|---:|
+| Repeated layout | 663.66 | 672.17 | 168.86 | 216.61 |
+| Reserved gallery | 50.81 | 37.44 | 113.46 | 95.57 |
+| Late gallery | 53.19 | 39.59 | 114.30 | 99.91 |
+| 360 decorative loops | 144.09 | 55.02 | 85.99 | 96.35 |
+| Scroll to end | 94.12 | 91.48 | 72.66 | 96.65 |
+
+Avoid enabling unrelated sections. In particular the resize fixture has no eligible media. Small CPU differences, including the earlier image-only animation result, are inconclusive. The historical prerender and ad filtering experiments are separate workload-specific tests.
+
+---
+
+## Historical results for 0.6.0
 
 **Choose by workload.** Image hints helped delayed galleries. Two opt-in features reduced work during repeated changes to a reading column and during continuous offscreen animation. Neither result applies to ordinary browsing. The new prerender limit saved substantial memory in a deliberate stress test at the expense of the next navigation.
 
@@ -35,7 +85,7 @@ The [four-way comparison](bench/runs/controls-0.6.0.json) used Chrome for Testin
 | Late gallery | 50.7 | 49.4 | 38.5 | 37.7 | 115.6 | 114.2 | 77.1 | 76.6 |
 | 360 CSS loops | 127.1 | 139.8 | 153.5 | 50.4 | 85.8 | 85.8 | 87.0 | 72.4 |
 
-At the first checkpoint the two gallery cases requested 5 and 7 of 56 images with defaults. Chrome requested all 56. Scrolling verified every image eventually decoded. The savings are temporary. Defaults did worse on the resize and animation tasks. The feed, article and same-page cases changed width repeatedly but were ineligible or disarmed. Small deltas are inconclusive. Some integration checks ran on the same machine during the first rotation.
+At the first checkpoint the two gallery cases requested 5 and 7 of 56 images with defaults. Chrome requested all 56. Scrolling verified every image eventually decoded. The savings are temporary. The image-only resize case regressed. The animation timing spread was too large to conclude a regression. The feed, article and same-page cases changed width repeatedly but were ineligible or disarmed. Small deltas are inconclusive. Some integration checks ran on the same machine during the first rotation.
 
 A key correction to older results is the control. Across these tasks the median difference in non-renderer footprint relative to stock was −4.4 MiB even for the inactive extension. That is close to the −4.2 MiB for defaults. The old 26-of-27 whole-browser result cannot establish a general memory benefit. The previous three-round 4.7% change is also too small a sample to establish a version improvement.
 

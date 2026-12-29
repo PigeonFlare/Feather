@@ -7,15 +7,28 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 assert(process.env.FEATHER_VISIBLE==='1'&&process.argv[2])
 const exe=process.argv[2],tmp=root(),ext=tmp+'/panel',seed=tmp+'/seed'
 const start=lab(tmp,exe)
-const discardStudy=process.argv.includes('--discard-study')
-const order=discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
-const report={discardStudy,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
-const loads=new Map(),signals=new Map()
+const releaseStudy=process.argv.includes('--release-study')
+const discardStudy=releaseStudy||process.argv.includes('--discard-study')
+const order=releaseStudy?['discard','release','repeat','noReserve']:
+  discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
+const report={releaseStudy,discardStudy,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const loads=new Map(),signals=new Map(),checks=new Map()
+function restoreProbe(id){
+  const key='row'+id
+  if(!document.wasDiscarded){
+    sessionStorage.setItem(key,'kept')
+    history.replaceState({key},'')
+  }
+  return [document.wasDiscarded,sessionStorage.getItem(key)==='kept',history.state?.key===key,
+    document.querySelectorAll('article').length===350,document.querySelector('img').naturalWidth===768]
+    .map(Number).join('')
+}
 const server=http.createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store')
-  const id=Number(req.url.split('/')[2])
+  const id=Number(req.url.split('?')[0].split('/')[2])
   if(!Number.isInteger(id)||id<0||id>19)return res.writeHead(404).end()
   if(req.url.startsWith('/shown/')){
+    if(releaseStudy)checks.set(id,req.url.split('?')[1])
     signals.set(id,performance.now())
     return res.writeHead(204).end()
   }
@@ -31,7 +44,7 @@ const server=http.createServer((req,res)=>{
     </main><script>
       if(${id%2})setInterval(()=>{document.title='Reading '+Date.now()},2000)
       function signal(){
-        if(!document.hidden)requestAnimationFrame(()=>requestAnimationFrame(()=>fetch('/shown/${id}')))
+        if(!document.hidden)requestAnimationFrame(()=>requestAnimationFrame(()=>fetch('/shown/${id}'${releaseStudy?" + '?' + ("+restoreProbe.toString()+")("+id+")":''})))
       }
       document.addEventListener('visibilitychange',signal)
       addEventListener('load',signal)
@@ -55,7 +68,9 @@ async function memorySaver(verify){
 }
 async function trial(round,mode){
   loads.clear();signals.clear()
-  const flags=mode==='inPlace'?['--enable-features=WebContentsDiscard']:[]
+  const flags=mode==='release'?['--feather-lab-release-on-discard']:
+    mode==='noReserve'?['--disable-features=TransientKeepAlivePolicy']:
+    mode==='inPlace'?['--enable-features=WebContentsDiscard']:[]
   const b=start([...flags,'--disable-extensions-except='+ext,'--load-extension='+ext],true,seed)
   let watch
   try{
@@ -105,10 +120,11 @@ async function trial(round,mode){
         await chrome.tabs.remove(ids)
         globalThis.ids=[]
       }
-      if(m==='discard'||m==='inPlace')for(const id of ids)await chrome.tabs.discard(id)
+      if(['discard','inPlace','noReserve','release','repeat'].includes(m))for(const id of ids)await chrome.tabs.discard(id)
     },mode)
     const a=watch.sample(),t=performance.now()
-    for(const s of [4,10,20,30,40,45,50,55,60]){
+    const times=releaseStudy?[4,10,20,25,30,35,40]:[4,10,20,30,40,45,50,55,60]
+    for(const s of times){
       await wait(Math.max(0,t+s*1000-performance.now()))
       await mark(s)
     }
@@ -124,10 +140,21 @@ async function trial(round,mode){
     }
     if(mode!=='empty'&&mode!=='close'){
       signals.clear()
-      const begin=performance.now()
-      await read(()=>chrome.tabs.update(ids[0],{active:true}))
-      row.returnMs=Math.round((await until(()=>signals.get(0)))-begin)
-      row.requests=loads.get(0)
+      checks.clear()
+      const returns=[]
+      for(let i=0;i<(releaseStudy?20:1);i++){
+        const begin=performance.now()
+        await read(n=>chrome.tabs.update(ids[n],{active:true}),i)
+        const ms=Math.round((await until(()=>signals.get(i)))-begin)
+        returns.push({ms,check:checks.get(i),requests:loads.get(i)})
+      }
+      row.returnMs=returns[0].ms
+      row.requests=returns[0].requests
+      if(releaseStudy){
+        row.returns=returns
+        row.recovered=await counts()
+        row.afterReturn=await b.sample()
+      }
     }
     console.error(round,mode,row.active,end.frozen,end.discarded,row.cpuRate,points.at(-1).MiB,row.returnMs)
     return row
@@ -143,7 +170,7 @@ async function trial(round,mode){
     await memorySaver(false)
     await memorySaver(true)
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
-    for(let r=0;r<3;r++)for(let i=0;i<order.length;i++){
+    for(let r=0;r<(releaseStudy?4:3);r++)for(let i=0;i<order.length;i++){
       const x=await trial(r,order[(i+r)%order.length])
       report.rows.push(x)
     }

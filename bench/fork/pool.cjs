@@ -5,7 +5,8 @@ const {hash,root,lab,until,wait}=require('./lab.cjs')
 const {round}=require('../field-metrics.cjs')
 const audit=require('../lab/focus.cjs')
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict')
-const direct=process.argv.includes('--direct')
+const tabAPI=process.argv.includes('--tab-api')
+const direct=tabAPI||process.argv.includes('--direct')
 const stress=direct||process.argv.includes('--stress')
 assert((stress||process.env.FEATHER_VISIBLE==='1')&&process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
@@ -16,8 +17,8 @@ const bounded=n=>stress?[
 const guard='--feather-lab-protect-visible'
 const flags={base:[],two:bounded(2),four:bounded(4),protect2:[...bounded(2),guard],
   protect4:[...bounded(4),guard],repeat:[]}
-if(direct)flags.site=['--process-per-site']
-const report={direct,stress,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+if(direct&&!tabAPI)flags.site=['--process-per-site']
+const report={tabAPI,direct,stress,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const gates=new Map(),ready=new Set(),shows=[],results=new Map()
 function doc(id,steps){
   const input=document.querySelector('input')
@@ -85,7 +86,8 @@ async function trial(roundIndex,arm){
   const first='http://127.0.0.1:'+port+'/article/0'
   // Give the first page a command-line launch. Do not enumerate targets
   // until the process allocator has made all five decisions.
-  const b=start(flags[arm],!stress,null,direct?first:'about:blank')
+  const opener=tabAPI?['--disable-extensions-except='+tmp+'/tabs','--load-extension='+tmp+'/tabs']:[]
+  const b=start([...flags[arm],...opener],!stress,null,direct?first:'about:blank')
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product
@@ -96,7 +98,8 @@ async function trial(roundIndex,arm){
       ids.push(null)
       await wait(1200)
     }
-    for(let i=direct?1:0;i<5;i++){
+    if(tabAPI)await until(()=>ready.size===5)
+    for(let i=direct?1:0;!tabAPI&&i<5;i++){
       // Same origin. Four hidden documents plus the selected one.
       const url=(stress?'http://127.0.0.1:':'http://pool.test:')+port+'/article/'+i
       const {targetId}=await b.send('Target.createTarget',{url,background:i>0})
@@ -108,6 +111,8 @@ async function trial(roundIndex,arm){
     if(direct){
       const pages=await b.targets()
       ids[0]=pages.find(t=>t.url===first).targetId
+      if(tabAPI)for(let i=1;i<5;i++)
+        ids.push(pages.find(t=>t.url===first.slice(0,-1)+i).targetId)
       for(const t of pages)if(t.type==='page'&&t.url==='about:blank')
         await b.send('Target.closeTarget',{targetId:t.targetId})
     }
@@ -142,6 +147,19 @@ async function trial(roundIndex,arm){
 ;(async()=>{
   try{
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
+    if(tabAPI){
+      fs.mkdirSync(tmp+'/tabs')
+      fs.writeFileSync(tmp+'/tabs/manifest.json',JSON.stringify({name:'Local opener',version:'1.0',
+        manifest_version:3,background:{service_worker:'start.js'}}))
+      // No permissions or debugger. This worker only opens four test pages.
+      fs.writeFileSync(tmp+'/tabs/start.js',`
+        chrome.runtime.onInstalled.addListener(async()=>{
+          for(let i=1;i<=4;i++){
+            await new Promise(ok=>setTimeout(ok,i===1?1400:450))
+            await chrome.tabs.create({active:false,url:'http://127.0.0.1:${server.address().port}/article/'+i})
+          }
+        })`)
+    }
     const arms=Object.keys(flags)
     for(let r=0;r<arms.length;r++)for(let i=0;i<arms.length;i++){
       const row=await trial(r,arms[(r+i)%arms.length])

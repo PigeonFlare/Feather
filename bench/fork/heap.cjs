@@ -31,6 +31,7 @@ async function records(count){
       e.textContent=r.join(' ')
       fragment.append(e)
       sum+=r[0]
+      if(count>36000)sum+=Number(r[1].slice(4))
     }
     main.replaceChildren(fragment)
     void main.offsetHeight

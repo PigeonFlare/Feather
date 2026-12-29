@@ -3,6 +3,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 : "${1:?Specify an empty scratch directory outside the Feather checkout}"
+case "${2:-discard}" in
+  discard) patch="$here/discard.patch" ;;
+  initial) patch="$here/experiment.patch" ;;
+  *) echo "Use discard or initial" >&2; exit 2 ;;
+esac
 [[ "$(uname -sm)" == "Darwin arm64" ]]
 xcodebuild -version
 mkdir -p "$1"
@@ -29,10 +34,10 @@ gclient sync --no-history --nohooks --jobs 6
 gclient runhooks
 cd src
 test "$(git rev-parse HEAD)" = d5259508ce2741a8a95a777bc5322901f84ffbf2
-git apply --check "$here/experiment.patch"
-git apply "$here/experiment.patch"
-git apply -R --check "$here/experiment.patch"
-git diff --check -- content/browser content/public/browser
+git apply --check "$patch"
+git apply "$patch"
+git apply -R --check "$patch"
+git diff --check -- chrome/browser/performance_manager/policies content/browser content/public/browser
 mkdir -p out/Feather
 cp "$here/args.gn" out/Feather/
 gn gen out/Feather --fail-on-unused-args

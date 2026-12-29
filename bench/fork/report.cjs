@@ -18,16 +18,25 @@ function summarize(data,background=false){
     return {valid:v.length,qualified:v.filter(x=>x.pass).length,median:med(v.flatMap(x=>x.cpu),x=>x),
       renderer:med(v.flatMap(x=>x.renderer),x=>x),pages:v,excluded:rows.filter(r=>!reading(r)).map(r=>[r.site,r.skip])}
   }
+  if(data.rows[0]?.returns&&!data.releaseStudy)return {valid:rows.length,
+    passed:rows.filter(x=>x.passed).length,failed:rows.filter(x=>!x.passed).map(x=>[x.kind,x.enabled])}
   if(data.rows[0]?.samples)return data.rows.map(row=>({index:row.index,loaded:row.checks.filter(x=>x.check).length,
     phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,background:x.background,
       memory:med(x.points,p=>p.MiB),cpu:x.cpu,renderers:x.points.at(-1).groups.renderer.length}))}))
   if(!data.flags){
-    const modes=data.discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
+    const modes=data.releaseStudy?['discard','release','repeat','noReserve']:
+      data.discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
     return Object.fromEntries(modes.map(mode=>{
       const v=rows.filter(x=>x.mode===mode)
       if(!v.length)return [mode,{valid:0}]
       const m=k=>med(v,x=>med(x.points.slice(-5),k))
-      return [mode,{valid:v.length,memory:m(x=>x.MiB),renderers:m(x=>x.groups.renderer.length),
+      const recovery=v.flatMap(x=>x.returns||[])
+      const extra=recovery.length?{
+        reads:recovery.length,passes:recovery.filter(y=>y.check==='11111'&&y.requests===2).length,
+        reloadMs:med(recovery,x=>x.ms),p95Reload:recovery.map(x=>x.ms).sort((a,b)=>a-b)[Math.ceil(recovery.length*.95)-1],
+        reloadCPU:med(v,x=>x.afterReturn.cpuMs-x.points.at(-1).cpuMs)
+      }:{}
+      return [mode,{valid:v.length,...extra,memory:m(x=>x.MiB),renderers:m(x=>x.groups.renderer.length),
         cpu:med(v,x=>x.cpuRate),frozen:med(v,x=>x.end.frozen),discarded:med(v,x=>x.end.discarded),
         returned:['empty','close'].includes(mode)?null:med(v,x=>x.returnMs),requests:v.map(x=>x.requests)}]
     }))
@@ -47,11 +56,12 @@ function summarize(data,background=false){
     if('mainMs' in r){
       const metrics=['start','after','settled','heapMiB','settledHeapMiB','mainMs','cpu','withTail','p95','longest']
       const deltas={}
-      for(const k of ['settled','mainMs','withTail','p95']){
+      for(const k of ['settled','growth','mainMs','withTail','p95']){
+        const value=x=>k==='growth'?x.settled-x.start:x[k]
         const pairs=v.map(x=>{
           const controls=rows.filter(y=>x.index===y.index&&['base','repeat'].includes(y.arm))
           assert.equal(controls.length,2)
-          return x[k]-med(controls,y=>y[k])
+          return value(x)-med(controls,value)
         })
         deltas[k]=[median(pairs),pairs.filter(x=>x<0).length]
       }

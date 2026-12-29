@@ -2,6 +2,44 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Reduced motion and reading pages
+
+This is an opt-in comparison of browser preferences. No Feather extension is involved. Use the same verified unpacked uBlock Origin Lite directory, Mac, Chrome for Testing and external dependencies as the field study. Run without other benchmarks at the same time. No signed-in profiles are used. The public site lists are fixed in the [field data](../bench/runs/field-0.9.0.json) and [reading check](../bench/reading.cjs).
+
+```sh
+mkdir -p build
+FEATHER_PUBLIC=1 node bench/calm.cjs "$UBOL" > build/calm.json 2> build/calm.log
+node bench/calm-report.cjs build/calm.json > build/calm-summary.json
+node bench/calm-report.cjs build/calm.json --markdown > build/calm-tables.md
+FEATHER_PUBLIC=1 node bench/reading.cjs "$UBOL" > build/reading.json
+FEATHER_PUBLIC=1 node bench/reading.cjs "$UBOL" --reserve > build/reading-reserve.json
+```
+
+### Three rounds per page
+
+The runner checks what `--force-prefers-reduced-motion` does in a separate browser. It then uses Chrome's media emulation before navigation on every scored visit. The two control pages both receive `no-preference`. The test page receives `reduce`. At both observation points the two opposing `matchMedia` queries must return the expected values. This measures how a page responds to the CSS media feature. It does not measure an operating system change or establish that a normal extension could implement that preference per site.
+
+Use the same 20 pages, five groups, process counters and scroll timing as the field study. To attribute CPU and RAM to a single page, close it before the next visit. Keep the profiles across rounds. Each setup gets three isolated browser processes and runs one simultaneous group of three visits at a time. The other setup waits. Each preference rotates through all three profiles per site. Rotate site and group order too. Earlier visits can warm caches. Concurrent controls reduce time-of-day variation, though they also compete for computing and network resources. These short headless runs do not represent battery drain or foreground app behavior on other hardware.
+
+- Measure CPU across Chrome processes and time-weighted macOS footprint from the blank tab through navigation, a 2.1 s wait, three scroll events and settling. The reported mean includes the browser's base cost. Exclude screenshots and tab closure from timing. Sample approximately every 410 ms. As with the other field study, CPU that falls between the last sample and process exit may be missed.
+- Count running animations whose target boxes intersect the viewport, visible canvas boxes and playing video boxes. After scrolling, compare two downscaled 1200 × 680 CSS pixel crops about 450 ms apart. Count a pixel as changed when any RGB channel differs by more than 24. Discard the images immediately. Moving pixels may be video, loading or dynamically changing content. This is a proxy for visible change. It is not a visual correctness test. The JSON report also compares corresponding frames across browsers to expose changes in page content.
+- Record challenge, redirect, visibility, media-query, scroll and sparse-page failures. Do not repeat access-limited visits. Require all three complete triples for a site to pass. A secondary check flags any round with text lengths differing by more than a factor of 1.25 or scroll positions differing by more than 300 px.
+- For each round compare the test against the arithmetic mean of both controls. The control gap is their absolute difference divided by their mean. Report medians across the three rounds. To qualify, the median CPU reduction must exceed that gap and reach 10% against **each** control independently. It must also beat both by at least 10% in the same round twice. Score plain and stacked browsers separately. Do not pool different sites between setups to reach five. Treat qualifying sites as candidates for independent serial and visible-window validation.
+
+### Visible-window confirmation
+
+The two strongest early cases, GitHub and Apple, were selected during round one. Repeat them serially in one visible Chrome for Testing window with the same uBlock Origin Lite and Memory Saver settings. This test opens a separate temporary profile and checks both motion and document visibility. It logs focus at both checkpoints. It rotates the three roles through the three time slots for each site. Keep the window visible and avoid interacting with it. The screen and the confirmation have different cache and scheduling conditions. Use each comparison within its own method.
+
+```sh
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/calm-window.cjs "$UBOL" > build/calm-window.json
+```
+
+### Reading sample
+
+Check a separate roster of eight articles, eight learning pages and four community links under uBlock Origin Lite and Maximum Memory Saver. Inspect the top document on arrival and after three scrolls of 90% of the viewport. Count the maximum concurrent number of qualifying cross-origin iframe boxes at least 160 × 90 CSS px. Record YouTube, Vimeo, maps and social services separately. Keep other large frames unclassified. The scan skips hidden elements, does not require them to be onscreen, and misses shadow trees, nested players, facades and some injected players. It does not show that media data downloaded or that the frame could safely be deferred. Report all attempted pages and separate failures from zeros.
+
+The [original reading run](../bench/runs/reading-0.9.0.json) used revision `883860f`. Seven pages failed. The reserve option adds an ordered list, ending at the seventh successful replacement without consulting embed counts. It does not retry any host that returned 403. Keep the two samples separate in reporting because the reserve list was chosen after observing the first run.
+
 ## Public sessions for 0.9.0
 
 Use the [field study](field.md) to judge ordinary browsing claims. Local fixtures still test safety, rollback and specific mechanisms. The eight-site test below is an earlier pilot. Run public tests only with explicit permission for the named public sites. Use a quiet Mac, clang, the Node dependencies in the README, and a verified unpacked Chromium release of uBlock Origin Lite. Supply its directory as `UBOL`. Keep personal profiles closed to the harness. Neither browsing history nor Chrome preferences are inputs.

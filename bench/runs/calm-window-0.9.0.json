@@ -1,0 +1,1667 @@
+{
+  "sites": {
+    "github": "https://github.com/",
+    "apple": "https://www.apple.com/iphone/"
+  },
+  "rulesets": [
+    "ublock-filters",
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "urlhaus-full"
+  ],
+  "blocker": "2026.1228.1533",
+  "browser": "161.0.8219.4",
+  "harness": "c4ab1fc5106c219fd9e431b515ac2a26533a222a21862d626d621b5a5fa7a904",
+  "rows": [
+    {
+      "site": "github",
+      "round": 0,
+      "arms": {
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3729,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3732,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3404.73,
+          "ms": 3952.52,
+          "mean": 816.16,
+          "peak": 1076.87,
+          "samples": [
+            {
+              "ms": 186.99,
+              "MiB": 484.59,
+              "cpuMs": 0
+            },
+            {
+              "ms": 710.29,
+              "MiB": 577.14,
+              "cpuMs": 602.3
+            },
+            {
+              "ms": 1161.73,
+              "MiB": 776.21,
+              "cpuMs": 1523.29
+            },
+            {
+              "ms": 1611.48,
+              "MiB": 800.53,
+              "cpuMs": 1914.16
+            },
+            {
+              "ms": 2061.49,
+              "MiB": 806.82,
+              "cpuMs": 2139.71
+            },
+            {
+              "ms": 2512.12,
+              "MiB": 814.9,
+              "cpuMs": 2381.78
+            },
+            {
+              "ms": 2732.8,
+              "MiB": 895.12,
+              "cpuMs": 2488.82
+            },
+            {
+              "ms": 2950.57,
+              "MiB": 959.42,
+              "cpuMs": 2677.56
+            },
+            {
+              "ms": 3171,
+              "MiB": 959.36,
+              "cpuMs": 2867.69
+            },
+            {
+              "ms": 3551.61,
+              "MiB": 1043.7,
+              "cpuMs": 3193.15
+            },
+            {
+              "ms": 3952.52,
+              "MiB": 1076.87,
+              "cpuMs": 3404.73
+            }
+          ]
+        },
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5289,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5289,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1503.66,
+          "ms": 3656.65,
+          "mean": 1008.14,
+          "peak": 1129.34,
+          "samples": [
+            {
+              "ms": 4.99,
+              "MiB": 586.73,
+              "cpuMs": 0
+            },
+            {
+              "ms": 414.67,
+              "MiB": 763.71,
+              "cpuMs": 649.82
+            },
+            {
+              "ms": 864.96,
+              "MiB": 1063.42,
+              "cpuMs": 1117.96
+            },
+            {
+              "ms": 1319.16,
+              "MiB": 1078.4,
+              "cpuMs": 1216.28
+            },
+            {
+              "ms": 1767.79,
+              "MiB": 1078.61,
+              "cpuMs": 1250.45
+            },
+            {
+              "ms": 2221.78,
+              "MiB": 861.57,
+              "cpuMs": 1270.89
+            },
+            {
+              "ms": 2438.2,
+              "MiB": 1108.9,
+              "cpuMs": 1313.35
+            },
+            {
+              "ms": 2657.28,
+              "MiB": 1119.15,
+              "cpuMs": 1355.82
+            },
+            {
+              "ms": 2878.03,
+              "MiB": 1129.34,
+              "cpuMs": 1413.76
+            },
+            {
+              "ms": 3262.61,
+              "MiB": 1125.68,
+              "cpuMs": 1443.34
+            },
+            {
+              "ms": 3656.65,
+              "MiB": 1126.03,
+              "cpuMs": 1503.66
+            }
+          ]
+        },
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3730,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3732,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3161.66,
+          "ms": 3584.38,
+          "mean": 1123.64,
+          "peak": 1317.25,
+          "samples": [
+            {
+              "ms": 3.34,
+              "MiB": 849.07,
+              "cpuMs": 0
+            },
+            {
+              "ms": 343.75,
+              "MiB": 1020.42,
+              "cpuMs": 749.68
+            },
+            {
+              "ms": 796.74,
+              "MiB": 1064.01,
+              "cpuMs": 1175.59
+            },
+            {
+              "ms": 1247.18,
+              "MiB": 1071.5,
+              "cpuMs": 1449.77
+            },
+            {
+              "ms": 1697.59,
+              "MiB": 1075.92,
+              "cpuMs": 1759.17
+            },
+            {
+              "ms": 2147.86,
+              "MiB": 1087.23,
+              "cpuMs": 2100.15
+            },
+            {
+              "ms": 2364.09,
+              "MiB": 1119.9,
+              "cpuMs": 2183.22
+            },
+            {
+              "ms": 2585.73,
+              "MiB": 1210.62,
+              "cpuMs": 2343.1
+            },
+            {
+              "ms": 2805.23,
+              "MiB": 1265.48,
+              "cpuMs": 2522.14
+            },
+            {
+              "ms": 3183.17,
+              "MiB": 1317.25,
+              "cpuMs": 2874.81
+            },
+            {
+              "ms": 3584.38,
+              "MiB": 1300.98,
+              "cpuMs": 3161.66
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "apple",
+      "round": 0,
+      "arms": {
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1305.87,
+          "ms": 3660.05,
+          "mean": 1034.53,
+          "peak": 1122.34,
+          "samples": [
+            {
+              "ms": 3.63,
+              "MiB": 875.7,
+              "cpuMs": 0
+            },
+            {
+              "ms": 414.82,
+              "MiB": 1051.21,
+              "cpuMs": 697.12
+            },
+            {
+              "ms": 869.18,
+              "MiB": 1031.57,
+              "cpuMs": 909.87
+            },
+            {
+              "ms": 1320.32,
+              "MiB": 1031.67,
+              "cpuMs": 929.11
+            },
+            {
+              "ms": 1770.31,
+              "MiB": 1024.14,
+              "cpuMs": 962.02
+            },
+            {
+              "ms": 2219.42,
+              "MiB": 808.21,
+              "cpuMs": 967.5
+            },
+            {
+              "ms": 2437.35,
+              "MiB": 1094.73,
+              "cpuMs": 1043.89
+            },
+            {
+              "ms": 2661.29,
+              "MiB": 1114.12,
+              "cpuMs": 1143.63
+            },
+            {
+              "ms": 2881.64,
+              "MiB": 1122.34,
+              "cpuMs": 1226.6
+            },
+            {
+              "ms": 3263.17,
+              "MiB": 1120.56,
+              "cpuMs": 1253.15
+            },
+            {
+              "ms": 3660.05,
+              "MiB": 1121.92,
+              "cpuMs": 1305.87
+            }
+          ]
+        },
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 8,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2178.04,
+          "ms": 3555.55,
+          "mean": 1011.97,
+          "peak": 1092.03,
+          "samples": [
+            {
+              "ms": 3.15,
+              "MiB": 824.37,
+              "cpuMs": 0
+            },
+            {
+              "ms": 311.95,
+              "MiB": 925.86,
+              "cpuMs": 622.25
+            },
+            {
+              "ms": 763.88,
+              "MiB": 990.28,
+              "cpuMs": 926.5
+            },
+            {
+              "ms": 1217.07,
+              "MiB": 994.61,
+              "cpuMs": 1107.09
+            },
+            {
+              "ms": 1663.45,
+              "MiB": 1002.36,
+              "cpuMs": 1307.19
+            },
+            {
+              "ms": 2113.69,
+              "MiB": 999.9,
+              "cpuMs": 1457.3
+            },
+            {
+              "ms": 2335.85,
+              "MiB": 1056.29,
+              "cpuMs": 1566.26
+            },
+            {
+              "ms": 2553.64,
+              "MiB": 1068.7,
+              "cpuMs": 1694.66
+            },
+            {
+              "ms": 2773.05,
+              "MiB": 1078.4,
+              "cpuMs": 1792.9
+            },
+            {
+              "ms": 3155.32,
+              "MiB": 1092.03,
+              "cpuMs": 1994.91
+            },
+            {
+              "ms": 3555.55,
+              "MiB": 1083.17,
+              "cpuMs": 2178.04
+            }
+          ]
+        },
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 8,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2224.37,
+          "ms": 3561.5,
+          "mean": 781.13,
+          "peak": 903.56,
+          "samples": [
+            {
+              "ms": 7.86,
+              "MiB": 815.01,
+              "cpuMs": 0
+            },
+            {
+              "ms": 318.54,
+              "MiB": 903.56,
+              "cpuMs": 471.91
+            },
+            {
+              "ms": 771.02,
+              "MiB": 715.48,
+              "cpuMs": 797.29
+            },
+            {
+              "ms": 1222.45,
+              "MiB": 722.81,
+              "cpuMs": 1082.53
+            },
+            {
+              "ms": 1670.42,
+              "MiB": 739,
+              "cpuMs": 1301.53
+            },
+            {
+              "ms": 2122.11,
+              "MiB": 744.5,
+              "cpuMs": 1486.53
+            },
+            {
+              "ms": 2339.63,
+              "MiB": 795.96,
+              "cpuMs": 1591.54
+            },
+            {
+              "ms": 2560.54,
+              "MiB": 797.15,
+              "cpuMs": 1713.66
+            },
+            {
+              "ms": 2781.08,
+              "MiB": 806.9,
+              "cpuMs": 1816.49
+            },
+            {
+              "ms": 3159.31,
+              "MiB": 819.64,
+              "cpuMs": 2038.32
+            },
+            {
+              "ms": 3561.5,
+              "MiB": 808.96,
+              "cpuMs": 2224.37
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "apple",
+      "round": 1,
+      "arms": {
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 8,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2160.02,
+          "ms": 3564.13,
+          "mean": 707.67,
+          "peak": 815.03,
+          "samples": [
+            {
+              "ms": 10.06,
+              "MiB": 538.32,
+              "cpuMs": 0
+            },
+            {
+              "ms": 320.16,
+              "MiB": 631.61,
+              "cpuMs": 522.55
+            },
+            {
+              "ms": 773.15,
+              "MiB": 701.14,
+              "cpuMs": 817.18
+            },
+            {
+              "ms": 1223.19,
+              "MiB": 706.57,
+              "cpuMs": 1029.42
+            },
+            {
+              "ms": 1673.69,
+              "MiB": 618.01,
+              "cpuMs": 1223.23
+            },
+            {
+              "ms": 2122.64,
+              "MiB": 629.68,
+              "cpuMs": 1404.24
+            },
+            {
+              "ms": 2341.93,
+              "MiB": 787.5,
+              "cpuMs": 1530.88
+            },
+            {
+              "ms": 2560.77,
+              "MiB": 790.75,
+              "cpuMs": 1649.44
+            },
+            {
+              "ms": 2781.04,
+              "MiB": 800.11,
+              "cpuMs": 1797.66
+            },
+            {
+              "ms": 3160.94,
+              "MiB": 815.03,
+              "cpuMs": 1978.53
+            },
+            {
+              "ms": 3564.13,
+              "MiB": 804.9,
+              "cpuMs": 2160.02
+            }
+          ]
+        },
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 8,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2352.03,
+          "ms": 3554.62,
+          "mean": 735.07,
+          "peak": 830.25,
+          "samples": [
+            {
+              "ms": 3.91,
+              "MiB": 518.43,
+              "cpuMs": 0
+            },
+            {
+              "ms": 311.91,
+              "MiB": 630.57,
+              "cpuMs": 623.72
+            },
+            {
+              "ms": 766.17,
+              "MiB": 700.51,
+              "cpuMs": 897.37
+            },
+            {
+              "ms": 1216.72,
+              "MiB": 708.71,
+              "cpuMs": 1229.61
+            },
+            {
+              "ms": 1664.9,
+              "MiB": 718.51,
+              "cpuMs": 1441.05
+            },
+            {
+              "ms": 2114.84,
+              "MiB": 731.32,
+              "cpuMs": 1634.97
+            },
+            {
+              "ms": 2335.15,
+              "MiB": 802.82,
+              "cpuMs": 1744.14
+            },
+            {
+              "ms": 2554.68,
+              "MiB": 805.75,
+              "cpuMs": 1863.25
+            },
+            {
+              "ms": 2773.62,
+              "MiB": 815.11,
+              "cpuMs": 2013.52
+            },
+            {
+              "ms": 3153.68,
+              "MiB": 830.25,
+              "cpuMs": 2167.89
+            },
+            {
+              "ms": 3554.62,
+              "MiB": 823.95,
+              "cpuMs": 2352.03
+            }
+          ]
+        },
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1140.99,
+          "ms": 3558.77,
+          "mean": 734.02,
+          "peak": 829.79,
+          "samples": [
+            {
+              "ms": 4.36,
+              "MiB": 547.96,
+              "cpuMs": 0
+            },
+            {
+              "ms": 313.83,
+              "MiB": 688.46,
+              "cpuMs": 531.62
+            },
+            {
+              "ms": 766.89,
+              "MiB": 760.9,
+              "cpuMs": 763.27
+            },
+            {
+              "ms": 1217.5,
+              "MiB": 760.89,
+              "cpuMs": 789.33
+            },
+            {
+              "ms": 1667.93,
+              "MiB": 656.78,
+              "cpuMs": 835.6
+            },
+            {
+              "ms": 2118.86,
+              "MiB": 536.92,
+              "cpuMs": 850.6
+            },
+            {
+              "ms": 2336.08,
+              "MiB": 816.7,
+              "cpuMs": 928.11
+            },
+            {
+              "ms": 2556.4,
+              "MiB": 821.56,
+              "cpuMs": 999.53
+            },
+            {
+              "ms": 2780.71,
+              "MiB": 829.09,
+              "cpuMs": 1071.18
+            },
+            {
+              "ms": 3154.91,
+              "MiB": 829.71,
+              "cpuMs": 1104.95
+            },
+            {
+              "ms": 3558.77,
+              "MiB": 829.79,
+              "cpuMs": 1140.99
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "github",
+      "round": 1,
+      "arms": {
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5317,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5317,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1392.28,
+          "ms": 3590.69,
+          "mean": 804.38,
+          "peak": 874.04,
+          "samples": [
+            {
+              "ms": 5.31,
+              "MiB": 547.09,
+              "cpuMs": 0
+            },
+            {
+              "ms": 346.03,
+              "MiB": 786,
+              "cpuMs": 768.67
+            },
+            {
+              "ms": 799.4,
+              "MiB": 833.31,
+              "cpuMs": 1120.2
+            },
+            {
+              "ms": 1248.82,
+              "MiB": 833.29,
+              "cpuMs": 1130.97
+            },
+            {
+              "ms": 1699.87,
+              "MiB": 829.93,
+              "cpuMs": 1162.09
+            },
+            {
+              "ms": 2151.24,
+              "MiB": 612.9,
+              "cpuMs": 1168.4
+            },
+            {
+              "ms": 2366.8,
+              "MiB": 848.51,
+              "cpuMs": 1212.73
+            },
+            {
+              "ms": 2591.42,
+              "MiB": 839.31,
+              "cpuMs": 1247.79
+            },
+            {
+              "ms": 2807.97,
+              "MiB": 874.04,
+              "cpuMs": 1303.07
+            },
+            {
+              "ms": 3189.7,
+              "MiB": 870.37,
+              "cpuMs": 1335.23
+            },
+            {
+              "ms": 3590.69,
+              "MiB": 870.68,
+              "cpuMs": 1392.28
+            }
+          ]
+        },
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3758,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3760,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3139.07,
+          "ms": 3585.6,
+          "mean": 984.52,
+          "peak": 1299.2,
+          "samples": [
+            {
+              "ms": 3.82,
+              "MiB": 600.93,
+              "cpuMs": 0
+            },
+            {
+              "ms": 344.15,
+              "MiB": 767.96,
+              "cpuMs": 736.81
+            },
+            {
+              "ms": 797.97,
+              "MiB": 806.75,
+              "cpuMs": 1183.54
+            },
+            {
+              "ms": 1247.27,
+              "MiB": 814.43,
+              "cpuMs": 1453.39
+            },
+            {
+              "ms": 1698.82,
+              "MiB": 819.48,
+              "cpuMs": 1779.42
+            },
+            {
+              "ms": 2147.55,
+              "MiB": 1085.71,
+              "cpuMs": 2095.03
+            },
+            {
+              "ms": 2368.08,
+              "MiB": 1118.82,
+              "cpuMs": 2177.52
+            },
+            {
+              "ms": 2586.36,
+              "MiB": 1201.32,
+              "cpuMs": 2340.98
+            },
+            {
+              "ms": 2805.53,
+              "MiB": 1280.07,
+              "cpuMs": 2577.98
+            },
+            {
+              "ms": 3185.85,
+              "MiB": 1299.2,
+              "cpuMs": 2849.45
+            },
+            {
+              "ms": 3585.6,
+              "MiB": 1286.5,
+              "cpuMs": 3139.07
+            }
+          ]
+        },
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3734,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3736,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3086.03,
+          "ms": 3671.15,
+          "mean": 1117.22,
+          "peak": 1307.28,
+          "samples": [
+            {
+              "ms": 3.8,
+              "MiB": 860.96,
+              "cpuMs": 0
+            },
+            {
+              "ms": 428.34,
+              "MiB": 1022.9,
+              "cpuMs": 743.53
+            },
+            {
+              "ms": 882.65,
+              "MiB": 1060.9,
+              "cpuMs": 1166.9
+            },
+            {
+              "ms": 1332.57,
+              "MiB": 1067.09,
+              "cpuMs": 1453.32
+            },
+            {
+              "ms": 1779.28,
+              "MiB": 1069.73,
+              "cpuMs": 1737.41
+            },
+            {
+              "ms": 2231.95,
+              "MiB": 1080.37,
+              "cpuMs": 2033.47
+            },
+            {
+              "ms": 2450.44,
+              "MiB": 1112.95,
+              "cpuMs": 2118.76
+            },
+            {
+              "ms": 2670.99,
+              "MiB": 1199.92,
+              "cpuMs": 2277.02
+            },
+            {
+              "ms": 2890.39,
+              "MiB": 1286.29,
+              "cpuMs": 2455.78
+            },
+            {
+              "ms": 3270.81,
+              "MiB": 1307.28,
+              "cpuMs": 2799.77
+            },
+            {
+              "ms": 3671.15,
+              "MiB": 1293.78,
+              "cpuMs": 3086.03
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "github",
+      "round": 2,
+      "arms": {
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3734,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3736,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3036.8,
+          "ms": 3586.12,
+          "mean": 1130.74,
+          "peak": 1306.92,
+          "samples": [
+            {
+              "ms": 3.78,
+              "MiB": 877.65,
+              "cpuMs": 0
+            },
+            {
+              "ms": 345.76,
+              "MiB": 1036.81,
+              "cpuMs": 712.11
+            },
+            {
+              "ms": 795.51,
+              "MiB": 1080.7,
+              "cpuMs": 1195.23
+            },
+            {
+              "ms": 1247.74,
+              "MiB": 1076.57,
+              "cpuMs": 1362.3
+            },
+            {
+              "ms": 1698.22,
+              "MiB": 1082.09,
+              "cpuMs": 1675.89
+            },
+            {
+              "ms": 2148.7,
+              "MiB": 1092.86,
+              "cpuMs": 1992.93
+            },
+            {
+              "ms": 2367.14,
+              "MiB": 1115.65,
+              "cpuMs": 2076.87
+            },
+            {
+              "ms": 2585.94,
+              "MiB": 1210.23,
+              "cpuMs": 2227.89
+            },
+            {
+              "ms": 2810.38,
+              "MiB": 1288.78,
+              "cpuMs": 2401.51
+            },
+            {
+              "ms": 3186.93,
+              "MiB": 1306.92,
+              "cpuMs": 2757.92
+            },
+            {
+              "ms": 3586.12,
+              "MiB": 1290.68,
+              "cpuMs": 3036.8
+            }
+          ]
+        },
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3734,
+            "scroll": 0,
+            "animations": 20,
+            "videos": 1
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 3736,
+            "scroll": 1620,
+            "animations": 26,
+            "videos": 2
+          },
+          "cpuMs": 3006.15,
+          "ms": 3593.72,
+          "mean": 1133.86,
+          "peak": 1348.47,
+          "samples": [
+            {
+              "ms": 3.11,
+              "MiB": 870.68,
+              "cpuMs": 0
+            },
+            {
+              "ms": 350.62,
+              "MiB": 1023.37,
+              "cpuMs": 665.06
+            },
+            {
+              "ms": 803.83,
+              "MiB": 1073.4,
+              "cpuMs": 1158.4
+            },
+            {
+              "ms": 1255.03,
+              "MiB": 1072.62,
+              "cpuMs": 1338.92
+            },
+            {
+              "ms": 1702.91,
+              "MiB": 1075.67,
+              "cpuMs": 1643.63
+            },
+            {
+              "ms": 2153.74,
+              "MiB": 1087.45,
+              "cpuMs": 1949.84
+            },
+            {
+              "ms": 2372.97,
+              "MiB": 1115.82,
+              "cpuMs": 2046.36
+            },
+            {
+              "ms": 2591.63,
+              "MiB": 1221.42,
+              "cpuMs": 2220.82
+            },
+            {
+              "ms": 2813.14,
+              "MiB": 1290.57,
+              "cpuMs": 2408.52
+            },
+            {
+              "ms": 3192.66,
+              "MiB": 1341.62,
+              "cpuMs": 2709.63
+            },
+            {
+              "ms": 3593.72,
+              "MiB": 1348.47,
+              "cpuMs": 3006.15
+            }
+          ]
+        },
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5238,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 5238,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1391.31,
+          "ms": 3593.35,
+          "mean": 1081.66,
+          "peak": 1128.65,
+          "samples": [
+            {
+              "ms": 3.92,
+              "MiB": 875.75,
+              "cpuMs": 0
+            },
+            {
+              "ms": 349.03,
+              "MiB": 1042.86,
+              "cpuMs": 718.78
+            },
+            {
+              "ms": 799.19,
+              "MiB": 1082.28,
+              "cpuMs": 1120.71
+            },
+            {
+              "ms": 1250.66,
+              "MiB": 1082.12,
+              "cpuMs": 1145.74
+            },
+            {
+              "ms": 1701.36,
+              "MiB": 1076.7,
+              "cpuMs": 1201.07
+            },
+            {
+              "ms": 2153.6,
+              "MiB": 1074.42,
+              "cpuMs": 1206.57
+            },
+            {
+              "ms": 2370.39,
+              "MiB": 1123.73,
+              "cpuMs": 1249.25
+            },
+            {
+              "ms": 2592.65,
+              "MiB": 1121,
+              "cpuMs": 1291.3
+            },
+            {
+              "ms": 2808.58,
+              "MiB": 1128.65,
+              "cpuMs": 1343.49
+            },
+            {
+              "ms": 3196.4,
+              "MiB": 1120.5,
+              "cpuMs": 1362.63
+            },
+            {
+              "ms": 3593.35,
+              "MiB": 1121.15,
+              "cpuMs": 1391.31
+            }
+          ]
+        }
+      }
+    },
+    {
+      "site": "apple",
+      "round": 2,
+      "arms": {
+        "base": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 11,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2318.92,
+          "ms": 3561.06,
+          "mean": 996.78,
+          "peak": 1072.96,
+          "samples": [
+            {
+              "ms": 4,
+              "MiB": 858.75,
+              "cpuMs": 0
+            },
+            {
+              "ms": 317.46,
+              "MiB": 933.01,
+              "cpuMs": 445.39
+            },
+            {
+              "ms": 768.23,
+              "MiB": 975.81,
+              "cpuMs": 866.44
+            },
+            {
+              "ms": 1220.09,
+              "MiB": 987.62,
+              "cpuMs": 1079.5
+            },
+            {
+              "ms": 1671.7,
+              "MiB": 1006.43,
+              "cpuMs": 1359.28
+            },
+            {
+              "ms": 2122.19,
+              "MiB": 904.18,
+              "cpuMs": 1526.81
+            },
+            {
+              "ms": 2340.11,
+              "MiB": 1047.15,
+              "cpuMs": 1656.54
+            },
+            {
+              "ms": 2559.73,
+              "MiB": 1050.71,
+              "cpuMs": 1775.66
+            },
+            {
+              "ms": 2778.84,
+              "MiB": 1057.93,
+              "cpuMs": 1942.73
+            },
+            {
+              "ms": 3158.11,
+              "MiB": 1072.75,
+              "cpuMs": 2134.53
+            },
+            {
+              "ms": 3561.06,
+              "MiB": 1072.96,
+              "cpuMs": 2318.92
+            }
+          ]
+        },
+        "reduce": {
+          "before": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 0,
+            "videos": 0
+          },
+          "after": {
+            "reduced": true,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 1224.41,
+          "ms": 3584.88,
+          "mean": 905.23,
+          "peak": 1011.29,
+          "samples": [
+            {
+              "ms": 3.79,
+              "MiB": 794.39,
+              "cpuMs": 0
+            },
+            {
+              "ms": 339.83,
+              "MiB": 991.9,
+              "cpuMs": 662.65
+            },
+            {
+              "ms": 794.05,
+              "MiB": 1011.29,
+              "cpuMs": 817.02
+            },
+            {
+              "ms": 1244.88,
+              "MiB": 1010.96,
+              "cpuMs": 835.48
+            },
+            {
+              "ms": 1696.99,
+              "MiB": 921.71,
+              "cpuMs": 870.91
+            },
+            {
+              "ms": 2146.09,
+              "MiB": 787.56,
+              "cpuMs": 878.26
+            },
+            {
+              "ms": 2368.12,
+              "MiB": 968.68,
+              "cpuMs": 963.24
+            },
+            {
+              "ms": 2587.33,
+              "MiB": 815.76,
+              "cpuMs": 1051.39
+            },
+            {
+              "ms": 2803,
+              "MiB": 822.54,
+              "cpuMs": 1141.05
+            },
+            {
+              "ms": 3185.42,
+              "MiB": 822.75,
+              "cpuMs": 1175.29
+            },
+            {
+              "ms": 3584.88,
+              "MiB": 820.76,
+              "cpuMs": 1224.41
+            }
+          ]
+        },
+        "repeat": {
+          "before": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 0,
+            "animations": 8,
+            "videos": 0
+          },
+          "after": {
+            "reduced": false,
+            "visible": true,
+            "focus": true,
+            "width": 1280,
+            "height": 800,
+            "blocked": false,
+            "chars": 88693,
+            "scroll": 1620,
+            "animations": 0,
+            "videos": 0
+          },
+          "cpuMs": 2412.52,
+          "ms": 3556.28,
+          "mean": 711.28,
+          "peak": 802.76,
+          "samples": [
+            {
+              "ms": 4.14,
+              "MiB": 532,
+              "cpuMs": 0
+            },
+            {
+              "ms": 314.23,
+              "MiB": 628.68,
+              "cpuMs": 562.18
+            },
+            {
+              "ms": 769.14,
+              "MiB": 706.64,
+              "cpuMs": 897.97
+            },
+            {
+              "ms": 1219.4,
+              "MiB": 709.92,
+              "cpuMs": 1217.35
+            },
+            {
+              "ms": 1667.16,
+              "MiB": 645.65,
+              "cpuMs": 1469.81
+            },
+            {
+              "ms": 2117.7,
+              "MiB": 654.39,
+              "cpuMs": 1614.4
+            },
+            {
+              "ms": 2336.14,
+              "MiB": 784.93,
+              "cpuMs": 1738.21
+            },
+            {
+              "ms": 2556.12,
+              "MiB": 788.53,
+              "cpuMs": 1864.45
+            },
+            {
+              "ms": 2777.23,
+              "MiB": 795.37,
+              "cpuMs": 2043.33
+            },
+            {
+              "ms": 3157.22,
+              "MiB": 802.76,
+              "cpuMs": 2238.82
+            },
+            {
+              "ms": 3556.28,
+              "MiB": 794.09,
+              "cpuMs": 2412.52
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "github": {
+      "cpu": {
+        "control": 3112.55,
+        "reduce": 1392.28,
+        "delta": -54.2,
+        "gap": 1.7,
+        "vsBase": -54.88,
+        "vsRepeat": -54.18,
+        "wins": 3,
+        "pass": true
+      },
+      "ram": {
+        "control": 1050.87,
+        "reduce": 1008.14,
+        "delta": -4.47,
+        "gap": 12.63,
+        "vsBase": -4.6,
+        "vsRepeat": -10.28,
+        "wins": 1,
+        "pass": false
+      }
+    },
+    "apple": {
+      "cpu": {
+        "control": 2256.03,
+        "reduce": 1224.41,
+        "delta": -48.24,
+        "gap": 3.96,
+        "vsBase": -47.2,
+        "vsRepeat": -47.18,
+        "wins": 3,
+        "pass": true
+      },
+      "ram": {
+        "control": 854.03,
+        "reduce": 905.23,
+        "delta": 6,
+        "gap": 25.75,
+        "vsBase": -0.14,
+        "vsRepeat": 3.72,
+        "wins": 0,
+        "pass": false
+      }
+    }
+  }
+}

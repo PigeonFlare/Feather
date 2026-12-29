@@ -7,7 +7,31 @@ const assert=require('node:assert/strict')
 const {createHash}=require('node:crypto')
 assert(process.env.FEATHER_PUBLIC==='1','Public network disabled. Set FEATHER_PUBLIC=1 to opt in.')
 const blocker=path.resolve(process.argv[2])
-const readings={
+// Keep replacement visits separate. Stop at seven usable pages independently
+// of embed counts. Do not revisit a host that refused the first check.
+const reserve=process.argv.includes('--reserve')
+const readings=reserve?{
+  articles:{
+    mars:'https://science.nasa.gov/mars/facts/',
+    nps:'https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm',
+    webdev:'https://web.dev/articles/prefers-reduced-motion',
+    wikibooks:'https://en.wikibooks.org/wiki/Cookbook:Pancakes'
+  },
+  courses:{
+    go:'https://go.dev/doc/tutorial/getting-started',
+    kubernetes:'https://kubernetes.io/docs/tutorials/kubernetes-basics/'
+  },
+  community:{discourse:'https://meta.discourse.org/t/what-is-discourse/143121'},
+  alternates:{
+    apple:'https://support.apple.com/en-us/102603',
+    pythonDocs:'https://docs.python.org/3/tutorial/introduction.html',
+    githubBlog:'https://github.blog/developer-skills/github/how-to-create-a-readme-profile-on-github/',
+    mdn:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content',
+    ietf:'https://www.rfc-editor.org/rfc/rfc9110.html',
+    wikipedia:'https://en.wikipedia.org/wiki/History_of_animation',
+    rustBook:'https://doc.rust-lang.org/book/ch01-02-hello-world.html'
+  }
+}:{
   articles:{
     wikipedia:'https://en.wikipedia.org/wiki/Apollo_11',
     nasa:'https://science.nasa.gov/solar-system/planets/mars/facts/',
@@ -85,13 +109,14 @@ async function visit(b,site,url){
   let b
   try{
     b=await prepare(dir,false,blocker,[])
-    const rows=[],report={readings,rows,browser:b.version,settings:b.state,blocker:manifest(blocker).version,
+    const rows=[],report={reserve,readings,rows,browser:b.version,settings:b.state,blocker:manifest(blocker).version,
       harness:createHash('sha256').update(fs.readFileSync(__filename)).digest('hex')}
     await wait(40500)
     for(const [site,url] of Object.entries(Object.assign({},...Object.values(readings)))){
       const r=await visit(b,site,url)
       rows.push(r)
       console.error(site,r.skip||[r.maxPlayers,r.maxEmbeds])
+      if(reserve&&rows.filter(x=>!x.skip).length===7)break
     }
     await b.close()
     await b.verify()

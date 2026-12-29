@@ -1,0 +1,523 @@
+{
+  "reserve": true,
+  "readings": {
+    "articles": {
+      "mars": "https://science.nasa.gov/mars/facts/",
+      "nps": "https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm",
+      "webdev": "https://web.dev/articles/prefers-reduced-motion",
+      "wikibooks": "https://en.wikibooks.org/wiki/Cookbook:Pancakes"
+    },
+    "courses": {
+      "go": "https://go.dev/doc/tutorial/getting-started",
+      "kubernetes": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+    },
+    "community": {
+      "discourse": "https://meta.discourse.org/t/what-is-discourse/143121"
+    },
+    "alternates": {
+      "apple": "https://support.apple.com/en-us/102603",
+      "pythonDocs": "https://docs.python.org/3/tutorial/introduction.html",
+      "githubBlog": "https://github.blog/developer-skills/github/how-to-create-a-readme-profile-on-github/",
+      "mdn": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content",
+      "ietf": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "wikipedia": "https://en.wikipedia.org/wiki/History_of_animation",
+      "rustBook": "https://doc.rust-lang.org/book/ch01-02-hello-world.html"
+    }
+  },
+  "rows": [
+    {
+      "site": "mars",
+      "maxPlayers": 1,
+      "maxEmbeds": 1,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 1,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 1
+          },
+          "visible": true,
+          "chars": 10262,
+          "y": 0,
+          "height": 8095,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 1,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 1
+          },
+          "visible": true,
+          "chars": 10262,
+          "y": 591,
+          "height": 8095,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 1,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 1
+          },
+          "visible": true,
+          "chars": 10262,
+          "y": 1182,
+          "height": 8095,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 1,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 1
+          },
+          "visible": true,
+          "chars": 10262,
+          "y": 1773,
+          "height": 8095,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "nps",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 17402,
+          "y": 0,
+          "height": 15941,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 17402,
+          "y": 591,
+          "height": 15941,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 17402,
+          "y": 1182,
+          "height": 15941,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 17402,
+          "y": 1773,
+          "height": 15941,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "webdev",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 13392,
+          "y": 0,
+          "height": 9359,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 13392,
+          "y": 591,
+          "height": 9359,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 13392,
+          "y": 1182,
+          "height": 9359,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 13392,
+          "y": 1773,
+          "height": 9359,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "wikibooks",
+      "skip": "HTTP, redirect, hidden or challenge",
+      "status": 404
+    },
+    {
+      "site": "go",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 6421,
+          "y": 0,
+          "height": 3779,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 6421,
+          "y": 591,
+          "height": 3779,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 6421,
+          "y": 1182,
+          "height": 3779,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 6421,
+          "y": 1773,
+          "height": 3779,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "kubernetes",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 2549,
+          "y": 0,
+          "height": 2178,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 2549,
+          "y": 591,
+          "height": 2178,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 2549,
+          "y": 1182,
+          "height": 2178,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 2549,
+          "y": 1521,
+          "height": 2178,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "discourse",
+      "skip": "HTTP, redirect, hidden or challenge",
+      "status": 404
+    },
+    {
+      "site": "apple",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 3281,
+          "y": 0,
+          "height": 2173,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 3281,
+          "y": 591,
+          "height": 2173,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 3281,
+          "y": 1182,
+          "height": 2173,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 3281,
+          "y": 1516,
+          "height": 2173,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    },
+    {
+      "site": "pythonDocs",
+      "maxPlayers": 0,
+      "maxEmbeds": 0,
+      "samples": [
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 18979,
+          "y": 0,
+          "height": 10853,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 18979,
+          "y": 591,
+          "height": 10853,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 18979,
+          "y": 1182,
+          "height": 10853,
+          "status": 200,
+          "blocked": false
+        },
+        {
+          "counts": {
+            "youtube": 0,
+            "vimeo": 0,
+            "map": 0,
+            "social": 0,
+            "other": 0
+          },
+          "visible": true,
+          "chars": 18979,
+          "y": 1773,
+          "height": 10853,
+          "status": 200,
+          "blocked": false
+        }
+      ]
+    }
+  ],
+  "browser": "Chrome/161.0.8219.4",
+  "settings": {
+    "saver": "Maximum",
+    "rulesets": [
+      "easylist",
+      "easyprivacy",
+      "pgl",
+      "ublock-badware",
+      "ublock-filters",
+      "urlhaus-full"
+    ]
+  },
+  "blocker": "2026.1228.1533",
+  "harness": "8b9c886db0ea3cb7039d3db4938428c24d7892d121c7519c70c45b05bdd77756",
+  "postflight": true
+}

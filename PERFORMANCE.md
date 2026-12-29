@@ -2,6 +2,10 @@
 
 **Recommendation.** Start with individual sites. In the [20-page field study](docs/field.md) Auto intervened only on Cloudflare. Adding Auto to uBlock Origin Lite and Maximum Memory Saver changed median paired CPU by +0.62% and time-weighted RAM by +2.60%. Both were within the typical gap between identical setups. The clearest live effect was fewer layouts on a page with a large animated graphic. We did not establish lower overall CPU or memory across ordinary browsing. Turning on Auto for all HTTPS sites trades the convenience of automatic discovery for permission to check each page and a small injection cost.
 
+## Separate browser preference experiment
+
+In a [three-round test of reduced motion](docs/calm.md), seven pages passed the CPU threshold with uBlock Origin Lite and Maximum Memory Saver. Five still passed after excluding substantial text or scroll differences. The preference was emulated by the benchmark with Feather absent. No general RAM saving was established.
+
 ## Earlier public-page comparison
 
 The [initial public run](bench/runs/auto-public-pilot-0.9.0.json) alternated stock Chrome and the installed extension in separate temporary profiles, three times per page. Values below are medians. Read CPU is renderer main-thread CPU during a 1.8-second stationary interval after the initial load. Memory is the sum of physical footprints across the browser processes reported at that checkpoint. Each browser retained its own caches, workers and process pool. Neither a gap in memory nor a difference on an untouched page isolates the effect of Feather.

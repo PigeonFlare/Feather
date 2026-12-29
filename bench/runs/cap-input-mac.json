@@ -1,0 +1,259 @@
+{
+  "harness": "f210faf63e60f5ee7e53707ffe81c915d99614d1da4e7a00cd7e1d80fe0ecf2e",
+  "cap": "562bc7c8ca3a4224dd031be0b66f726e8f29d570f8548f799e3db3b9b4da8692",
+  "browser": "161.0.8219.4",
+  "rows": [
+    {
+      "arm": "base",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        5.2,
+        3.3,
+        2.9,
+        1.7,
+        0.6
+      ],
+      "wheel": [
+        6.2
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "unlockMs": 244,
+      "elapsedMs": 252,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "round": 0
+    },
+    {
+      "arm": "cap",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        0.9,
+        0.5,
+        0.7,
+        0.6,
+        0.6
+      ],
+      "wheel": [
+        7.4
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "elapsedMs": 260,
+      "unlockMs": 976,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "stats": {
+        "deferred": 111,
+        "delivered": 37,
+        "released": 0
+      },
+      "round": 0
+    },
+    {
+      "arm": "cap",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        2.1,
+        1.3,
+        0.9,
+        1.8,
+        0.8
+      ],
+      "wheel": [
+        3.3
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "elapsedMs": 274,
+      "unlockMs": 975,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "stats": {
+        "deferred": 113,
+        "delivered": 37,
+        "released": 0
+      },
+      "round": 1
+    },
+    {
+      "arm": "base",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        2.5,
+        1.7,
+        1.5,
+        1.7,
+        0.9
+      ],
+      "wheel": [
+        5.1
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "unlockMs": 247,
+      "elapsedMs": 256,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "round": 1
+    },
+    {
+      "arm": "base",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        2.7,
+        1,
+        0.6,
+        1.2,
+        1
+      ],
+      "wheel": [
+        2.9
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "unlockMs": 247,
+      "elapsedMs": 254,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "round": 2
+    },
+    {
+      "arm": "cap",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        2.8,
+        1.5,
+        0.5,
+        0.6,
+        0.8
+      ],
+      "wheel": [
+        1.2
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "elapsedMs": 270,
+      "unlockMs": 987,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "stats": {
+        "deferred": 113,
+        "delivered": 37,
+        "released": 0
+      },
+      "round": 2
+    },
+    {
+      "arm": "cap",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        3.1,
+        1.7,
+        1.5,
+        1.6,
+        1.6
+      ],
+      "wheel": [
+        1.5
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "elapsedMs": 274,
+      "unlockMs": 974,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "stats": {
+        "deferred": 113,
+        "delivered": 37,
+        "released": 0
+      },
+      "round": 3
+    },
+    {
+      "arm": "base",
+      "ready": true,
+      "focus": true,
+      "keyboard": [
+        1.7,
+        1.5,
+        1.6,
+        1.6,
+        0.4
+      ],
+      "wheel": [
+        8.1
+      ],
+      "order": [
+        1,
+        2
+      ],
+      "cancelled": 0,
+      "clicks": 1,
+      "blurs": 0,
+      "unlockMs": 245,
+      "elapsedMs": 254,
+      "chars": 8,
+      "textOK": true,
+      "scrolled": true,
+      "visible": true,
+      "round": 3
+    }
+  ]
+}

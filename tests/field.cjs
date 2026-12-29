@@ -83,3 +83,19 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
   assert.throws(()=>groups([]),/incomplete/)
   console.log('PASS energy cadence, focus, both controls and missing rounds')
 }
+{
+  const {analyze}=require('../bench/energy-report.cjs')
+  const arms=['base','saver','cap']
+  const rows=[0,1,2].map(round=>({site:'lab',round,attempts:arms.map((arm,i)=>{
+    const rate=[150,60,100][i],hz=i===1?30:120
+    return {arm,hz,pageHz:hz,loopHz:i===0?120:30,audit:{foreground:true},before:{top:0},
+      after:{top:10,chars:800,controls:5},idle:{rate},scroll:{rate},total:{rate},
+      startStats:{deferred:3},idleStats:{deferred:5},lab:{eventP95:3,gapP95:8}}
+  })}))
+  const result=()=>analyze({arms,rows,sites:{lab:true}}).lab
+  assert.equal(result().total.cap.saved,33.33)
+  assert(result().pass)
+  for(const row of rows)row.attempts[2].idleStats.deferred=3
+  assert(!result().pass)
+  console.log('PASS frame limits require measured site activity')
+}

@@ -14,9 +14,11 @@ const blocker=path.resolve(process.argv[2])
 const sites={github:'https://github.com/',stripe:'https://stripe.com/',apple:'https://www.apple.com/iphone/',
   cloudflare:'https://www.cloudflare.com/',mozilla:'https://www.mozilla.org/en-US/'}
 const tmp=fs.mkdtempSync(os.tmpdir()+'/feather-energy-')
-const arms=['base','saver','repeat']
+const lab=process.argv[3]==='cap'
+const arms=['base','saver',lab?'cap':'repeat']
 const report={sites,arms,blocker:manifest(blocker).version,
   harness:createHash('sha256').update(fs.readFileSync(__filename)).digest('hex'),rows:[]}
+if(lab)report.cap=createHash('sha256').update(fs.readFileSync(__dirname+'/lab/idle-frames.js')).digest('hex')
 const maxHz=execFileSync('swift',['-e','import AppKit; print(NSScreen.main!.maximumFramesPerSecond)'])
 report.maxHz=Number(maxHz.toString())
 // No polling during CPU measurement. Use a separate, short cadence sample.
@@ -43,6 +45,7 @@ async function trial({c,view,bs,monitor},arm,url){
   const p=await c.newPage()
   const x={arm,hz}
   try{
+    if(arm==='cap')await p.addInitScript(require('./lab/idle-frames.js'),url)
     const read=await audit.observe(p)
     const r=await p.goto(url,{waitUntil:'domcontentloaded',timeout:16000})
     x.status=r.status()
@@ -50,6 +53,36 @@ async function trial({c,view,bs,monitor},arm,url){
     await p.mouse.move(530,440)
     await wait(1850)
     x.pageHz=await cadence(p)
+    if(lab){
+      x.loopHz=await p.evaluate(()=>new Promise(resolve=>{
+        let first,count=0
+        function tick(t){
+          first??=t
+          if(t-first>=300)return resolve(Math.round(count*10000/(t-first))/10)
+          count++
+          requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      }))
+      await p.evaluate(()=>{
+        const gaps=[],wheel=[]
+        let last
+        const tick=t=>{
+          if(last)gaps.push(t-last)
+          last=t
+          if(gaps.length<300)requestAnimationFrame(tick)
+        }
+        addEventListener('wheel',e=>{
+          if(!wheel.length)requestAnimationFrame(tick)
+          wheel.push(performance.now()-e.timeStamp)
+        },{capture:true,passive:true})
+        globalThis.__readLab=()=>{
+          const p95=a=>a.length?Math.round(a.toSorted((a,b)=>a-b)[Math.ceil(.95*a.length)-1]*10)/10:null
+          return {wheels:wheel.length,eventP95:p95(wheel),gapP95:p95(gaps),frames:gaps.length,stats:globalThis.__featherLabStats}
+        }
+      })
+      x.startStats=await p.evaluate(()=>globalThis.__featherLabStats)
+    }
     x.before=await p.evaluate(inspect)
     if(x.before.blocked||x.before.chars<250)return {...x,skip:'content'}
     const initial=await read(),a=monitor.sample()
@@ -61,6 +94,7 @@ async function trial({c,view,bs,monitor},arm,url){
     const start=await sample()
     await wait(2400)
     const idle=await sample()
+    if(lab)x.idleStats=await p.evaluate(()=>globalThis.__featherLabStats)
     for(let i=0;i<12;i++){
       await p.mouse.wheel(0,105)
       await wait(Math.max(0,idle.t+(i+1)*125-performance.now()))
@@ -69,6 +103,7 @@ async function trial({c,view,bs,monitor},arm,url){
     const last=await read(),b=monitor.sample()
     x.audit=audit.classify(a,b,initial,last)
     x.after=await p.evaluate(inspect)
+    if(lab)x.lab=await p.evaluate(()=>globalThis.__readLab())
     for(const [phase,l,h] of [['idle',start,idle],['scroll',idle,end],['total',start,end]]){
       x[phase]={ms:round(h.t-l.t),cpuMs:round(h.cpu-l.cpu),rate:round(1000*(h.cpu-l.cpu)/(h.t-l.t))}
     }
@@ -121,7 +156,7 @@ async function trial({c,view,bs,monitor},arm,url){
               return {arm,skip:'timeout'}
             })
             row.attempts.push(x)
-            console.error(round,site,arm,x.pageHz,x.idle?.rate,x.scroll?.rate,x.skip||'ok')
+            console.error(round,site,arm,x.pageHz,x.idle?.rate,x.scroll?.rate,x.loopHz,x.lab?.gapP95,x.skip||'ok')
             if(x.skip!=='focus'&&x.skip!=='timeout')break
           }
         }

@@ -312,3 +312,25 @@ node bench/codecs.cjs
 ```
 
 Use the [official Chromium uBOL archive](https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1228.1533). The tested ZIP SHA-256 was `df2da56b58a3322df722771caad81fdf334a482f44254f9f010956d978a7daf0`. The stack test verifies active rulesets and toggles Memory Saver through Chrome's UI only within disposable profiles. The local article includes no ads. CPU is measured just during 32 width changes, excluding startup. It checks identical screenshots, intact draft and document height. The clip comparison needs FFmpeg with libx264, libvpx-vp9 and libsvtav1. Generated clips are silent. CPU comes from browser-reported process deltas. Quality, file sizes and hardware acceleration can differ.
+
+## Frame rates and tab groups
+
+These are optional macOS experiments. Use the external Playwright Core dependency, its matching Chrome for Testing installation and Apple's developer tools. Both public runs use a disposable window, the verified unpacked uBlock Origin Lite directory described above and Chrome's own settings UI. They visit only the five signed-out sites listed in `energy.cjs` and their subresources. Run each command separately and keep the window in front. No benchmark requires a change to your regular browser profile.
+
+```sh
+mkdir -p build/energy
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/energy.cjs /path/to/verified/unpacked/uBOL >build/energy/screen.json
+node bench/energy-report.cjs build/energy/screen.json
+```
+
+Run the second screen only after at least three sites pass the first. It compares a fresh untreated visit, Energy Saver and a page script in place of the duplicate control. Each window closes at the end of the run. The input fixture and tab groups use only temporary loopback pages. Discards are limited to IDs created in that test's empty profile.
+
+```sh
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/energy.cjs /path/to/verified/unpacked/uBOL cap >build/energy/cap.json
+FEATHER_VISIBLE=1 node bench/cap-input.cjs >build/energy/input.json
+FEATHER_VISIBLE=1 node bench/group-idle.cjs >build/energy/groups.json
+FEATHER_VISIBLE=1 node bench/group-idle.cjs long >build/energy/long.json
+node bench/energy-report.cjs build/energy/{screen,cap,input,groups,long}.json
+```
+
+[Results and limitations](energy.md). Input rows include button readiness and elapsed times. A successful lab command means the measurements completed, even if the candidate failed a compatibility check.

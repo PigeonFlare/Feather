@@ -2,7 +2,7 @@
 
 Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Use Auto across HTTPS sites or choose individual sites and sections. There is no desktop app, account, telemetry or remote code.
 
-[Chrome and Firefox comparison](docs/browsers.md) · [Site-specific Calm results](docs/site-calm.md) · [Reduced-motion test](docs/calm.md) · [20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
+[Frame rates and tab groups](docs/energy.md) · [Chrome and Firefox comparison](docs/browsers.md) · [Site-specific Calm results](docs/site-calm.md) · [Reduced-motion test](docs/calm.md) · [20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
 
 ## Install
 

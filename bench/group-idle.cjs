@@ -9,6 +9,7 @@ const {createHash}=require('node:crypto')
 const fs=require('node:fs'),os=require('node:os'),http=require('node:http')
 const assert=require('node:assert/strict')
 assert(process.platform==='darwin'&&process.env.FEATHER_VISIBLE==='1')
+const long=process.argv[2]==='long'
 const root=fs.mkdtempSync(os.tmpdir()+'/feather-groups-')
 const hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const ext=root+'/control'
@@ -93,7 +94,7 @@ async function trial(roundIndex,mode){
     }
     const a=watch.sample(),t0=performance.now()
     await sample()
-    for(let i=1;i<=4;i++){await wait(Math.max(0,t0+i*2000-performance.now()));await sample()}
+    for(let i=1;i<=(long?32:4);i++){await wait(Math.max(0,t0+i*2000-performance.now()));await sample()}
     const z=watch.sample(),end=await counts()
     assert(!start.active&&!end.active)
     const foreground=!!(a.active&&z.active&&a.changes===z.changes)
@@ -118,7 +119,7 @@ async function trial(roundIndex,mode){
     fs.writeFileSync(ext+'/control.html','<!doctype html><title>Local tab group lab</title>')
     execFileSync('clang',['-O2',__dirname+'/footprint.c','-o',root+'/meter'])
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
-    for(let r=0;r<3;r++)for(let i=0;i<3;i++){
+    for(let r=0;r<(long?1:3);r++)for(let i=0;i<3;i++){
       const mode=modes[(r+i)%3]
       for(let attempt=0;attempt<3;attempt++){
         const x=await trial(r,mode)
@@ -128,7 +129,7 @@ async function trial(roundIndex,mode){
     }
   }finally{
     server.close()
-    console.log(JSON.stringify({harness:hash(__filename),browserHarness:hash(__dirname+'/field-browser.cjs'),rows}))
+    console.log(JSON.stringify({long,harness:hash(__filename),browserHarness:hash(__dirname+'/field-browser.cjs'),rows}))
     fs.rmSync(root,{recursive:true,force:true})
   }
 })()

@@ -6,6 +6,7 @@ const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
   protected:'Paused for editing, playback or fullscreen use. Resume when finished or reload.',
   none:'No eligible gallery was found.',
+  busy:'Gallery hints skipped because the page may be waiting for images.',
   released:'Gallery hints expired. Chrome now handles all images.',
   waiting:'Waiting for the page to finish loading.',
   unsupported:'This document is outside the supported formats.',
@@ -13,7 +14,7 @@ const reasons = {
   layout:'A layout change was detected. Feather stepped back for this page.',
   dynamic:'The page changed while open. Feather stepped back to protect your work.',
   error:'The page could not be assessed safely. Changes were reversed.',
-  off:'Optimizations are stopped for this document. Reload to try again.'
+  off:'Chrome is handling this page. No eligible content is active.'
 }
 let site, section, tabId, enabled, paused, grantedBefore = false, busy = true
 function lock(value){
@@ -57,7 +58,11 @@ async function update(){
     if(st?.reason==='active'||st?.motion||st?.video){
       const count=st.lazy+(st.motion||0)+(st.video||0)
       title=count ? 'Active':'No changes'
-      note=st.video?st.video+' distant video(s) using lighter preload.':st.motion?st.motion+' distant animation(s) paused.':count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
+      note=[
+        st.video && (st.video===1?'1 video uses':st.video+' videos use')+' lighter preloading.',
+        st.lazy && (st.lazy===1?'1 image deferred.':st.lazy+' images deferred.'),
+        st.motion && (st.motion===1?'1 animation paused.':st.motion+' animations paused.')
+      ].filter(Boolean).join(' ') || 'No eligible content found.'
       el('motionCount').textContent=st.motion||0
       el('mediaCount').textContent=st.lazy+(st.video||0)
       el('counts').hidden=!count

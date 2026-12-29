@@ -1,0 +1,139 @@
+// A balanced loopback comparison. Each arm uses a fresh browser, keeps a
+// draft open, reads a responsive article, then visits a feed and returns.
+const {chromium}=require('playwright-core')
+const {execFileSync}=require('node:child_process')
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http')
+const assert=require('node:assert/strict')
+const hash=data=>require('node:crypto').createHash('sha256').update(data).digest('hex')
+const rounds=Number(process.argv[2]||10),prior=process.argv[3]
+assert(Number.isInteger(rounds)&&rounds>0&&rounds<=50)
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feather-journey-'))
+const origin='http://127.0.0.1'
+const rows=[],sources={}
+const round=n=>Math.round(n*100)/100
+function stage(name,dir){
+  const ext=tmp+'/'+name
+  fs.cpSync(dir,ext,{recursive:true})
+  const m=JSON.parse(fs.readFileSync(ext+'/manifest.json'))
+  const files=fs.readdirSync(ext).filter(f=>f.endsWith('.js')||f==='manifest.json').sort()
+  sources[name]={version:m.version,digest:hash(files.map(f=>f+':'+hash(fs.readFileSync(ext+'/'+f))).join('\n'))}
+  m.host_permissions=[origin+'/*']
+  fs.writeFileSync(ext+'/manifest.json',JSON.stringify(m))
+  return ext
+}
+const head='<!doctype html><style>main{max-width:94vw;font:17px/1.4 system-ui}video{display:block}</style>'
+const story=Array.from({length:90},(_,i)=>'<article><h2>Entry '+i+'</h2>'+
+  '<p>Walking the coastal trail at low tide, we tracked the shorebirds and logged the time, the weather and the distance to the next beach.</p>'.repeat(6)+'</article>').join('')
+const feed=head+'<main>'+story.slice(0,story.indexOf('<article><h2>Entry 18<'))+
+  [0,1,2].map(i=>'<video controls preload="auto" width="640" height="360" '+
+    (i===0?'src="/clip/0">':'><source type="video/webm" src="/clip/'+i+'">')+'</video>').join('')+'</main>'+
+  '<script>window.ready=new Set();document.addEventListener("canplaythrough",e=>ready.add(e.target),true)</script>'
+function serve(data){
+  const pages={'/draft':head+'<textarea></textarea>','/story':head+'<main>'+story+'</main>','/feed':feed}
+  return http.createServer((req,res)=>{
+    if(Object.hasOwn(pages,req.url))return res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'}).end(pages[req.url])
+    if(!req.url.startsWith('/clip/'))return res.writeHead(204).end()
+    const row=rows.at(-1)
+    let pos=Number(req.headers.range?.match(/bytes=(\d+)/)?.[1]||0)
+    res.writeHead(206,{'Content-Type':'video/webm','Content-Range':'bytes '+pos+'-'+(data.length-1)+'/'+data.length,
+      'Content-Length':data.length-pos,'Accept-Ranges':'bytes','Cache-Control':'no-store'})
+    const timer=setInterval(()=>{
+      if(res.writableNeedDrain)return
+      const chunk=data.subarray(pos,pos+65536)
+      row.sent+=chunk.length
+      pos+=chunk.length
+      res.write(chunk)
+      if(pos===data.length){clearInterval(timer);res.end()}
+    },24)
+    res.on('close',()=>clearInterval(timer))
+  })
+}
+async function session(base,arm,pair,ext){
+  const args=['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']
+  if(ext)args.push('--disable-extensions-except='+ext,'--load-extension='+ext)
+  const c=await chromium.launchPersistentContext(tmp+'/user-'+pair+arm,{channel:'chromium',args,viewport:{width:1280,height:800}})
+  try{
+    const b=c.browser(),cd=await b.newBrowserCDPSession()
+    const draft=c.pages()[0]
+    if(ext){
+      await draft.goto('chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/settings.html')
+      await draft.evaluate(async ([site,active])=>{
+        await Feather.ready
+        if(active)await Feather.change('set',{site,video:true})
+      },[origin,arm!=='inactive'])
+    }
+    await draft.goto(base+'/draft')
+    await draft.locator('textarea').fill('keep my draft')
+    const p=await c.newPage()
+    const row={arm,pair,play:pair%2===1,sent:0,samples:[]}
+    rows.push(row)
+    const metrics=await c.newCDPSession(p)
+    await metrics.send('Performance.enable')
+    const thread=async()=>1000*(await metrics.send('Performance.getMetrics')).metrics.find(m=>m.name==='ThreadTime').value
+    const processes=async()=>(await cd.send('SystemInfo.getProcessInfo')).processInfo
+    const before=new Map((await processes()).map(r=>[r.id,r.cpuTime]))
+    await p.goto(base+'/story')
+    const length=await p.evaluate(()=>document.body.innerText.length)
+    for(const width of [940,860,1280]){
+      await p.setViewportSize({width,height:800})
+      await p.evaluate(()=>new Promise(resolve=>{scrollBy(0,760);requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))}))
+    }
+    assert.equal(await p.evaluate(()=>document.body.innerText.length),length)
+    row.storyCPU=round(await thread())
+    await p.goto(base+'/feed',{waitUntil:'domcontentloaded'})
+    const start=performance.now()
+    async function sample(at){
+      await p.waitForTimeout(Math.max(0,start+at-performance.now()))
+      const list=await processes()
+      const ids=list.map(r=>String(r.id))
+      const [bytes,count]=execFileSync(tmp+'/meter',ids).toString().split(' ').map(Number)
+      assert.equal(count,ids.length)
+      const cpu=list.reduce((sum,r)=>sum+r.cpuTime-(before.get(r.id)||0),0)
+      row.samples.push({ms:Math.round(performance.now()-start),MiB:round(bytes/1048576),cpuMs:round(cpu*1000),bytes:row.sent})
+    }
+    for(const ms of [250,800,1500,2200,3000])await sample(ms)
+    row.hints=await p.locator('video[preload=metadata]').count()
+    row.ready=await p.evaluate(()=>ready.size)
+    assert.equal(row.ready,3)
+    assert.equal(row.hints,arm==='current'?3:arm==='prior'?1:0)
+    if(row.play){
+      row.playMs=await p.evaluate(async()=>{
+        const v=document.querySelectorAll('video')[1]
+        v.scrollIntoView()
+        const start=performance.now()
+        v.muted=true
+        await v.play()
+        await new Promise(resolve=>v.requestVideoFrameCallback(resolve))
+        return Math.round(performance.now()-start)
+      })
+      await p.waitForFunction(()=>[...document.querySelectorAll('video')].every(v=>v.preload==='auto'))
+      for(const ms of [3500,4200,5000])await sample(ms)
+      assert(await p.evaluate(()=>document.querySelectorAll('video')[1].currentTime>0))
+    }
+    await p.close()
+    await draft.bringToFront()
+    assert.equal(await draft.locator('textarea').inputValue(),'keep my draft')
+    console.error(pair,arm,row.hints,row.samples.at(-1).MiB,row.sent,row.playMs)
+    return b.version()
+  }finally{await c.close()}
+}
+async function run(){
+  const file=tmp+'/clip.webm'
+  execFileSync('ffmpeg',['-loglevel','error','-f','lavfi','-i','testsrc2=size=640x360:rate=24','-t','30','-c:v','libvpx','-deadline','realtime','-b:v','1500k','-an',file])
+  execFileSync('clang',['-O2',path.join(__dirname,'footprint.c'),'-o',tmp+'/meter'])
+  const data=fs.readFileSync(file),server=serve(data)
+  const current=stage('current',path.join(__dirname,'../extension'))
+  const arms={stock:null,repeat:null,inactive:current,...(prior?{prior:stage('prior',prior)}:{}),current}
+  const names=Object.keys(arms)
+  await new Promise(r=>server.listen(0,'127.0.0.1',r))
+  try{
+    let version
+    for(let pair=0;pair<rounds;pair++){
+      const offset=pair%names.length
+      for(const arm of [...names.slice(offset),...names.slice(0,offset)])
+        version=await session(origin+':'+server.address().port,arm,pair,arms[arm])
+    }
+    console.log(JSON.stringify({version,sources,fileBytes:data.length,harness:hash(fs.readFileSync(__filename)),rows},null,2))
+  }finally{server.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>fs.rmSync(tmp,{recursive:true,force:true}))

@@ -4,7 +4,7 @@ importScripts('common.js','filter.js')
 const {siteOf,get,pattern}=Feather
 function scriptFiles(id){
   if(id==='feather_early')return ['immediate.js']
-  const files=[id==='feather_images'?'image-gate.js':'gate.js','common.js']
+  const files=[id==='feather_images'?'image-gate.js':id==='feather_video'?'video-gate.js':'gate.js','common.js']
   if(id.includes('images')||id==='feather_motion')files.push('images.js')
   if(id.includes('motion'))files.push('motion.js')
   if(id.includes('video'))files.push('video.js')

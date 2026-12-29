@@ -11,35 +11,52 @@
       else refs.delete(ref)
     }
   }
-  let session,near,edits,timer
-  function restore(video){
+  let session,near,timer
+  function restore(video,records=[]){
     const record=managed.get(video)
     if(!record)return
-    const {original,ref}=record
+    const {original,ref,edits}=record
+    // Even assigning the same value transfers ownership to the site. Drain
+    // pending records before a synchronous pause or navigation can discard them.
+    const changed=r=>r.target===video && r.attributeName==='preload'
+    const authored=records.some(changed)||edits.takeRecords().some(changed)
+    edits.disconnect()
     refs.delete(ref)
     managed.delete(video)
     near?.unobserve(video)
-    if(video.getAttribute('preload')==='metadata')video.setAttribute('preload',original)
+    if(!authored&&video.getAttribute('preload')==='metadata')video.setAttribute('preload',original)
     if(!refs.size)disconnect()
   }
   function disconnect(){
     session?.abort()
     session=null
     near?.disconnect()
-    edits?.disconnect()
     clearTimeout(timer)
   }
   function stop(){
     disconnect()
     for(const video of current())restore(video)
   }
+  function localSource(node){
+    if(!node.getAttribute('src')?.trim())return false
+    try{
+      const url=new URL(node.src)
+      return url.origin===location.origin && (url.protocol==='http:'||url.protocol==='https:')
+    }catch{return false}
+  }
+  function simplePlayer(v){
+    // Only a single fixed choice. Do not predict browser selection across
+    // codecs, breakpoints or alternate origins, or take over lazy players.
+    if(v.hasAttribute('src'))return localSource(v)
+    const source=v.firstElementChild
+    return v.childElementCount===1 && source.localName==='source' &&
+      !source.matches('[media],[onerror]') && localSource(source)
+  }
   function eligible(v){
-    if(v.preload!=='auto'||!v.hasAttribute('preload')||!v.hasAttribute('src')||v.srcObject||
+    if(v.preload!=='auto'||!v.hasAttribute('preload')||v.hasAttribute('loading')||v.srcObject||
       v.autoplay||v.loop||v.played.length||v.currentTime||!v.paused||v.error||v.mediaKeys||
       v.matches('[onload],[onloadeddata],[onloadedmetadata],[oncanplay],[oncanplaythrough],[onprogress]')||
-      v.closest('dialog,form,[hidden],[inert],[aria-live],[contenteditable]'))return false
-    const url=new URL(v.src)
-    if(url.origin!==location.origin || !['http:','https:'].includes(url.protocol))return false
+      v.closest('dialog,form,[hidden],[inert],[aria-live],[aria-busy=true],[contenteditable]')||!simplePlayer(v))return false
     const box=v.getBoundingClientRect()
     return box.top>=innerHeight+Math.max(2*innerHeight,1800) && box.width>=160 && box.height>=90 &&
       getComputedStyle(v).position==='static'
@@ -61,20 +78,19 @@
     near=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting||!entry.target.isConnected)restore(entry.target)
     },{rootMargin:'1400px'})
-    edits=new MutationObserver(records=>{
-      for(const record of records)restore(record.target)
-    })
+    const giveBack=event=>restore(event.currentTarget)
     const root=document.documentElement,height=root.scrollHeight,width=root.scrollWidth
     const boxes=targets.map(v=>v.getBoundingClientRect())
     for(const video of targets){
       const ref=new WeakRef(video)
       refs.add(ref)
-      managed.set(video,{ref,original:video.getAttribute('preload')})
+      const edits=new MutationObserver(records=>restore(ref.deref(),records))
+      managed.set(video,{ref,edits,original:video.getAttribute('preload')})
       video.preload='metadata'
       for(const event of ['play','seeking','pointerdown','focus','error','emptied','encrypted'])
-        video.addEventListener(event,()=>restore(video),options)
+        video.addEventListener(event,giveBack,options)
       near.observe(video)
-      edits.observe(video,{attributes:true,attributeFilter:['src','autoplay','loop','preload'],childList:true})
+      edits.observe(video,{attributes:true,attributeFilter:['src','type','media','autoplay','loop','preload','loading'],childList:true,subtree:true})
     }
     if(root.scrollWidth!==width||root.scrollHeight!==height||targets.some((v,i)=>{
       const box=v.getBoundingClientRect()

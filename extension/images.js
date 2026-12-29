@@ -7,7 +7,11 @@
   const managed=new Set()
   let session,observer,timer,reason='off'
   const status=()=>({reason,lazy:managed.size})
+  function honorEdits(records){
+    for(const r of records)if(r.attributeName==='loading')managed.delete(r.target)
+  }
   function stop(why='off'){
+    if(observer)honorEdits(observer.takeRecords())
     session?.abort()
     session=undefined
     observer?.disconnect()
@@ -38,6 +42,10 @@
     if(document.hidden||!document.body||document.designMode==='on'||document.body.isContentEditable||
        document.querySelector('[role=application],[role=grid],[role=treegrid],[role=textbox],[contenteditable]:not([contenteditable=false]),dialog[open]'))return stop('interactive')
     const root=document.documentElement
+    // Avoid delaying a gallery while the site has locked scrolling or is
+    // waiting behind a progress indicator, even outside the gallery subtree.
+    if(document.querySelector('[aria-busy=true],[role=progressbar],progress:not([value])')||
+       [root,document.body].some(el=>['hidden','clip'].includes(getComputedStyle(el).overflowY)))return stop('busy')
     const floor=innerHeight+Math.max(innerHeight*2,1200)
     const candidates=[]
     for(let i=0;i<Math.min(document.images.length,512)&&candidates.length<128;i++){
@@ -62,7 +70,7 @@
     // Direct listeners and decode promises are invisible to an isolated world.
     // Bound the wait even when a page blocks all scrolling until its images load.
     timer=setTimeout(()=>stop('released'),2000)
-    observer=new MutationObserver(()=>stop('dynamic'))
+    observer=new MutationObserver(records=>{honorEdits(records);stop('dynamic')})
     const seen=new Set()
     for(const img of managed){
       observer.observe(img,{attributes:true,attributeFilter:['loading','width','height','fetchpriority','onload','onerror']})

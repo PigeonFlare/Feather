@@ -10,12 +10,15 @@ const n=Number(process.argv[2]||8)
 assert(Number.isInteger(n)&&n>=2&&n<=32)
 const origin='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb'
 const compare=process.argv.includes('--profiles')
-const tasks=compare?['grid','single','controls']:['spreadsheet','grid']
+const video=process.argv.includes('--video')
+const tasks=video?['single','controls','icons']:compare?['grid','single','controls']:['spreadsheet','grid']
 const {fixture}=require('./fixtures.cjs')
 const server=http.createServer((req,res)=>{
   const name=req.url.slice(1)
   if(!tasks.includes(name))return res.writeHead(204).end()
   res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'})
+  if(name==='icons')return res.end('<!doctype html><main>'+
+    '<div><span aria-hidden="true"></span>File name</div>'.repeat(800)+'</main>')
   res.end(domain(name,fixture))
 })
 async function main(){
@@ -38,21 +41,21 @@ async function main(){
     const rows=[]
     // With --profiles the same image option runs through either gate.
     // An early-only arm measures the cost on pages without speculation rules.
-    const modes=compare?['paused','generic','images','early','motion']:['enabled','paused']
+    const modes=video?['paused','generic','video']:compare?['paused','generic','images','early','motion']:['enabled','paused']
     for(let round=-1;round<n;round++){
       const row={}
       const i=(round+modes.length)%modes.length
       for(const mode of [...modes.slice(i),...modes.slice(0,i)]){
         row[mode]={}
         await settings.evaluate(value=>Feather.change('pause',{value}),mode==='paused')
-        if(compare&&mode!=='paused')await settings.evaluate(async([site,mode])=>{
-          await Feather.change('set',{site,lazy:mode!=='early',motion:mode==='motion',early:mode==='early'})
+        if((compare||video)&&mode!=='paused')await settings.evaluate(async([site,mode,video])=>{
+          await Feather.change('set',{site,video,lazy:!video&&mode!=='early',motion:mode==='motion',early:mode==='early'})
           if(mode==='generic'){
             const [registration]=await chrome.scripting.getRegisteredContentScripts()
             const js=['gate.js',...registration.js.slice(1)]
             await chrome.scripting.updateContentScripts([{id:registration.id,js}])
           }
-        },[origin,mode])
+        },[origin,mode,video])
         for(const name of tasks){
           const page=await c.newPage()
           try{
@@ -67,15 +70,16 @@ async function main(){
             await afterPaint(page)
             const start=await counters(cd)
             assert.equal(injected,mode!=='paused')
-            await page.evaluate(exercise,name)
+            if(!video)await page.evaluate(exercise,name)
             const end=await counters(cd)
             const controller=await settings.evaluate(async()=>{
               const [active]=await chrome.tabs.query({active:true,currentWindow:true})
               return chrome.tabs.sendMessage(active.id,{command:'status'},{frameId:0}).catch(()=>null)
             })
-            assert.equal(controller,null)
+            if(video&&mode==='generic'&&name==='icons')assert(controller)
+            else assert.equal(controller,null)
             row[mode][name]={paintMs:+(start.ThreadTime*1000).toFixed(3),
-              editsMs:duration(start,end).threadCPUms,heapKiB:Math.round(start.JSHeapUsedSize/1024),injected}
+              editsMs:duration(start,end).threadCPUms,heapKiB:Math.round(start.JSHeapUsedSize/1024),injected,controller:!!controller}
           }finally{await page.close()}
         }
       }

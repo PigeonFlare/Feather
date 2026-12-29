@@ -6,6 +6,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms))
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feather-spec-'))
 const script=fs.readFileSync(path.join(__dirname,'../extension/immediate.js'))
 const exe=chromium.executablePath(),rows=[]
+const light=process.argv.includes('--article')
+const urls=light?['/next0']:['/next0','/next1','/next2']
+const content=light?'<main>'+Array.from({length:24},(_,i)=>
+  '<section><h2>Point '+i+'</h2><p>'+'The path continued east through the woods. '.repeat(14)+'</p></section>').join('')+'</main>':''
 function footprint(root,attempt=0) {
   const list=exec('ps',['-ax','-o','pid=,ppid=,comm='],{encoding:'utf8'}).trim().split('\n').map(l=>l.trim().split(/\s+/))
   const pids=new Set([String(root)])
@@ -42,7 +46,7 @@ async function trial(mode,round){
   const server=http.createServer((req,res)=>{
     const html=body=>res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html>'+body)
     if(req.url==='/'){
-      html(`<script type="speculationrules">{"prerender":[{"source":"list","urls":["/next0","/next1","/next2"],"eagerness":"immediate"}]}</script>
+      html(`<script type="speculationrules">{"prerender":[{"source":"list","urls":${JSON.stringify(urls)},"eagerness":"immediate"}]}</script>
         <script type="speculationrules">{"prefetch":[{"urls":["/prefetch"]}]}</script>
         <script>setTimeout(async()=>{await fetch('/go');location.assign('/next0')},1800)</script>`)
     }else if(req.url==='/go'){
@@ -51,8 +55,8 @@ async function trial(mode,round){
       res.writeHead(204).end()
     }else if(req.url.startsWith('/next')){
       if(req.headers['sec-purpose']?.includes('prerender'))row.speculative++
-      setTimeout(()=>html(`<title>Target</title><script>
-        window.held=new Uint8Array(24*1024*1024).fill(17)
+      setTimeout(()=>html(`<title>Target</title>${content}<script>
+        ${light?'':'window.held=new Uint8Array(24*1024*1024).fill(17)'}
         const record=()=>fetch(performance.getEntriesByType('navigation')[0].activationStart>0?'/activated':'/regular')
         if(document.prerendering){fetch('/hidden');document.addEventListener('prerenderingchange',()=>requestAnimationFrame(record))}else requestAnimationFrame(record)
         </script>`),80)
@@ -84,12 +88,13 @@ async function trial(mode,round){
 }
 async function run(){
   exec('clang',['-O2',path.join(__dirname,'footprint.c'),'-o',tmp+'/meter'])
-  const modes=['stock','inert','start','end']
+  const modes=light?['stock','inert','start']:['stock','inert','start','end']
   for(let i=0;i<Number(process.argv[2]||5);i++){
     for(const mode of modes)await trial(mode,i+1)
     modes.push(modes.shift())
   }
   console.log(JSON.stringify({chrome:exec(exe,['--version']).toString().trim(),platform:process.platform,arch:process.arch,
+    harness:createHash('sha256').update(fs.readFileSync(__filename)).digest('hex'),targets:urls.length,heldMiB:light?0:72,
     scriptSHA256:createHash('sha256').update(script).digest('hex'),rows},null,2))
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>fs.rmSync(tmp,{recursive:true,force:true,maxRetries:3}))

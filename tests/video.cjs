@@ -29,9 +29,36 @@ async function run(){
     await p.evaluate(()=>FeatherVideo.stop())
     assert.equal(await read(),'none')
     await p.locator('#candidate').evaluate(v=>v.preload='auto')
+    await start()
+    await p.evaluate(()=>{document.querySelector('#candidate').preload='metadata';FeatherVideo.stop()})
+    assert.equal(await read(),'metadata')
+    await p.locator('#candidate').evaluate(v=>v.preload='auto')
     await p.addStyleTag({content:'video[preload=metadata]{height:400px}'})
     await start()
     assert.equal(await read(),'auto')
+    await p.evaluate(()=>{
+      FeatherVideo.stop()
+      document.querySelector('style').remove()
+      document.body.innerHTML='<div style="height:6000px"></div>'+
+        ['<source src="/one">','<source src="/two" media="all">','<source src="/one"><source src="/two">',
+          '<source src="https://example.invalid/clip">','<source src="http://[">','<source src="/one" onerror="void 0">',
+          '<source src="/one">','<source src="/one">'].map((src,i)=>
+          '<video id="v'+i+'" width="320" height="180" preload="auto" '+(i===6?'loading="lazy"':i===7?'aria-busy="true"':'')+'>'+src+'</video>').join('')
+    })
+    for(const file of ['gate','video-gate']){
+      await p.addScriptTag({path:path.resolve(__dirname,'../extension/'+file+'.js')})
+      assert.equal(await p.evaluate(()=>FeatherSkip),false)
+    }
+    // Remove the geometry-conflict rule added by the earlier rollback case.
+    await p.evaluate(()=>document.querySelectorAll('style').forEach(s=>s.remove()))
+    await start()
+    assert.deepEqual(await p.locator('video[preload=metadata]').evaluateAll(els=>els.map(el=>el.id)),['v0'])
+    await p.evaluate(()=>document.querySelector('#v0 source').setAttribute('type','video/webm'))
+    assert.equal(await p.locator('#v0').getAttribute('preload'),'auto')
+    await start()
+    await p.evaluate(()=>document.querySelector('#v0 source').src='/changed')
+    assert.equal(await p.locator('#v0').getAttribute('preload'),'auto')
+    assert.equal(await p.locator('#v0 source').getAttribute('src'),'/changed')
     console.log('PASS video guards, timeout, explicit pause, author changes and geometry rollback')
   }finally{await b.close()}
 }

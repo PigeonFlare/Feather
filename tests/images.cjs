@@ -15,10 +15,16 @@ async function run(){
     const guarded='<img loading="eager" width="320" height="180"><img width="320" height="180" fetchpriority="auto">'+
       '<a>'+img+'</a><picture>'+img+'</picture><img width="320" height="180" onload="void 0">'+
       '<iframe width="640" height="360" sandbox="" srcdoc="hello"></iframe>'
+    for(const signal of ['<progress></progress>','<output aria-busy="true"></output>','<div role="progressbar"></div>'])
+      assert.equal((await setup(signal)).reason,'busy')
+    assert.equal((await setup('','html{overflow:hidden}')).reason,'busy')
     assert.equal((await setup(guarded)).lazy,6)
     assert.equal(await p.locator('iframe[loading]').count(),0)
     await p.evaluate(()=>{document.querySelector('img[loading=lazy]').loading='eager';FeatherImages.stop()})
     assert.equal(await p.locator('img[loading=eager]').count(),2)
+    assert.equal((await setup()).lazy,6)
+    await p.evaluate(()=>{document.querySelector('img').loading='lazy';FeatherImages.stop()})
+    assert.equal(await p.locator('img[loading=lazy]').count(),1)
     assert.equal((await setup('','img[loading]{height:100px}')).reason,'layout')
     assert.equal(await p.locator('[loading]').count(),0)
     for(const event of ['resize','beforeprint','hashchange','pagehide']){

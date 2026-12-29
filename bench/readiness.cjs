@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{
   if(req.url.startsWith('/pic'))return res.writeHead(200,{'Content-Type':'image/svg+xml','Cache-Control':'no-store'}).end('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/>')
   const count=req.url==='/single'?1:8
   res.writeHead(200,{'Content-Type':'text/html'}).end(`<!doctype html><main><div style="height:9000px"></div>
-    ${'<img width="640" height="360">'.repeat(count)}</main><output>loading</output>
+    ${'<img width="640" height="360">'.repeat(count)}</main><output ${req.url==='/busy'?'aria-busy="true"':''}>loading</output>
     <script>let loaded=0
     setTimeout(()=>Array.from(document.images).forEach((im,i)=>{
       im.addEventListener('load',()=>{
@@ -36,7 +36,7 @@ async function run(){
     const rows=[]
     for(const mode of ['off','images']){
       if(mode==='images')await view.evaluate(site=>Feather.change('set',{site,lazy:true}),site)
-      await Promise.all(['single','gallery'].map(async name=>{
+      await Promise.all(['single','gallery','busy'].map(async name=>{
         const p=await c.newPage()
         await p.goto(site+':'+server.address().port+'/'+name)
         await p.waitForTimeout(800)
@@ -51,7 +51,7 @@ async function run(){
     if(!process.argv[2]){
       for(const r of rows){
         assert(r.done.ready && !r.done.scrollY && r.done.loaded===(r.name==='single'?1:8))
-        if(r.mode==='off'||r.name==='single')assert.equal(r.initial.hints,0)
+        if(r.mode==='off'||r.name!=='gallery')assert.equal(r.initial.hints,0)
         else assert(r.initial.hints>0)
       }
     }

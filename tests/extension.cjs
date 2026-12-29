@@ -83,7 +83,10 @@ async function main(){
     assert.match(await read(),/Enable only on \/delayed/)
     assert(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.getElementById('toggle').disabled))
     assert.equal(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.querySelectorAll('input:checked').length),0)
+    await click('auto')
+    assert(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.getElementById('auto').checked))
     await click('lazy')
+    assert(!(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.getElementById('auto').checked)))
     await click('toggle')
     await ready()
     const sc='http://127.0.0.1'

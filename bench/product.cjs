@@ -14,6 +14,7 @@ const site='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhb
 const viewport={width:1280,height:800}
 const files={candidate:path.resolve(__dirname,'../extension')}
 if(process.argv[3]) files.release=path.resolve(process.argv[3])
+const automatic=process.env.FEATHER_AUTO==='1'
 const isolated=process.env.FEATHER_ISOLATE==='1'
 const domains=require('./domains.cjs')
 const controls=process.env.FEATHER_CONTROL==='1'
@@ -126,7 +127,8 @@ async function setup(mode,base){
       }else if(mode==='inert'){
         await first.evaluate(()=>Feather.ready)
         assert.equal(await first.evaluate(async()=>(await chrome.scripting.getRegisteredContentScripts()).length),0)
-      }else await first.evaluate(([site,imagesOnly])=>Feather.change('set',{site,lazy:true,motion:!imagesOnly}),[site,gateCheck||mode==='imagesOnly'])
+      }else if(automatic&&mode==='candidate')await first.evaluate(site=>Feather.change('set',{site,auto:true}),site)
+      else await first.evaluate(([site,imagesOnly])=>Feather.change('set',{site,lazy:true,motion:!imagesOnly}),[site,gateCheck||mode==='imagesOnly'])
     }
     if(isolated){
       const clean=await c.newPage()
@@ -266,7 +268,7 @@ async function main(){
     if(mac)execFileSync('clang',['-O2',__dirname+'/footprint.c','-o',root+'/footprint'])
     const service=await serve();server=service.server
     const rows=[], summary={}
-    const data={isolated,gateCheck,scopeCheck,source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
+    const data={automatic,isolated,gateCheck,scopeCheck,source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
     for(let r=0;r<repeats;r++){
       const row={}
       rows.push(row)

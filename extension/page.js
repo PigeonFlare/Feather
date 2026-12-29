@@ -59,7 +59,7 @@
     try {
       const {config}=await chrome.storage.local.get('config')
       if(seq!==version)return
-      const opts=config?.sites?.[site]
+      const opts=Feather.options(config,site)
       if(!opts)hold=null
       const section=Feather.section(location.href)
       if(!opts||(opts.only && section!==opts.only)||opts.skip?.includes(section)||hidden||config.paused||hold)return stop()
@@ -82,7 +82,7 @@
     if(area!=='local')return
     if(!changes.config)return
     const {oldValue:a,newValue:b}=changes.config
-    if(a?.paused!==b?.paused || JSON.stringify(a?.sites?.[site])!==JSON.stringify(b?.sites?.[site]))refresh()
+    if(a?.paused!==b?.paused || JSON.stringify(Feather.options(a,site))!==JSON.stringify(Feather.options(b,site)))refresh()
   })
   chrome.runtime.onMessage.addListener((msg,from,respond)=>{
     if(from.id!==chrome.runtime.id || !from.url?.startsWith(chrome.runtime.getURL('')))return

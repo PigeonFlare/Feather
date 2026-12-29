@@ -75,6 +75,7 @@
       if(target)multiplicity.set(target,(multiplicity.get(target)||0)+1)
     }
     const paint=new Set(['offset','computedOffset','easing','composite','color','backgroundColor','backgroundPosition','backgroundPositionX','backgroundPositionY','boxShadow','textShadow','borderColor'])
+    const dots=new Set(['opacity','offset','computedOffset','easing','composite'])
     const els=[],diagrams=new WeakMap(),roots=new Set()
     for(const a of animations) {
       if(!(a instanceof CSSAnimation) || a.playState!=='running'||a.playbackRate!==1 ||
@@ -93,7 +94,9 @@
       if(svg&&!diagrams.get(svg))continue
       // A page may replace one effect's keyframes without renaming the animation.
       const keys=eff.getKeyframes()
-      if(keys.length>16 || !keys.every(k=>Object.keys(k).every(x=>svg?['opacity','offset','computedOffset','easing','composite'].includes(x)||x==='transform'&&smallMove(k[x]):paint.has(x))))continue
+      const properties=svg?dots:paint
+      if(!keys.length||keys.length>16||!keys.every(k=>Object.keys(k).every(x=>
+        properties.has(x)||svg&&x==='transform'&&smallMove(k[x]))))continue
       if(getComputedStyle(e).position!=='static')continue
       if(automatic&&!svg&&e.getBoundingClientRect().top<innerHeight+800)continue
       if(svg)roots.add(svg)

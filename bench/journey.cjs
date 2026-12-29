@@ -7,6 +7,7 @@ const assert=require('node:assert/strict')
 const hash=data=>require('node:crypto').createHash('sha256').update(data).digest('hex')
 const args=process.argv.slice(2).filter(x=>!x.startsWith('--'))
 const rounds=Number(args[0]||10),prior=args[1]
+const automatic=process.argv.includes('--auto')
 const stress=process.argv.includes('--stress')
 const spread=stress||process.argv.includes('--spread')
 const paired=process.argv.includes('--paired')
@@ -64,10 +65,10 @@ async function session(base,arm,pair,ext){
     const draft=c.pages()[0]
     if(ext){
       await draft.goto('chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/settings.html')
-      await draft.evaluate(async ([site,active])=>{
+      await draft.evaluate(async ([site,active,auto])=>{
         await Feather.ready
-        if(active)await Feather.change('set',{site,video:true})
-      },[origin,arm!=='inactive'])
+        if(active)await Feather.change('set',auto?{site,auto:true}:{site,video:true})
+      },[origin,arm!=='inactive',automatic&&arm==='current'])
     }
     await draft.goto(base+'/draft')
     await draft.locator('textarea').fill('keep my draft')
@@ -145,7 +146,7 @@ async function run(){
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   try{
     let version
-    const report=()=>console.log(JSON.stringify({version,stress,spread,paired,sources,fileBytes:data.length,harness,rows},null,2))
+    const report=()=>console.log(JSON.stringify({version,automatic,stress,spread,paired,sources,fileBytes:data.length,harness,rows},null,2))
     try{
       for(let pair=0;pair<rounds;pair++){
         for(let i=names.length-1;i>0;i--){

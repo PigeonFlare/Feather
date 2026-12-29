@@ -13,8 +13,15 @@ globalThis.FeatherAuto=(()=>{
     }
     // Avoid inspecting computed styles, animation timelines or video layout
     // until there are enough potential targets to repay the work.
-    const motion=document.querySelectorAll('i[aria-hidden=true]:empty,span[aria-hidden=true]:empty,div[aria-hidden=true]:empty,svg[aria-hidden=true]>circle').length>=32
+    let motion=document.querySelectorAll('i[aria-hidden=true]:empty,span[aria-hidden=true]:empty,div[aria-hidden=true]:empty,svg[aria-hidden=true]>circle').length>=32
     if(!(motion||video)||document.querySelector('[role=application],[role=grid],[role=treegrid],[role=textbox],[contenteditable]:not([contenteditable=false]),dialog[open],[aria-busy=true]'))return none
+    // Empty icon lists are common. Avoid the settings read and all page
+    // listeners unless there are actually enough live animations.
+    if(motion){
+      const animations=document.getAnimations()
+      motion=animations.length<=512&&animations.filter(a=>a instanceof CSSAnimation&&
+        a.playState==='running'&&a.effect?.getTiming().iterations===Infinity).length>=32
+    }
     return {motion,video}
   }
   return {choose}

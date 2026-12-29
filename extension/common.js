@@ -13,5 +13,12 @@ globalThis.Feather = (() => {
   // Only a user-selected top-level name can be an exception. Never keep queries,
   // fragments or nested paths, and reject pattern metacharacters.
   const section=url=>new URL(url).pathname.match(/^\/[a-zA-Z][a-zA-Z_-]{0,39}(?=\/|$)/)?.[0]
-  return {siteOf, section, get, pattern: site => site + '/*'}
+  const web='https://*/*'
+  function options(config,site){
+    const explicit=config?.sites?.[site]
+    if(explicit)return explicit
+    if(config?.autoWeb&&site?.startsWith('https://')&&!config.webExclusions?.includes(site))
+      return {auto:true,inherited:true}
+  }
+  return {siteOf, section, get, web, options, pattern: site => site + '/*'}
 })()

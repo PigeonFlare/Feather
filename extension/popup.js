@@ -30,7 +30,7 @@ function lock(value){
 async function update(){
   const config=await Feather.get()
   paused = config.paused
-  const opts = config.sites[site]
+  const opts = Feather.options(config,site)
   grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
   enabled = !!opts
   for(const k of switches) el(k).checked = !!opts?.[k]
@@ -76,10 +76,11 @@ async function update(){
     title='Auto'
     note='Chrome is handling this page. No qualifying group of distant videos or animations is active.'
   }
+  if(opts?.inherited&&!paused)note+=' Auto is on for HTTPS sites.'
   if(opts?.early && !paused)note+=' Prerender limits apply on reload, independently of page pause.'
   if(opts?.only && !paused)note+=' Only '+opts.only+' and its subpages are enabled.'
   const skipped=outside || opts?.skip?.includes(section)
-  el('skip').hidden=!!opts?.only || !enabled || !section || paused
+  el('skip').hidden=!!opts?.inherited || !!opts?.only || !enabled || !section || paused
   el('skip').textContent=(skipped?'Restore Feather on ':'Always skip ')+section
   el('skip').dataset.skip=String(!skipped)
   if(skipped&&!paused){
@@ -89,7 +90,7 @@ async function update(){
     el('counts').hidden=true
   }
   const filtering=await FeatherFilter.active(tabId)
-  el('filterBox').hidden=!filtering && (!site || !enabled || paused || FeatherFilter.overlaps(config,site) || title==='Paused' || Number(navigator.userAgent.match(/Chrome\/(\d+)/)?.[1]||0)<145)
+  el('filterBox').hidden=!filtering && (!site || !enabled || opts?.inherited || paused || FeatherFilter.overlaps(config,site) || title==='Paused' || Number(navigator.userAgent.match(/Chrome\/(\d+)/)?.[1]||0)<145)
   el('filter').textContent=filtering?'Stop blocking in this tab':'Block ad loaders in this tab'
   el('filter').dataset.active=String(filtering)
   el('filterNote').textContent=filtering?'On for this tab’s selected domain and subdomains until restart. Reload to apply or restore.':'Optional · blocks two Google ad scripts on this domain and subdomains. Requires access to their hosts. Can break sites. Reload to apply.'

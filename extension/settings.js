@@ -13,9 +13,12 @@ async function request(cmd,data){
 }
 async function draw(){
   await Feather.ready
-  const {sites,paused}=await Feather.get(), keys=Object.keys(sites).sort()
-  $('summary').textContent=(paused?'Paused on ':'Enabled on ')+keys.length+(keys.length===1?' site':' sites')
+  const {sites,paused,autoWeb,webExclusions=[]}=await Feather.get(), keys=Object.keys(sites).sort()
+  $('autoWeb').checked=!!autoWeb
+  $('autoWeb').disabled=false
+  $('summary').textContent=(paused?'Paused · ':'')+keys.length+(keys.length===1?' site rule':' site rules')
   $('guide').textContent=paused?'All changes are paused. Resume and reload pages opened while paused.':
+    autoWeb?'Auto checks HTTPS pages outside your site rules. Turn it off here to release the broad grant.':
     keys.length?'Use the toolbar to edit each site. Removing a site also releases its requested permission.':
     'Open a site, select a feature in Feather and choose a section or the whole site.'
   $('pause').textContent=paused?'Resume all':'Pause all'
@@ -27,13 +30,30 @@ async function draw(){
     title.append(node('b',site),node('small',[p.auto?'Auto':'',p.lazy?'Gallery hints':'',p.motion?'Decorations':'',p.video?'Video preload':'',p.early?'Limit prerendering':''].filter(Boolean).join(' · ')))
     if(p.only)title.append(node('small','Only '+p.only+' and its subpages'))
     if(p.skip?.length)title.append(node('small','Skipped sections · '+p.skip.join(', ')))
-    const btn=node('button','Remove')
+    const btn=node('button',autoWeb&&site.startsWith('https://')?'Turn off':'Remove')
     btn.className='secondary'
     btn.setAttribute('aria-label','Remove '+site)
     btn.onclick=()=>request('remove',{site})
     row.append(title,btn)
     $('list').append(row)
   }
+  for(const site of webExclusions){
+    const row=node('div'),title=node('div'),btn=node('button',autoWeb?'Restore Auto':'Forget')
+    row.className='row'
+    title.append(node('b',site),node('small','Excluded from Auto'))
+    btn.className='secondary'
+    btn.onclick=()=>request('inherit',{site})
+    row.append(title,btn)
+    $('list').append(row)
+  }
+}
+$('autoWeb').onchange=async()=>{
+  const value=$('autoWeb').checked
+  $('autoWeb').disabled=true
+  try{
+    if(value&&!await chrome.permissions.request({origins:[Feather.web]}))return await draw()
+    await request('autoWeb',{value})
+  }catch(e){$('error').textContent=e.message;$('error').hidden=false;await draw()}
 }
 
 chrome.storage.onChanged.addListener((changes,area)=>{

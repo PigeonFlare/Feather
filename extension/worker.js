@@ -3,7 +3,7 @@
 importScripts('common.js','filter.js')
 const {siteOf,get,pattern}=Feather
 function scriptFiles(id){
-  if(id==='feather_auto')return ['auto-gate.js','common.js','video.js','motion.js','page.js']
+  if(id==='feather_auto'||id==='feather_web')return ['auto-gate.js','common.js','video.js','motion.js','page.js']
   if(id==='feather_early')return ['immediate.js']
   const files=[id==='feather_images'?'image-gate.js':id==='feather_video'?'video-gate.js':'gate.js','common.js']
   if(id.includes('images')||id==='feather_motion')files.push('images.js')
@@ -22,8 +22,9 @@ async function allowed(site) {
 }
 async function reconcile(state) {
   // Let Chrome match hosts directly, without waking a worker on each navigation.
-  const groups={feather_auto:[],feather_early:[],feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],
+  const groups={feather_web:[],feather_auto:[],feather_early:[],feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],
     feather_video:[],feather_video_images:[],feather_video_motion:[],feather_video_images_motion:[]}
+  if(!state.paused&&state.autoWeb)groups.feather_web.push(Feather.web)
   if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
     groups[groupFor(opts)]?.push(site)
     if(opts.early)groups.feather_early.push(site)
@@ -37,6 +38,13 @@ async function reconcile(state) {
     }
     const matches=[],excludeMatches=[]
     for(const site of sites){
+      if(id==='feather_web'){
+        matches.push(Feather.web)
+        // Site rules override the whole host, including their excluded paths.
+        const hosts=new Set([...Object.keys(state.sites),...(state.webExclusions||[])])
+        for(const host of hosts)if(host.startsWith('https://'))excludeMatches.push(pattern(host))
+        continue
+      }
       const {only,skip}=state.sites[site]
       const paths=section=>[site+section,site+section+'?*',site+section+'/*']
       if(only)matches.push(...paths(only))
@@ -58,7 +66,7 @@ async function sync(state){
 }
 async function release(site){
   const origin=pattern(site)
-  if(!chrome.runtime.getManifest().host_permissions?.includes(origin)&&await allowed(site)){
+  if(!chrome.runtime.getManifest().host_permissions?.some(grant=>covers(grant,site))&&await allowed(site)){
     await chrome.permissions.remove({origins:[origin]})
   }
 }
@@ -70,6 +78,11 @@ async function repair(removed=[]){
     state.paused=true
     changed=true
   }
+  const lostWeb=removed.includes(Feather.web)||removed.includes('<all_urls>')
+  if(state.autoWeb&&(lostWeb||!(await chrome.permissions.contains({origins:[Feather.web]})))){
+    state.autoWeb=false
+    changed=true
+  }
   const retired=[]
   for(const [site,opts] of Object.entries(state.sites)){
     // Old versions preselected images and offered text containment. Preserve
@@ -78,8 +91,9 @@ async function repair(removed=[]){
     for(const k of ['render','reviewRender','renderOptIn']){
       if(k in opts){delete opts[k];changed=true}
     }
-    if(siteOf(site)!==site || removed.some(origin=>covers(origin,site)) ||
+    if(siteOf(site)!==site || removed.some(origin=>origin!==Feather.web&&covers(origin,site)) ||
        !(opts.auto||opts.lazy||opts.motion||opts.early||opts.video) || !(await allowed(site))){
+      if(siteOf(site)===site)exclude(state,site)
       delete state.sites[site]
       if(siteOf(site)===site)retired.push(site)
       changed=true
@@ -104,14 +118,30 @@ function covers(origin,site){
   return host==='*'||host===url.hostname||(host.startsWith('*.')&&
     (url.hostname===host.slice(2)||url.hostname.endsWith(host.slice(1))))
 }
+function exclude(state,site){
+  if(state.autoWeb&&site.startsWith('https://'))
+    state.webExclusions=[...new Set([...(state.webExclusions||[]),site])]
+}
+async function disableWeb(){
+  // A fixture can have a required grant. Shipped builds have none.
+  if(!chrome.runtime.getManifest().host_permissions?.includes(Feather.web))
+    await chrome.permissions.remove({origins:[Feather.web]})
+}
 async function apply(msg) {
   const state = await get()
   const {command,site,tabId} = msg
   let clearSite=false
-  if (command === 'pause') {
+  if(command==='autoWeb'){
+    if(msg.value===true&&!await chrome.permissions.contains({origins:[Feather.web]}))
+      throw Error('Allow HTTPS access before enabling Auto.')
+    state.autoWeb=msg.value===true
+  } else if (command === 'pause') {
     state.paused = !!msg.value
   } else if (site && siteOf(site) === site) {
-    if (command === 'remove') {
+    if(command==='inherit'){
+      state.webExclusions=state.webExclusions?.filter(s=>s!==site)||[]
+    }else if (command === 'remove') {
+      exclude(state,site)
       clearSite=true
       delete state.sites[site]
     }
@@ -132,6 +162,7 @@ async function apply(msg) {
       if(msg.auto && (msg.video||msg.lazy||msg.motion||msg.early))throw Error('Choose Auto or individual options.')
       const tab=tabId==null?null:await chrome.tabs.get(tabId)
       if (tab && siteOf(tab.url)!==site) throw new Error('The page changed. Reopen Feather to try again.')
+      if(state.webExclusions)state.webExclusions=state.webExclusions.filter(s=>s!==site)
       const existing=state.sites[site]
       if(msg.only){
         if(existing || !tab || Feather.section(tab.url)!==msg.only)throw Error('Page changed. Reopen Feather.')
@@ -148,7 +179,8 @@ async function apply(msg) {
   const jobs=[sync(state)]
   if(state.paused)jobs.push(FeatherFilter.clear())
   else if(clearSite)jobs.push(FeatherFilter.clear({site}))
-  if(command==='remove')jobs.push(release(site))
+  if(command==='remove'&&(!state.autoWeb||!site.startsWith('https://')))jobs.push(release(site))
+  if(command==='autoWeb'&&!state.autoWeb)jobs.push(disableWeb())
   const results=await Promise.allSettled(jobs)
   if(results.some(r=>r.status==='rejected'))throw Error('Settings saved. Reopen Feather to retry applying them before reloading the site.')
   if (command === 'set' && groupFor(msg) && !state.paused && Number.isInteger(tabId)) {

@@ -11,7 +11,8 @@ assert(Number.isInteger(n)&&n>=2&&n<=32)
 const origin='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb'
 const compare=process.argv.includes('--profiles')
 const video=process.argv.includes('--video')
-const tasks=video?['single','controls','icons']:compare?['grid','single','controls']:['spreadsheet','grid']
+const auto=process.argv.includes('--auto')
+const tasks=auto?['single','grid','icons']:video?['single','controls','icons']:compare?['grid','single','controls']:['spreadsheet','grid']
 const {fixture}=require('./fixtures.cjs')
 const server=http.createServer((req,res)=>{
   const name=req.url.slice(1)
@@ -41,13 +42,20 @@ async function main(){
     const rows=[]
     // With --profiles the same image option runs through either gate.
     // An early-only arm measures the cost on pages without speculation rules.
-    const modes=video?['paused','generic','video']:compare?['paused','generic','images','early','motion']:['enabled','paused']
+    const modes=auto?['paused','gate','auto']:video?['paused','generic','video']:compare?['paused','generic','images','early','motion']:['enabled','paused']
     for(let round=-1;round<n;round++){
       const row={}
       const i=(round+modes.length)%modes.length
       for(const mode of [...modes.slice(i),...modes.slice(0,i)]){
         row[mode]={}
         await settings.evaluate(value=>Feather.change('pause',{value}),mode==='paused')
+        if(auto&&mode!=='paused')await settings.evaluate(async([site,mode])=>{
+          await Feather.change('set',{site,auto:true})
+          if(mode==='gate'){
+            const [r]=await chrome.scripting.getRegisteredContentScripts()
+            await chrome.scripting.updateContentScripts([{id:r.id,js:['auto-gate.js']}])
+          }
+        },[origin,mode])
         if((compare||video)&&mode!=='paused')await settings.evaluate(async([site,mode,video])=>{
           await Feather.change('set',{site,video,lazy:!video&&mode!=='early',motion:mode==='motion',early:mode==='early'})
           if(mode==='generic'){
@@ -70,7 +78,7 @@ async function main(){
             await afterPaint(page)
             const start=await counters(cd)
             assert.equal(injected,mode!=='paused')
-            if(!video)await page.evaluate(exercise,name)
+            if(!video&&!auto)await page.evaluate(exercise,name)
             const end=await counters(cd)
             const controller=await settings.evaluate(async()=>{
               const [active]=await chrome.tabs.query({active:true,currentWindow:true})

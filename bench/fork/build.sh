@@ -9,7 +9,10 @@ mkdir -p "$1"
 root=$(cd "$1" && pwd)
 if [ -n "$(ls -A "$root")" ]; then echo 'Choose an empty build directory.' >&2; exit 1; fi
 cd "$root"
-git clone --depth=1 https://chromium.googlesource.com/chromium/tools/depot_tools.git
+git init -q depot_tools
+git -C depot_tools remote add origin https://chromium.googlesource.com/chromium/tools/depot_tools.git
+git -C depot_tools fetch --no-tags --depth=1 origin e3c9f56cb18a39d0986507614bcd38d33d5aaeba
+git -C depot_tools checkout --detach FETCH_HEAD
 export PATH="$root/depot_tools:$PATH" DEPOT_TOOLS_UPDATE=0
 "$root/depot_tools/ensure_bootstrap"
 mkdir chromium
@@ -28,6 +31,8 @@ cd src
 test "$(git rev-parse HEAD)" = d5259508ce2741a8a95a777bc5322901f84ffbf2
 git apply --check "$here/experiment.patch"
 git apply "$here/experiment.patch"
+git apply -R --check "$here/experiment.patch"
+git diff --check -- content/browser content/public/browser
 mkdir -p out/Feather
 cp "$here/args.gn" out/Feather/
 gn gen out/Feather --fail-on-unused-args

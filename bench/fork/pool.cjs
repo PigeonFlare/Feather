@@ -5,7 +5,8 @@ const {hash,root,lab,until,wait}=require('./lab.cjs')
 const {round}=require('../field-metrics.cjs')
 const audit=require('../lab/focus.cjs')
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict')
-const stress=process.argv.includes('--stress')
+const direct=process.argv.includes('--direct')
+const stress=direct||process.argv.includes('--stress')
 assert((stress||process.env.FEATHER_VISIBLE==='1')&&process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
 const bounded=n=>stress?[
@@ -15,7 +16,8 @@ const bounded=n=>stress?[
 const guard='--feather-lab-protect-visible'
 const flags={base:[],two:bounded(2),four:bounded(4),protect2:[...bounded(2),guard],
   protect4:[...bounded(4),guard],repeat:[]}
-const report={stress,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+if(direct)flags.site=['--process-per-site']
+const report={direct,stress,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const gates=new Map(),ready=new Set(),shows=[],results=new Map()
 function doc(id,steps){
   const input=document.querySelector('input')
@@ -79,14 +81,22 @@ const server=http.createServer((req,res)=>{
 })
 async function trial(roundIndex,arm){
   gates.clear();ready.clear();shows.length=0;results.clear()
-  const b=start(flags[arm],!stress)
+  const port=server.address().port
+  const first='http://127.0.0.1:'+port+'/article/0'
+  // Give the first page a command-line launch. Do not enumerate targets
+  // until the process allocator has made all five decisions.
+  const b=start(direct?[...flags[arm],first]:flags[arm],!stress)
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product
-    const blank=await until(async()=>(await b.targets()).find(t=>t.url==='about:blank'))
+    const blank=direct?null:await until(async()=>(await b.targets()).find(t=>t.url==='about:blank'))
     const ids=[]
-    const port=server.address().port
-    for(let i=0;i<5;i++){
+    if(direct){
+      await until(()=>ready.has(0))
+      ids.push(null)
+      await wait(1200)
+    }
+    for(let i=direct?1:0;i<5;i++){
       // Same origin. Four hidden documents plus the selected one.
       const url=(stress?'http://127.0.0.1:':'http://pool.test:')+port+'/article/'+i
       const {targetId}=await b.send('Target.createTarget',{url,background:i>0})
@@ -94,6 +104,12 @@ async function trial(roundIndex,arm){
       if(i===0)await b.send('Target.closeTarget',{targetId:blank.targetId})
       await until(()=>ready.has(i))
       if(stress)await wait(280)
+    }
+    if(direct){
+      const pages=await b.targets()
+      ids[0]=pages.find(t=>t.url===first).targetId
+      for(const t of pages)if(t.type==='page'&&t.url==='about:blank')
+        await b.send('Target.closeTarget',{targetId:t.targetId})
     }
     await b.send('Target.activateTarget',{targetId:ids[0]})
     if(!stress)watch=await audit.monitor(b,tmp)
@@ -118,14 +134,16 @@ async function trial(roundIndex,arm){
     const after=await b.sample(),z=watch?.sample()
     const foreground=stress?null:!!(a.active&&z.active&&a.changes===z.changes)
     console.error(roundIndex,arm,foreground,before.groups.renderer?.length,before.MiB,phases.map(x=>x.gap))
-    return {round:roundIndex,arm,foreground,before,after,phases}
+    const admission=direct?(await b.send('Browser.getHistograms',{
+      query:'SiteIsolation.MainFrameProcessReuse.BlockReason2'})).histograms:undefined
+    return {round:roundIndex,arm,foreground,before,after,phases,admission}
   }finally{watch?.close();await b.close()}
 }
 ;(async()=>{
   try{
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
     const arms=Object.keys(flags)
-    for(let r=0;r<6;r++)for(let i=0;i<arms.length;i++){
+    for(let r=0;r<arms.length;r++)for(let i=0;i<arms.length;i++){
       const row=await trial(r,arms[(r+i)%arms.length])
       report.rows.push(row)
     }

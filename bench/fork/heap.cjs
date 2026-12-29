@@ -5,16 +5,17 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 const {round}=require('../field-metrics.cjs')
 assert(process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
-const flags=process.argv[3]==='nursery'?
+const count=process.argv[3]==='large'?128000:36000
+const flags=['nursery','large'].includes(process.argv[3])?
   {base:[],four:['--js-flags=--max-semi-space-size=4'],repeat:[],eight:['--js-flags=--max-semi-space-size=8']}:
   {base:[],size:['--js-flags=--optimize-for-size'],repeat:[],lite:['--js-flags=--lite-mode']}
-const report={flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const report={count,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const server=http.createServer((req,res)=>{
   res.setHeader('Content-Type','text/html')
   res.end('<!doctype html><title>Records</title><input value="draft"><main></main>')
 })
-async function records(){
-  const list=Array.from({length:36000},(_,id)=>({id,name:'row-'+id,team:id%23,amount:id%211,memo:'memo '+(id%751)}))
+async function records(count){
+  const list=Array.from({length:count},(_,id)=>({id,name:'row-'+id,team:id%23,amount:id%211,memo:'memo '+(id%751)}))
   const map=new Map(list.map(x=>[x.id,x]))
   let sum=0
   const times=[]
@@ -59,12 +60,12 @@ async function trial(index,arm){
     const task=async()=> (await p.cd('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value
     const heap=async()=>round((await p.cd('Runtime.getHeapUsage')).usedSize/1048576)
     const before=await b.sample(),t=await task()
-    const x=await control(p,records)
+    const x=await control(p,records,count)
     assert(x.rows===80&&x.draft&&x.sum>0)
     const mainMs=round(((await task())-t)*1000),live=await b.sample(),heapMiB=await heap()
     await wait(1600)
     const end=await b.sample()
-    assert(await control(p,()=>records.size===36000&&document.querySelector('input').value==='draft'))
+    assert(await control(p,n=>records.size===n&&document.querySelector('input').value==='draft',count))
     const row={index,arm,wasm,mainMs,heapMiB,settledHeapMiB:await heap(),sum:x.sum,
       p95:round(x.p95),longest:round(x.longest),work:round(x.work),cpu:round(live.cpuMs-before.cpuMs),
       withTail:round(end.cpuMs-before.cpuMs),start:before.MiB,after:live.MiB,settled:end.MiB}

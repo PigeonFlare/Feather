@@ -1,0 +1,528 @@
+{
+  "headless": true,
+  "harness": "d9443a9aafcecbb5126ed995badf3f276e9661672d1161cd9b2a638d1422c222",
+  "common": "bb2fb69b05cc8d8ae597393a511a478851ee9b70b7e1b01f8867c3eef5fa2bd1",
+  "flags": {
+    "base": [],
+    "idle": [
+      "--feather-lab-idle"
+    ],
+    "repeat": []
+  },
+  "rows": [
+    {
+      "arm": "base",
+      "round": 0,
+      "before": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 486,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 445.64,
+      "MiB": 445.21,
+      "valid": true
+    },
+    {
+      "arm": "idle",
+      "round": 0,
+      "before": {
+        "hz": 41.4,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 985,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 300.22,
+      "MiB": 444.52,
+      "valid": true
+    },
+    {
+      "arm": "repeat",
+      "round": 0,
+      "before": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 495,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 455.64,
+      "MiB": 447.04,
+      "valid": true
+    },
+    {
+      "arm": "idle",
+      "round": 1,
+      "before": {
+        "hz": 41.3,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 59.4,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 976,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 300.59,
+      "MiB": 442.81,
+      "valid": true
+    },
+    {
+      "arm": "repeat",
+      "round": 1,
+      "before": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 499,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 406.14,
+      "MiB": 446.13,
+      "valid": true
+    },
+    {
+      "arm": "base",
+      "round": 1,
+      "before": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 498,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 438.02,
+      "MiB": 445.75,
+      "valid": true
+    },
+    {
+      "arm": "repeat",
+      "round": 2,
+      "before": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 498,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 413.45,
+      "MiB": 445.09,
+      "valid": true
+    },
+    {
+      "arm": "base",
+      "round": 2,
+      "before": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 500,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 456.26,
+      "MiB": 446.71,
+      "valid": true
+    },
+    {
+      "arm": "idle",
+      "round": 2,
+      "before": {
+        "hz": 41.3,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "quiet": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 0
+      },
+      "active": {
+        "hz": 60,
+        "p95": 16.8,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "back": {
+        "hz": 30,
+        "p95": 33.4,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "outside": {
+        "hz": 60,
+        "p95": 16.7,
+        "chars": 53,
+        "controls": 2,
+        "visible": true,
+        "focus": true,
+        "scroll": 600
+      },
+      "unlock": 979,
+      "check": {
+        "draft": true,
+        "clicked": true
+      },
+      "rate": 298.61,
+      "MiB": 442.29,
+      "valid": true
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113"
+}

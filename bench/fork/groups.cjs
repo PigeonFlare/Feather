@@ -7,7 +7,9 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 assert(process.env.FEATHER_VISIBLE==='1'&&process.argv[2])
 const exe=process.argv[2],tmp=root(),ext=tmp+'/panel',seed=tmp+'/seed'
 const start=lab(tmp,exe)
-const report={harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const discardStudy=process.argv.includes('--discard-study')
+const order=discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
+const report={discardStudy,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const loads=new Map(),signals=new Map()
 const server=http.createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store')
@@ -53,7 +55,8 @@ async function memorySaver(verify){
 }
 async function trial(round,mode){
   loads.clear();signals.clear()
-  const b=start(['--disable-extensions-except='+ext,'--load-extension='+ext],true,seed)
+  const flags=mode==='inPlace'?['--enable-features=WebContentsDiscard']:[]
+  const b=start([...flags,'--disable-extensions-except='+ext,'--load-extension='+ext],true,seed)
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product
@@ -93,9 +96,16 @@ async function trial(round,mode){
     assert.equal(before.loaded,before.tabs-1)
     assert.equal(before.active,0)
     await mark('loaded')
+    const reasons=async()=>(await b.send('Browser.getHistograms',{
+      query:'BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason',delta:true})).histograms
+    if(discardStudy)await reasons()
     await read(async m=>{
       if(m==='collapse')await chrome.tabGroups.update(group,{collapsed:true})
-      if(m==='discard')for(const id of ids)await chrome.tabs.discard(id)
+      if(m==='close'){
+        await chrome.tabs.remove(ids)
+        globalThis.ids=[]
+      }
+      if(m==='discard'||m==='inPlace')for(const id of ids)await chrome.tabs.discard(id)
     },mode)
     const a=watch.sample(),t=performance.now()
     for(const s of [4,10,20,30,40,45,50,55,60]){
@@ -106,7 +116,13 @@ async function trial(round,mode){
     const background=!a.active&&!z.active&&a.changes===z.changes
     const row={round,mode,points,before,end,background,active:!!(a.active&&z.active&&a.changes===z.changes),
       cpuRate:rate(points.at(-5),points.at(-1))}
-    if(mode!=='empty'){
+    if(discardStudy){
+      row.flags=flags
+      row.shutdown=await reasons()
+      assert.equal(end.discarded,mode==='close'?0:20)
+      assert.equal(end.tabs,mode==='close'?1:21)
+    }
+    if(mode!=='empty'&&mode!=='close'){
       signals.clear()
       const begin=performance.now()
       await read(()=>chrome.tabs.update(ids[0],{active:true}))
@@ -127,9 +143,8 @@ async function trial(round,mode){
     await memorySaver(false)
     await memorySaver(true)
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
-    const order=['empty','open','collapse','discard']
-    for(let r=0;r<3;r++)for(let i=0;i<4;i++){
-      const x=await trial(r,order[(i+r)%4])
+    for(let r=0;r<3;r++)for(let i=0;i<order.length;i++){
+      const x=await trial(r,order[(i+r)%order.length])
       report.rows.push(x)
     }
   }finally{

@@ -22,13 +22,14 @@ function summarize(data,background=false){
     phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,background:x.background,
       memory:med(x.points,p=>p.MiB),cpu:x.cpu,renderers:x.points.at(-1).groups.renderer.length}))}))
   if(!data.flags){
-    return Object.fromEntries(['empty','open','collapse','discard'].map(mode=>{
+    const modes=data.discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
+    return Object.fromEntries(modes.map(mode=>{
       const v=rows.filter(x=>x.mode===mode)
       if(!v.length)return [mode,{valid:0}]
       const m=k=>med(v,x=>med(x.points.slice(-5),k))
       return [mode,{valid:v.length,memory:m(x=>x.MiB),renderers:m(x=>x.groups.renderer.length),
         cpu:med(v,x=>x.cpuRate),frozen:med(v,x=>x.end.frozen),discarded:med(v,x=>x.end.discarded),
-        returned:mode==='empty'?null:med(v,x=>x.returnMs),requests:v.map(x=>x.requests)}]
+        returned:['empty','close'].includes(mode)?null:med(v,x=>x.returnMs),requests:v.map(x=>x.requests)}]
     }))
   }
   return Object.fromEntries(Object.keys(data.flags).map(arm=>{

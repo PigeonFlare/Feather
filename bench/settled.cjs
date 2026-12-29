@@ -17,7 +17,11 @@ for(const name of ['reading','reading-reserve']){
   for(const row of rows)if(!row.skip)sites[row.site]=all[row.site]
 }
 assert.equal(Object.keys(sites).length,20)
-const targets=blank?{normalFirst:'about:blank',saverFirst:'about:blank'}:sites
+const retry=process.argv[3]==='retry'
+const prior=retry?JSON.parse(fs.readFileSync(process.argv[4])).rows:[]
+const targets=blank?{normalFirst:'about:blank',saverFirst:'about:blank'}:
+  Object.fromEntries(Object.entries(sites).filter(([s])=>!retry||
+    prior.some(r=>r.site===s&&['focus','cadence','measurement error','timeout'].includes(r.skip))))
 const report={sites:targets,rows:[],blocker:manifest(blocker).version,harness:hash(__filename)}
 const tmp=fs.mkdtempSync(os.tmpdir()+'/feather-settled-')
 async function cadence(p){
@@ -109,7 +113,7 @@ async function measure(bs){
           challenge:/captcha|just a moment|access denied|verify you are human|before you continue/i.test(document.title)}))
         if(!blank&&(row.check.challenge||row.check.chars<250)){row.skip='challenge or content';continue}
         for(let j=0;j<4;j++){
-          const saver=(index+j)%2===1
+          const saver=((retry?Object.keys(sites).indexOf(site):index)+j)%2===1
           const hz=await mode(p,saver)
           if(!hz){row.skip='cadence';break}
           await wait(500)

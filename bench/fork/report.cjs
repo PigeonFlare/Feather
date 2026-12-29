@@ -1,0 +1,64 @@
+'use strict'
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const {median}=require('../field-report.cjs')
+const {round}=require('../field-metrics.cjs')
+function reading(row){
+  const w=row.windows
+  if(row.skip||w.length!==4||!w.every((x,i)=>x.foreground&&
+    (x.saver?x.hz>=24&&x.hz<=35:x.hz>=50)&&(!i||x.saver!==w[i-1].saver)))return null
+  const delta=k=>[0,2].map(i=>round((w[i][k]-w[i+1][k])*(w[i].saver?-1:1)))
+  const cpu=delta('rate'),renderer=delta('renderRate')
+  return {site:row.site,cpu,renderer,pass:cpu.every(x=>x>=50)}
+}
+function summarize(data){
+  const rows=data.rows.filter(x=>x.foreground!==false&&x.active!==false)
+  const med=(xs,fn)=>median(xs.map(fn))
+  if(data.sites){
+    const v=rows.map(reading).filter(Boolean)
+    return {valid:v.length,qualified:v.filter(x=>x.pass).length,median:med(v.flatMap(x=>x.cpu),x=>x),
+      renderer:med(v.flatMap(x=>x.renderer),x=>x),pages:v,excluded:rows.filter(r=>!reading(r)).map(r=>[r.site,r.skip])}
+  }
+  if(data.rows[0]?.samples)return rows.map(row=>({index:row.index,loaded:row.checks.filter(x=>x.check).length,
+    phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,
+      memory:med(x.points,p=>p.MiB),cpu:x.cpu,renderers:x.points.at(-1).groups.renderer.length}))}))
+  if(!data.flags){
+    return Object.fromEntries(['empty','open','collapse','discard'].map(mode=>{
+      const v=rows.filter(x=>x.mode===mode)
+      const m=k=>med(v,x=>med(x.points.slice(-5),k))
+      return [mode,{valid:v.length,memory:m(x=>x.MiB),renderers:m(x=>x.groups.renderer.length),
+        cpu:med(v,x=>x.cpuRate),frozen:med(v,x=>x.end.frozen),discarded:med(v,x=>x.end.discarded),
+        returned:mode==='empty'?null:med(v,x=>x.returnMs),requests:v.map(x=>x.requests)}]
+    }))
+  }
+  return Object.fromEntries(Object.keys(data.flags).map(arm=>{
+    const v=rows.filter(x=>x.arm===arm)
+    if(!v.length)return [arm,{valid:0}]
+    const r=v[0],m=fn=>med(v,fn)
+    if(r.phases)return [arm,{valid:v.length,MiB:m(x=>x.before.MiB),after:m(x=>x.after.MiB),
+      renderers:m(x=>x.before.groups.renderer.length),firstGap:m(x=>x.phases[0].gap),
+      worstSwitched:m(x=>Math.max(...x.phases.slice(1).map(y=>y.gap))),
+      switchMs:med(v.flatMap(x=>x.phases.slice(1)),y=>y.switchMs)}]
+    if(r.quiet)return [arm,{valid:v.length,rate:m(x=>x.rate),quiet:m(x=>x.quiet.hz),
+      active:m(x=>x.active.hz),back:m(x=>x.back.hz),outside:m(x=>x.outside.hz),unlock:m(x=>x.unlock),
+      guards:v.every(x=>x.check.draft&&x.check.clicked&&x.active.scroll>0&&
+        [x.active,x.back,x.outside].every(s=>s.chars===x.quiet.chars&&s.controls===x.quiet.controls))}]
+    if('mainMs' in r){
+      const metrics=['start','after','settled','heapMiB','settledHeapMiB','mainMs','cpu','withTail','p95','longest']
+      const deltas={}
+      for(const k of ['settled','mainMs','withTail','p95']){
+        const pairs=v.map(x=>{
+          const controls=rows.filter(y=>x.index===y.index&&['base','repeat'].includes(y.arm))
+          assert.equal(controls.length,2)
+          return x[k]-med(controls,y=>y[k])
+        })
+        deltas[k]=[median(pairs),pairs.filter(x=>x<0).length]
+      }
+      return [arm,{valid:v.length,wasm:v.every(x=>x.wasm),...Object.fromEntries(metrics.map(k=>[k,m(x=>x[k])])),deltas}]
+    }
+    return [arm,r]
+  }))
+}
+if(require.main===module)for(const file of process.argv.slice(2)){
+  console.log(file,JSON.stringify(summarize(JSON.parse(fs.readFileSync(file)))))
+}
+module.exports={reading,summarize}

@@ -1,0 +1,92 @@
+{
+  "flags": {
+    "base": [],
+    "idle": [
+      "--feather-lab-idle"
+    ],
+    "protect": [
+      "--feather-lab-protect-visible"
+    ],
+    "size": [
+      "--js-flags=--optimize-for-size"
+    ],
+    "lite": [
+      "--js-flags=--lite-mode"
+    ]
+  },
+  "harness": "dca59b36efb2a30aa2d9f926225282361098a6937a439d2ad90c21b456853b07",
+  "common": "bb2fb69b05cc8d8ae597393a511a478851ee9b70b7e1b01f8867c3eef5fa2bd1",
+  "rows": [
+    {
+      "arm": "base",
+      "wasm": true,
+      "childOpaque": true,
+      "worker": true,
+      "text": true,
+      "storage": true,
+      "route": true,
+      "controls": true,
+      "focused": true,
+      "videoH264": "",
+      "child": true,
+      "renderers": 6
+    },
+    {
+      "arm": "idle",
+      "wasm": true,
+      "childOpaque": true,
+      "worker": true,
+      "text": true,
+      "storage": true,
+      "route": true,
+      "controls": true,
+      "focused": true,
+      "videoH264": "",
+      "child": true,
+      "renderers": 6
+    },
+    {
+      "arm": "protect",
+      "wasm": true,
+      "childOpaque": true,
+      "worker": true,
+      "text": true,
+      "storage": true,
+      "route": true,
+      "controls": true,
+      "focused": true,
+      "videoH264": "",
+      "child": true,
+      "renderers": 6
+    },
+    {
+      "arm": "size",
+      "wasm": true,
+      "childOpaque": true,
+      "worker": true,
+      "text": true,
+      "storage": true,
+      "route": true,
+      "controls": true,
+      "focused": true,
+      "videoH264": "",
+      "child": true,
+      "renderers": 6
+    },
+    {
+      "arm": "lite",
+      "wasm": false,
+      "childOpaque": true,
+      "worker": true,
+      "text": true,
+      "storage": true,
+      "route": true,
+      "controls": true,
+      "focused": true,
+      "videoH264": "",
+      "child": true,
+      "renderers": 6
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113"
+}

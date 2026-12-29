@@ -99,3 +99,17 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
   assert(!result().pass)
   console.log('PASS frame limits require measured site activity')
 }
+
+{
+  const {reading}=require('../bench/fork/report.cjs')
+  const windows=[true,false,true,false].map((saver,i)=>({saver,foreground:true,hz:saver?30:120,
+    rate:[30,82,20,70][i],renderRate:saver?10:30}))
+  assert(reading({windows}).pass)
+  assert.deepEqual(reading({windows}).renderer,[20,20])
+  windows[1].rate=79.9
+  assert(!reading({windows}).pass)
+  windows[0].foreground=false
+  assert.equal(reading({windows}),null)
+  assert.equal(reading({windows:windows.slice(1)}),null)
+  console.log('PASS same-visit pairing, focus exclusions and per-pair thresholds')
+}

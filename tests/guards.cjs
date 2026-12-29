@@ -22,6 +22,7 @@ async function main(){
   assert.equal(await resize(),0)
   await p.waitForTimeout(410)
   assert.equal(await resize(),0)
+  assert.equal(await resize(),0)
   assert(await resize()>0)
   await p.evaluate(()=>FeatherPolicy.stop())
   assert.equal(await p.locator('article[style]').count(),0)

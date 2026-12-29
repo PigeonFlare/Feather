@@ -1,0 +1,112 @@
+{
+  "browser": "161.0.8219.4",
+  "version": "0.5.0",
+  "source": "154daf5415abe17d73103ab5914793bfe661fe439ca97b0706cd24e69131086f",
+  "tabs": 10,
+  "rows": [
+    {
+      "stock": {
+        "footprintMiB": 587.02,
+        "rendererSumMiB": 213.31,
+        "processes": 16,
+        "injected": 0
+      },
+      "off": {
+        "footprintMiB": 578.18,
+        "rendererSumMiB": 215.67,
+        "processes": 16,
+        "injected": 0
+      },
+      "enabled": {
+        "footprintMiB": 586.93,
+        "rendererSumMiB": 221.95,
+        "processes": 16,
+        "injected": 10
+      },
+      "exclude": {
+        "footprintMiB": 583.46,
+        "rendererSumMiB": 216.84,
+        "processes": 16,
+        "injected": 0
+      }
+    },
+    {
+      "off": {
+        "footprintMiB": 578.99,
+        "rendererSumMiB": 213.7,
+        "processes": 16,
+        "injected": 0
+      },
+      "enabled": {
+        "footprintMiB": 585.89,
+        "rendererSumMiB": 220.09,
+        "processes": 16,
+        "injected": 10
+      },
+      "exclude": {
+        "footprintMiB": 577.69,
+        "rendererSumMiB": 214.31,
+        "processes": 16,
+        "injected": 0
+      },
+      "stock": {
+        "footprintMiB": 586.24,
+        "rendererSumMiB": 215.53,
+        "processes": 16,
+        "injected": 0
+      }
+    },
+    {
+      "enabled": {
+        "footprintMiB": 582.82,
+        "rendererSumMiB": 220.01,
+        "processes": 16,
+        "injected": 10
+      },
+      "exclude": {
+        "footprintMiB": 578.25,
+        "rendererSumMiB": 215.33,
+        "processes": 16,
+        "injected": 0
+      },
+      "stock": {
+        "footprintMiB": 585.3,
+        "rendererSumMiB": 213.69,
+        "processes": 16,
+        "injected": 0
+      },
+      "off": {
+        "footprintMiB": 579.21,
+        "rendererSumMiB": 215.83,
+        "processes": 16,
+        "injected": 0
+      }
+    },
+    {
+      "exclude": {
+        "footprintMiB": 578.63,
+        "rendererSumMiB": 214.34,
+        "processes": 16,
+        "injected": 0
+      },
+      "stock": {
+        "footprintMiB": 587.02,
+        "rendererSumMiB": 213.95,
+        "processes": 16,
+        "injected": 0
+      },
+      "off": {
+        "footprintMiB": 577.25,
+        "rendererSumMiB": 213.7,
+        "processes": 16,
+        "injected": 0
+      },
+      "enabled": {
+        "footprintMiB": 584.75,
+        "rendererSumMiB": 220.73,
+        "processes": 16,
+        "injected": 10
+      }
+    }
+  ]
+}

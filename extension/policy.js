@@ -1,7 +1,7 @@
 // Do not pay the full containment scan on a quiet article. A few repeated
 // changes in the reading column's width justify checking its distant blocks.
 (() => {
-  if (globalThis.FeatherPolicy) return
+  if (globalThis.FeatherSkip || globalThis.FeatherPolicy) return
   let token, watch, reason='off', handed=false, profile=''
   let accelerated=false
   const engine=globalThis.FeatherEngine
@@ -106,7 +106,7 @@
         if(!moved || document.hidden)return
         changes=now-lastAt<=350 ? changes+1 : 1
         lastAt=now
-        if(changes>=(accelerated?1:2)){
+        if(changes>=(accelerated?1:3)){
           disconnect()
           handed=true
           engine.start({render:true})

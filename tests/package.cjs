@@ -3,10 +3,11 @@ const ext=path.resolve(__dirname,'../extension')
 const read=file=>fs.readFileSync(path.join(ext,file),'utf8')
 const m=JSON.parse(read('manifest.json'))
 assert.deepEqual(m.permissions.sort(),['activeTab','scripting','storage'])
+assert.deepEqual(m.optional_permissions,["declarativeNetRequestWithHostAccess"])
 assert.deepEqual(m.optional_host_permissions.sort(),['http://*/*','https://*/*'])
-for(const field of ['host_permissions','content_scripts','externally_connectable','web_accessible_resources'])
+for(const field of ['background','host_permissions','content_scripts','externally_connectable','web_accessible_resources'])
   assert(!m[field],field)
-const required=[m.action.default_popup,m.options_ui.page,m.background.service_worker,...Object.values(m.icons)]
+const required=[m.action.default_popup,m.options_ui.page,...Object.values(m.icons)]
 for(const file of fs.readdirSync(ext,{recursive:true})){
   assert(!fs.lstatSync(path.join(ext,file)).isSymbolicLink())
   if(file.endsWith('.html'))for(const [,link] of read(file).matchAll(/(?:href|src)="([^"]+)"/g))required.push(link)

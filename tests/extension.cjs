@@ -10,23 +10,17 @@ async function launch(dir) {
   return chromium.launchPersistentContext('',{channel:'chromium',headless:true,
     args:['--disable-extensions-except='+dir,'--load-extension='+dir]})
 }
-async function workerFor(c){
-  const w=c.serviceWorkers()[0] || await c.waitForEvent('serviceworker',{timeout:6000})
-  assert.equal(w.url(),expected+'worker.js')
-  return w
-}
 async function main(){
   const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'feather-check-'))
   let c,server
   try {
     c=await launch(source)
-    const w=await workerFor(c)
     const page=c.pages()[0]
     page.setDefaultTimeout(5000)
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     await page.goto(expected+'settings.html')
-    assert.deepEqual(await w.evaluate(async()=>(await chrome.permissions.getAll()).origins),[])
+    assert.deepEqual(await page.evaluate(async()=>(await chrome.permissions.getAll()).origins),[])
     await page.waitForSelector('#recording')
     const addon='ab'.repeat(16)
     const upload=async input=>page.locator('#recording').setInputFiles({
@@ -64,7 +58,6 @@ async function main(){
     manifest.host_permissions=['http://127.0.0.1/*']
     fs.writeFileSync(temp+'/manifest.json', JSON.stringify(manifest))
     c=await launch(temp)
-    const worker=await workerFor(c)
     server=await startServer(c)
     const controller=c.pages()[0]
     await controller.goto(expected+'settings.html')
@@ -89,12 +82,12 @@ async function main(){
 
     // Inspect an actual browser-action popup via another view of the same extension.
     const popup=async fn=>controller.evaluate(fn)
-    await worker.evaluate(()=>chrome.action.openPopup())
+    await controller.evaluate(()=>chrome.action.openPopup())
     await controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('toggle')?.matches(':enabled'),null,{timeout:4000})
     const read=()=>popup(()=>chrome.extension.getViews({type:'popup'})[0]?.document.body.innerText)
     const click=id=>controller.evaluate(id=>chrome.extension.getViews({type:'popup'})[0].document.getElementById(id).click(),id)
     const ready=()=>controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('pause')?.matches(':enabled'),null,{timeout:5000})
-    const state=async()=>worker.evaluate(()=>chrome.storage.local.get('config'))
+    const state=async()=>controller.evaluate(()=>chrome.storage.local.get('config'))
     assert.match(await read(),/127.0.0.1/)
     await click('toggle')
     await ready()
@@ -102,7 +95,7 @@ async function main(){
     let config=(await state()).config
     if(!config?.sites?.[sc])throw Error('Popup failed to enable. '+await read())
     if(!config.sites[sc].render){await click('render');await ready()}
-    const scripts=async()=>worker.evaluate(()=>chrome.scripting.getRegisteredContentScripts())
+    const scripts=async()=>controller.evaluate(()=>chrome.scripting.getRegisteredContentScripts())
     assert(!(await scripts())[0].js.includes('motion.js'))
     await click('motion')
     await ready()

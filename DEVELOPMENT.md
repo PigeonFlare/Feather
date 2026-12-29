@@ -5,8 +5,10 @@ The extension has one job. Reduce avoidable work in active tabs while retaining 
 ## What survived the experiments
 
 1. Chrome matches the approved sites. The extension registers its scripts once per group and does not need a permanent connection or a per-navigation worker. Only sites with the animation switch enabled receive motion code at navigation. The current tab also gets the script when the user enables it. Reload other open documents to pick up a newly added module.
-2. The document engine owns reversible changes. Rendering, delayed loading and decorative animation control remain independent. The default two-change threshold protects single changes. Boost remains available. The observer also tracks the first article inside the layout container. A batch counts once.
+2. The document engine owns reversible changes. Rendering, delayed loading and decorative animation control remain independent. Balanced now waits for three quick changes to protect pairs that end immediately. Boost remains available. The observer also tracks the first article inside the layout container. A batch counts once.
 3. A local file worker replaces the native CPU profile reader. It handles independent trace chunks by profile and process ID. No browsing history or profile file is saved. The desktop monitor and installers were removed from this branch. The [0.3 application](https://github.com/PigeonFlare/Feather/tree/1a95a5c2886a4cdb7f7c564641a9febd2e033338) remains recoverable.
+
+4. Extension views serialize configuration changes with Web Locks and repair registrations when opened. Chrome handles navigation. Site permissions stay optional. No ad filter is installed until the user opts in. The toolbar, site removal and Settings can clear matching rules. See [activation and permission details](docs/engine.md).
 
 ## Competitor lessons
 
@@ -14,9 +16,9 @@ Store counts are approximate snapshots. Popularity motivated investigation and c
 
 | Product | Lesson and action |
 |---|---|
-| [uBlock Origin Lite](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) · 19M users | Let the browser match rules and keep background code dormant. Feather registers the animation module only where enabled. We tested coexistence with the real blocker on an ad-free article. |
+| [uBlock Origin Lite](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) · 19M users | Let the browser match rules and keep background code dormant. Feather uses its own optional tab-scoped Chrome session rules for two ad loaders. Compare the [separate blocker arms](PERFORMANCE.md#filtering) on local stubs. The extension has no background service worker. |
 | [OneTab](https://chromewebstore.google.com/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall) · 2M | Make scope and recovery obvious. Feather can pause a page, forget a site or pause everywhere. Its tests retain open documents and drafts. Closing tabs would change the workload. |
-| [Auto Tab Discard](https://chromewebstore.google.com/detail/auto-tab-discard/jhnleheckmknfcgijgkadoemagpecfol) · 100K | Protect user activity and provide exceptions. Editing and playing media trigger rollback. Returning to a tab cancels a pending laboratory collection. Feather never discards a tab. |
+| [Auto Tab Discard](https://chromewebstore.google.com/detail/auto-tab-discard/jhnleheckmknfcgijgkadoemagpecfol) · 100K | Protect user activity and provide exceptions. An explicit section exclusion prevents future injection. Editing and playing media trigger DOM rollback. Returning to a tab cancels a pending laboratory collection. Feather never discards a tab. |
 | [enhanced-h264ify](https://chromewebstore.google.com/detail/enhanced-h264ify/omkfmpieigblcllmkgbflkikinpkodlk) · 200K | Measure the actual device. A local H.264, VP9 and AV1 comparison offered no reason to force H.264 globally. |
 | [ChatGPT Performance Long Chats](https://chromewebstore.google.com/detail/chatgpt-performance-long/mbnpogfcgjbhfbpelaidnnaodkhoehjd) | Its listing reports it retired its own optimization when the site changed. Respect page-owned containment and lazy loading. Avoid removing messages or patching app state. |
 

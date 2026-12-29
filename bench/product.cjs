@@ -14,16 +14,19 @@ const site='http://127.0.0.1', id='chrome-extension://alkjknbhelnfomokompjbddfhb
 const viewport={width:1280,height:800}
 const files={candidate:path.resolve(__dirname,'../extension')}
 if(process.argv[3]) files.release=path.resolve(process.argv[3])
-const modes=['stock',...(files.release?['release']:[]),'candidate','boost']
+const isolated=process.env.FEATHER_ISOLATE==='1'
+const domains=require('./domains.cjs')
+const modes=['stock',...(files.release?['release']:[]),'candidate',...(isolated?[]:['boost'])]
 const mac=process.platform==='darwin'
 function digest(dir){
   return hash(fs.readdirSync(dir).filter(x=>x.endsWith('.js')||x==='manifest.json').sort().map(f=>f+':'+hash(fs.readFileSync(path.join(dir,f)))).join('\n'))
 }
-const fixtures=['read','resize','gallery','loaded','motion','forms','late','column','heading','loops']
+const fixtures=['read','resize','gallery','loaded','motion','forms','late','column','heading','loops',...(isolated?domains.names:[])]
 const items=process.env.FEATHER_CASES?.split(',')||fixtures
 assert(items.length>0 && items.every(x=>fixtures.includes(x)))
 
 function layout(name){
+  if(domains.names.includes(name))return domains.domain(name,fixture)
   if(name==='gallery'||name==='loaded')return fixture(name==='gallery'?'delayed':'static')
   if(name==='column')return fixture('reader').replace('body.wide main{width:1020px}', 'main{width:1020px}article{width:860px}body.wide article{width:960px}')
   if(name==='heading')return layout('late').replace('<main></main>','<main><h1>Photos</h1></main>')
@@ -70,7 +73,10 @@ async function footprint(session){
   const raw=execFileSync(root+'/footprint',Array.from(new Set(ids)).map(String),{encoding:'utf8'})
   const [bytes,count]=raw.trim().split(' ').map(Number)
   assert(count>=2)
-  return {footprintMiB:+(bytes/1048576).toFixed(2),processes:count}
+  const renderers=processInfo.filter(p=>p.type==='renderer').map(p=>String(p.id))
+  const rendererBytes=Number(execFileSync(root+'/footprint',renderers,{encoding:'utf8'}).split(' ')[0])
+  assert(rendererBytes>0)
+  return {rendererSumMiB:+(rendererBytes/1048576).toFixed(2),footprintMiB:+(bytes/1048576).toFixed(2),processes:count}
 }
 async function setup(mode,base){
   const dir=fs.mkdtempSync(root+'/run-'), ext=dir+'/addon', profile=dir+'/chrome'
@@ -82,25 +88,31 @@ async function setup(mode,base){
     fs.writeFileSync(ext+'/manifest.json',JSON.stringify(manifest))
     args.push('--disable-extensions-except='+ext,'--load-extension='+ext)
   }
-  const c=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,viewport,args})
+  const c=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,viewport,args,ignoreDefaultArgs:isolated?['--disable-extensions']:[]})
   try{
     const first=c.pages()[0]
     if(mode!=='stock'){
-      const worker=c.serviceWorkers()[0]||await c.waitForEvent('serviceworker',{timeout:5000})
-      assert.equal(worker.url(),id+'worker.js')
+      if(JSON.parse(fs.readFileSync(ext+'/manifest.json')).background){
+        const worker=c.serviceWorkers()[0]||await c.waitForEvent('serviceworker',{timeout:5000})
+        assert.equal(worker.url(),id+'worker.js')
+      }
       await first.goto(id+'settings.html')
       if(mode==='boost')await first.evaluate(()=>chrome.storage.local.set({independentBoost:true}))
       await first.evaluate(site=>Feather.change('set',{site,render:true,lazy:true,motion:true}),site)
     }
-    await first.goto(base+'/forms')
+    if(isolated){
+      const clean=await c.newPage()
+      await first.close()
+      await clean.bringToFront()
+    }else await first.goto(base+'/forms')
     // Playwright persistent contexts still expose their Browser in current Chromium.
     const bs=await c.browser().newBrowserCDPSession()
-    if(process.env.FEATHER_SETTLE)await first.waitForTimeout(Number(process.env.FEATHER_SETTLE))
-    return {c,first,bs,base,dir,mode}
+    if(process.env.FEATHER_SETTLE)await c.pages()[0].waitForTimeout(Number(process.env.FEATHER_SETTLE))
+    return {c,first:c.pages()[0],bs,base,dir,mode}
   }catch(e){await c.close();throw e}
 }
 async function sample(env,name){
-  const p=await env.c.newPage(),errors=[],images=new Set()
+  const p=isolated?env.first:await env.c.newPage(),errors=[],images=new Set()
   p.on('pageerror',e=>errors.push(e.message))
   p.on('request',r=>{if(r.url().includes('/photo/'))images.add(r.url())})
   p.setDefaultTimeout(6500)
@@ -112,7 +124,7 @@ async function sample(env,name){
     await afterPaint(p)
     await p.waitForTimeout(120)
     const begin=await counters(cd)
-    const metrics=await p.evaluate(async name=>{
+    const metrics=domains.names.includes(name)?await p.evaluate(domains.exercise,name):await p.evaluate(async name=>{
       if(document.hidden||!document.hasFocus())throw Error('not foreground')
       if(name==='late'||name==='heading'){
         const main=document.querySelector('main')
@@ -164,6 +176,8 @@ async function sample(env,name){
     if(env.mode!=='stock'&&name==='gallery')assert(state.lazy>0)
     if(['boost','candidate'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
     if(['boost','candidate'].includes(env.mode)&&name==='column')assert(state.blocks>0)
+    if(domains.names.includes(name)&&name!=='burst'&&name!=='triple'&&name!=='native'&&(name!=='pair'||env.mode!=='release'))
+      assert.equal(state.blocks+state.lazy+state.paused,0,name)
     const requested=images.size
     if(name==='gallery'||name==='loaded'||name==='late'||name==='heading'){
       await p.evaluate(()=>document.images[55].scrollIntoView())
@@ -196,19 +210,19 @@ async function main(){
     if(mac)execFileSync('clang',['-O2',__dirname+'/footprint.c','-o',root+'/footprint'])
     const service=await serve();server=service.server
     const rows=[], summary={}
-    const data={source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
+    const data={isolated,source:Object.fromEntries(Object.entries(files).map(([k,d])=>[k,digest(d)])),settleMs:Number(process.env.FEATHER_SETTLE||0),repeats,platform:process.platform,arch:process.arch,browser:undefined,modes,rows,summary}
     for(let r=0;r<repeats;r++){
       const row={}
       rows.push(row)
       const order=[...modes.slice(r%modes.length),...modes.slice(0,r%modes.length)]
-      for(const mode of order){
+      for(const group of isolated?items.map(n=>[n]):[items])for(const mode of order){
         const env=await setup(mode,service.base)
         try{
           data.browser=env.c.browser().version()
-          const trial=row[mode]={}
-          for(const name of items)trial[name]=await sample(env,name)
+          const trial=row[mode]??={}
+          for(const name of group)trial[name]=await sample(env,name)
         }finally{await env.c.close();fs.rmSync(env.dir,{recursive:true,force:true})}
-        console.error('round',r+1,mode,'passed')
+        console.error('round',r+1,mode,group.join(','),'passed')
       }
       for(const m of modes)for(const n of items)assert.equal(row.stock[n].pixels,row[m][n].pixels,n+' pixels differ in '+m)
     }

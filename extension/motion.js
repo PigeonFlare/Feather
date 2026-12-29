@@ -1,7 +1,7 @@
 // An independent, explicit option. Only infinitely looping CSS paint animations
 // on empty aria-hidden decorations can qualify. Never touch a site's timers.
 (() => {
-  if (globalThis.FeatherMotion) return
+  if (globalThis.FeatherSkip || globalThis.FeatherMotion) return
   // A detached offscreen decoration may never intersect again. Never retain its
   // subtree through a strong target or animation reference.
   const records=new WeakMap(), held=new Set()

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Feather • Current page</title><link rel="stylesheet" href="style.css">
-<script src="common.js" defer></script><script src="popup.js" defer></script></head>
+<script src="common.js" defer></script><script defer src="filter.js"></script><script defer src="control.js"></script><script defer src="popup.js"></script></head>
 <body class="popup">
 <header><div class="brand"><img width="29" height="29" src="icons/48.png" alt="">Feather</div><button id="manage" class="link">Settings ↗</button></header>
 <main>
@@ -19,6 +19,11 @@
 <label><span><b>Load media later</b><small>Ask Chrome to defer eligible images and embeds.</small></span><input type="checkbox" role="switch" id="lazy" checked></label>
 <label><span><b>Pause distant decorations</b><small>Experimental · pauses some CSS loops out of view.</small></span><input type="checkbox" role="switch" id="motion"></label>
 </div>
-<p id="error" role="alert" hidden></p>
+<button class="link" hidden disabled id="skip"></button>
+<div id="filterBox"  hidden>
+<button id="filter" class="link" disabled>Block ad loaders in this tab</button>
+<small id="filterNote"></small>
+</div>
+<p id="error"  role="alert" hidden></p>
 <footer><div id="snapshot">Local only</div><button id="pause" class="link" disabled>Pause all</button></footer>
 </main></body></html>

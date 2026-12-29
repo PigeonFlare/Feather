@@ -1,4 +1,5 @@
 (() => {
+  if(globalThis.FeatherSkip)return
   if (globalThis.FeatherPage) { globalThis.FeatherPage.refresh(); return }
   const site=Feather.siteOf(location.href)
   if(!site || top!==self)return
@@ -34,12 +35,12 @@
   async function refresh(){
     const seq=++version
     try {
-      const {config,independentBoost}=await chrome.storage.local.get(
-        ['config','independentBoost'])
+      const {config,independentBoost,desktopEnabled,desktopPolicy}=await chrome.storage.local.get(
+        ['config','independentBoost','desktopEnabled','desktopPolicy'])
       if(seq!==version)return
       const opts=config?.sites?.[site]
       if(!opts)hold=null
-      if(!opts||hidden||config.paused||hold)return stop()
+      if(!opts||opts.skip?.includes(Feather.section(location.href))||hidden||config.paused||(desktopEnabled&&desktopPolicy==='paused')||hold)return stop()
       if(sensitive())return protect('protected')
       listen()
       FeatherPolicy.setBoost(independentBoost===true)

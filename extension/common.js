@@ -10,10 +10,8 @@ globalThis.Feather = (() => {
     } catch { return null }
   }
   const get = async () => (await chrome.storage.local.get('config')).config || { paused:false, sites:{} }
-  async function change(command, params = {}) {
-    const result = await chrome.runtime.sendMessage({command,...params})
-    if (!result?.ok) throw new Error(result?.message || 'Could not save the change.')
-    return result
-  }
-  return {siteOf, get, change, pattern: site => site + '/*'}
+  // Only a user-selected top-level name can be an exception. Never keep queries,
+  // fragments or nested paths, and reject pattern metacharacters.
+  const section=url=>new URL(url).pathname.match(/^\/[a-zA-Z][a-zA-Z_-]{0,39}(?=\/|$)/)?.[0]
+  return {siteOf, section, get, pattern: site => site + '/*'}
 })()

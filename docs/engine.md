@@ -2,9 +2,15 @@
 
 Feather gives Chrome two independent hints on a page the user has enabled. The default at the engine boundary is no changes. The extension controls when a page is eligible and which options to pass.
 
+## How a document qualifies
+
+Chrome matches persistent registrations for enabled scheme/host pairs at document end. Section exclusions become Chrome exclude patterns for the exact path, query variants and descendants. An excluded path should create no Feather script context. Page-side configuration also checks exclusions to handle already open documents. Changes to a URL within one running app can behave differently from a new document.
+
+`gate.js` declines unsupported documents, application roles, editors and open dialogs. Other pages must have signs of a gallery, possible decoration or article/section with multiple sibling paragraphs. A quiet or unsupported page on an enabled host still incurs the isolated-world cost. An early exit means no Feather observers, storage read or DOM changes. A late-initializing app may miss an optimization. The popup and Settings reconcile Chrome registrations with stored choices under an origin-scoped Web Lock. Reinstalling an unpacked extension can clear registrations. Opening a view repairs them without a permanent service worker.
+
 ## Default activation policy
 
-`page.js` uses this host’s options from the local configuration before calling `policy.js`. The two main switches enable *eligibility*. The policy keeps the more expensive engine idle on ordinary text pages. A single ResizeObserver watches the main column (falling back to the body) and the first article or section. In Balanced mode, after two visible width changes of at least two CSS pixels within 350 ms, it disconnects and asks the engine to evaluate rendering. Boost reacts after one such change instead. This focuses on a column changing width inside a fixed window. Resizing the whole window disarms the policy. No scroll handler or timer is needed for the width check. The observer stops after 64 callbacks even on noisy pages.
+`page.js` uses this host’s options from the local configuration before calling `policy.js`. The two main switches enable *eligibility*. The policy keeps the more expensive engine idle on ordinary text pages. A single ResizeObserver watches the main column (falling back to the body) and the first article or section. In Balanced mode, after three visible width changes of at least two CSS pixels within 350 ms, it disconnects and asks the engine to evaluate rendering. Boost reacts after one such change instead. This focuses on a column changing width inside a fixed window. Resizing the whole window disarms the policy. No scroll handler or timer is needed for the width check. The observer stops after 64 callbacks even on noisy pages.
 
 Media gets first consideration at document readiness or at user activation. A precheck looks for pending slots among the first 512 images and sandboxed frames. If the subsequent engine scan adds loading hints, it keeps those hints for the page instead of switching to layout optimization and restarting the downloads. Otherwise the layout observer may arm. Status `observing` means the page has not been restyled. The local Settings experiment exercises the raw rendering engine on purpose. See [paired measurements](../PERFORMANCE.md) for the adaptive policy.
 
@@ -16,7 +22,7 @@ The third, experimental switch in `motion.js` is independent. It scans at most 5
 
 Rendering is most useful on a long text page that repeatedly changes its layout while the reader stays near the top. Chrome can skip work in distant article bodies by using `content-visibility: auto`. Scrolling through a static article may take more CPU because Feather checks the page up front and Chrome has to render skipped sections as they approach. JavaScript, timers, media and the DOM remain in place. This feature does not promise to release heap memory.
 
-Lazy loading asks Chrome to defer distant, explicitly sized media using `loading="lazy"`. It can help if a page reserves slots and then assigns image sources. Requests started by the parser, preload scanner or site scripts can already be in flight. Feather neither cancels them nor intercepts network traffic. Native thresholds vary. Removing the hint can start a request, and native deferral can change the timing of load events. The option is independent so you can leave it off on sites that depend on those events.
+Lazy loading asks Chrome to defer distant, explicitly sized media using `loading="lazy"`. It can help if a page reserves slots and then assigns image sources. Requests started by the parser, preload scanner or site scripts can already be in flight. Media hints never cancel or intercept requests. Native thresholds vary. Removing the hint can start a request, and native deferral can change the timing of load events. The option is independent so you can leave it off on sites that depend on those events.
 
 ## Eligibility and limits
 
@@ -54,4 +60,8 @@ A top-frame listener on approved documents backs out of rendering hints, lazy hi
 
 A manual or automatic pause belongs to that document in the isolated world. Changing the global mode will not clear it. Reloading creates a new document. Removing a site or pausing globally still disables work. Rollback can start an image request when the lazy hint is removed. It cannot undo network activity, animation events or work that already ran. The site and global controls remain available.
 
-The independent Boost switch is local to the Chrome profile, off by default. No new privileged extension permission is used.
+The independent Boost switch is local to the Chrome profile, off by default. It needs no extra permission.
+
+## Optional filter
+
+The popup requests `declarativeNetRequestWithHostAccess` and two explicit HTTPS host grants on demand. [Chrome session rules](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) combine a tab ID, top-level domain, initiator domain, third-party constraint, script type, GET method and case-sensitive anchored URL. Query parameters are allowed. Both domain fields include subdomains and do not select a scheme or port. The topDomains capability is required. The rule match does not require the document controller. An inactive rule for a closed tab may remain until restart or clearing. The extension never listens for requests. Blocking can affect page behavior. Stop and reload to restore. A page activity hold applies to DOM changes only.

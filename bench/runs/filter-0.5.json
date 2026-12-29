@@ -1,0 +1,128 @@
+{
+  "browser": "161.0.8219.4",
+  "rival": "2026.1228.1533",
+  "version": "0.5.0",
+  "source": "0a1a25ea3635f823684a035d54e156153e77f559ef0419b662b8c83c3c5b7885",
+  "rows": [
+    {
+      "stock": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.356727600097656,
+        "threadMs": 34.039,
+        "footprintMiB": 424.0716552734375
+      },
+      "off": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.62491226196289,
+        "threadMs": 37.933,
+        "footprintMiB": 429.7594299316406
+      },
+      "on": {
+        "loaders": 0,
+        "similarScript": true,
+        "heapMiB": 2.9308319091796875,
+        "threadMs": 19.003,
+        "footprintMiB": 408.91563415527344
+      },
+      "ubol": {
+        "loaders": 0,
+        "similarScript": false,
+        "heapMiB": 2.6982040405273438,
+        "threadMs": 20.503,
+        "footprintMiB": 495.589111328125
+      }
+    },
+    {
+      "off": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.62588119506836,
+        "threadMs": 35.996,
+        "footprintMiB": 430.64996337890625
+      },
+      "on": {
+        "loaders": 0,
+        "similarScript": true,
+        "heapMiB": 2.9308128356933594,
+        "threadMs": 19.399,
+        "footprintMiB": 411.2907028198242
+      },
+      "ubol": {
+        "loaders": 0,
+        "similarScript": false,
+        "heapMiB": 2.6982040405273438,
+        "threadMs": 22.802,
+        "footprintMiB": 494.43263244628906
+      },
+      "stock": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.356624603271484,
+        "threadMs": 34.85,
+        "footprintMiB": 422.9310760498047
+      }
+    },
+    {
+      "on": {
+        "loaders": 0,
+        "similarScript": true,
+        "heapMiB": 2.9308319091796875,
+        "threadMs": 18.791999999999998,
+        "footprintMiB": 409.49371337890625
+      },
+      "ubol": {
+        "loaders": 0,
+        "similarScript": false,
+        "heapMiB": 2.6981277465820312,
+        "threadMs": 18.374000000000002,
+        "footprintMiB": 461.7607116699219
+      },
+      "stock": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.356983184814453,
+        "threadMs": 34.996,
+        "footprintMiB": 423.2747573852539
+      },
+      "off": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.624614715576172,
+        "threadMs": 38.288000000000004,
+        "footprintMiB": 431.63440704345703
+      }
+    },
+    {
+      "ubol": {
+        "loaders": 0,
+        "similarScript": false,
+        "heapMiB": 2.6982040405273438,
+        "threadMs": 21.193,
+        "footprintMiB": 496.13578033447266
+      },
+      "stock": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.356555938720703,
+        "threadMs": 35.038,
+        "footprintMiB": 425.61873626708984
+      },
+      "off": {
+        "loaders": 2,
+        "similarScript": true,
+        "heapMiB": 16.626399993896484,
+        "threadMs": 37.573,
+        "footprintMiB": 430.7750549316406
+      },
+      "on": {
+        "loaders": 0,
+        "similarScript": true,
+        "heapMiB": 2.9308128356933594,
+        "threadMs": 19.156,
+        "footprintMiB": 408.50926971435547
+      }
+    }
+  ]
+}

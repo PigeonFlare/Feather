@@ -12,9 +12,11 @@ const reasons = {
   error:'The page could not be assessed safely. Changes were reversed.',
   off:'Optimizations are stopped for this document. Reload to try again.'
 }
-let site, tabId, enabled, paused, grantedBefore = false, busy = true
+let site, section, tabId, enabled, paused, grantedBefore = false, busy = true
 function lock(value){
   busy=value
+  el('skip').disabled=value
+  el('filter').disabled=value
   el('pause').disabled=value
   el('pagePause').disabled=value
   el('toggle').disabled=value || !site || paused
@@ -45,7 +47,7 @@ async function update(){
     el('pagePause').textContent=held?'Resume page':'Pause page'
     el('pagePause').dataset.held=String(held)
     title='Ready'
-    note='Reload to apply your settings to this page.'
+    note='Chrome is handling this page. Reload after changing site access.'
     if(st?.reason==='active'||st?.motion){
       const count=st.rendered+st.lazy+(st.motion||0)
       title=count ? 'Active':'No changes'
@@ -59,6 +61,21 @@ async function update(){
       note=st.reason==='observing'&&independentBoost?'Boost is ready for the next change in reading width.':reasons[st.reason]
     }
   }
+  const skipped=opts?.skip?.includes(section)
+  el('skip').hidden=!enabled || !section || paused
+  el('skip').textContent=(skipped?'Restore Feather on ':'Always skip ')+section
+  el('skip').dataset.skip=String(!skipped)
+  if(skipped&&!paused){
+    title='Skipped'
+    note='Chrome handles this section and its subpages. Reload after restoring.'
+    el('pagePause').hidden=true
+    el('counts').hidden=true
+  }
+  const filtering=await FeatherFilter.active(tabId)
+  el('filterBox').hidden=!filtering && (!site || !enabled || paused || FeatherFilter.overlaps(config,site) || title==='Paused' || Number(navigator.userAgent.match(/Chrome\/(\d+)/)?.[1]||0)<145)
+  el('filter').textContent=filtering?'Stop blocking in this tab':'Block ad loaders in this tab'
+  el('filter').dataset.active=String(filtering)
+  el('filterNote').textContent=filtering?'On for this tab’s selected domain and subdomains until restart. Reload to apply or restore.':'Optional · blocks two Google ad scripts on this domain and subdomains. Requires access to their hosts. Can break sites. Reload to apply.'
   el('reason').textContent=note
   el('state').textContent=title
   lock(false)
@@ -87,16 +104,29 @@ for(const k of ['render','lazy','motion']) el(k).onchange=()=>{
   if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked && !el('motion').checked) ?
     Feather.change('remove',{site}) : save())
 }
+el('skip').onclick=()=>commit(async()=>{
+  const value=el('skip').dataset.skip==='true'
+  if(value && !confirm('Save '+section+' locally and skip this section on '+site+'? This also clears overlapping ad filters.'))return
+  await Feather.change('skip',{site,tabId,section,value})
+})
+el('filter').onclick=()=>commit(async()=>{
+  if(el('filter').dataset.active==='true')return Feather.filter('clear',{tabId})
+  if(!await chrome.permissions.request(FeatherFilter.access))throw Error('No filter added.')
+  await Feather.filter('enable',site,tabId)
+})
 el('pagePause').onclick=()=>commit(async()=>{
   const value=el('pagePause').dataset.held!=='true'
+  if(value)await Feather.filter('clear',{tabId})
   const changed=await chrome.tabs.sendMessage(tabId,{command:'pagePause',site,value},{frameId:0})
   if(!changed)throw new Error('Finish editing or playback and exit fullscreen before resuming.')
 })
 el('pause').onclick=()=>commit(()=>Feather.change('pause',{value:!paused}))
 el('manage').onclick=()=>chrome.runtime.openOptionsPage()
 async function init(){
+  await Feather.ready
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true})
   site=Feather.siteOf(tab?.url)
+  section=site && Feather.section(tab.url)
   tabId=tab?.id
   await update()
 }

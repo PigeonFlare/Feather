@@ -16,7 +16,7 @@ async function run(){
     const cd=await p.context().newCDPSession(p)
     await cd.send('Performance.enable')
     await p.route('**/*',r=>r.fulfill({contentType:'text/html',body:fixture('reader')}))
-    for(const changes of [1,2,4,16]){
+    for(const changes of [1,2,3,4,5,16]){
       const groups=table[changes]={}
       for(let round=0;round<reps;round++)for(let i=0;i<cases.length;i++){
         const threshold=cases[(round+i)%cases.length]

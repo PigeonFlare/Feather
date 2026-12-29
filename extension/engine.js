@@ -1,7 +1,7 @@
 // Feather runs in the extension's isolated world, in the top frame only.
 (() => {
   'use strict';
-  if (globalThis.FeatherEngine) return;
+  if (globalThis.FeatherSkip || globalThis.FeatherEngine) return;
 
   const MAX_BLOCKS = 160, MAX_MEDIA = 128, MAX_NODES = 12000;
   const SENSITIVE = [

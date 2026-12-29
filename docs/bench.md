@@ -2,7 +2,22 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
-## Product comparison
+## Fresh browser comparison for 0.5
+
+```sh
+mkdir -p build
+FEATHER_ISOLATE=1 node bench/product.cjs 4 > build/product.json
+node bench/report.cjs build/product.json
+node bench/tabs.cjs 4 > build/tabs.json
+node bench/filter.cjs 4 /path/to/verified/unpacked/uBOL > build/filter.json
+node bench/tune.cjs 5 > build/thresholds.json
+```
+
+The first command runs 27 cases on stock and Balanced. Pass an unpacked 0.4 extension as a second argument for a third arm. Every cell starts a new Chrome profile, closes the initial tab after setup and measures one fresh foreground page. The order rotates each round. The same loopback host is enabled with all three DOM options for all Feather cases to expose costs even on nonspecialized pages. The separate filter stays off. There is no preload of an earlier gallery. The browser and renderer sums include any spare processes. ThreadTime includes startup of that renderer. JS heap includes page data and test code. The driver samples memory before the full-gallery scroll and decode checks. On other platforms the product run omits macOS process counters. Range and paired results matter more than tiny median differences. Synthetic cases cannot cover arbitrary sites.
+
+The tabs test requires macOS and counts isolated script contexts by extension origin in ten application tabs. Verify both the untouched drafts and the no-injection cases. The filter test uses Playwright stubs with external DNS disabled. It pregrants the listed permissions only in a temporary test copy. Two loaders create 200,000 records each. An unrelated same-host script with a similar path and a first-party button test scope. There is no actual ad code or remote traffic. Omit the optional uBOL directory to run without a competitor. The benchmark verifies behavior after site changes, pause, manual clearing and a second tab. Timing covers a fresh load and button action. The competitor may still have its service worker running.
+
+## Historical shared-profile comparison
 
 ```sh
 bash bench/compare.sh build/runs 4 bench/runs/product-0.4.json

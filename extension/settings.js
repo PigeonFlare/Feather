@@ -12,6 +12,7 @@ async function request(cmd,data){
   await draw()
 }
 async function draw(){
+  await Feather.ready
   const {sites,paused}=await Feather.get(), keys=Object.keys(sites).sort()
   $('summary').textContent=(paused?'Paused on ':'Enabled on ')+keys.length+(keys.length===1?' site':' sites')
   $('guide').textContent=paused?'All changes are paused. Resume and reload pages opened while paused.':
@@ -24,6 +25,7 @@ async function draw(){
     const p=sites[site], row=node('div'), title=node('div')
     row.className='row'
     title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':'',p.motion?'Decorations':''].filter(Boolean).join(' · ')))
+    if(p.skip?.length)title.append(node('small','Skipped sections · '+p.skip.join(', ')))
     const btn=node('button','Remove')
     btn.className='secondary'
     btn.setAttribute('aria-label','Remove '+site)
@@ -51,6 +53,12 @@ draw()
 profile()
 
 // Process the selected file in a short-lived worker, away from the settings UI.
+$('revoke').onclick=async()=>{
+  try{
+    await Feather.filter('revoke')
+    $('filterStatus').textContent='Filters cleared. Reload affected pages to restore scripts.'
+  }catch(e){$('filterStatus').textContent=e.message}
+}
 let reader
 function resetProfile(){
   reader?.terminate()

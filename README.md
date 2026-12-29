@@ -1,6 +1,6 @@
 # Feather
 
-A small, open-source Chrome extension that reduces repeated layout work on selected pages. Feather runs on sites you approve and uses Chrome's own rendering and loading features. No desktop app, account, remote rules or telemetry.
+Feather is an open-source Chrome extension for long articles, delayed galleries and costly offscreen animations. It also offers a narrow, optional filter for ad scripts. Feather runs on sites you approve and uses Chrome's own rendering and loading features. No desktop app, account, remote rules or telemetry.
 
 [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md)
 
@@ -10,17 +10,28 @@ A small, open-source Chrome extension that reduces repeated layout work on selec
 2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
 3. Pin Feather, visit an ordinary reading page and choose **Enable on this site**. Chrome may ask for permission for this exact scheme and host across all ports. Reload once for early media hints. Other sites remain off.
 
-This is an unpacked preview. No Chrome Web Store approval is implied. For an existing unpacked installation, update the files in the same extension folder and click **Reload** on its card. Reload open pages after an update. If upgrading from the Mac installer, see [retiring the helper](#retiring-the-helper) first.
+This is an unpacked preview. No Chrome Web Store approval is implied. For an existing unpacked installation, update the files in the same extension folder and click **Reload** on its card. Open the toolbar or Settings once after reinstalling or reloading the extension so it can restore any missing Chrome registrations. Then reload open pages. If upgrading from the Mac installer, see [retiring the helper](#retiring-the-helper) first.
 
 ## What to turn on
 
 | Situation | Setting |
 |---|---|
-| Long articles that resize as panels open | **Offscreen rendering**. Balanced waits for two width changes within 350 ms. |
+| Long articles that resize as panels open | **Offscreen rendering**. Balanced waits for three width changes within 350 ms. |
 | Rapid changes that happen in short bursts | **Boost** in Settings responds to the first change. It costs extra on isolated changes. |
 | Galleries with reserved slots populated later | **Load media later** lets Chrome defer eligible distant images. Existing downloads cannot be undone. |
 | Repeating, offscreen CSS decoration | **Pause distant decorations** is experimental and off by default. It can alter animation events. |
-| Editors, video sites, quiet pages, ordinary scrolling | Leave Feather off unless you've measured a benefit. |
+| Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |
+| Editors, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
+
+**Where Chrome takes over**
+
+Sites start off. On enabled hosts, Feather checks for eligible content at document end and exits early on many apps, editors and short pages. Even this check has a cost. **Always skip** tells Chrome to omit the content scripts entirely on future visits to a named section and its subpages. The button is available for simple first path segments containing letters, underscores and hyphens. Confirming saves only that section name alongside the site locally. Other URL parts are discarded. Use **Restore Feather** on that section and reload to opt back in. For single-page apps, reload on the desired URL. Skipping also clears overlapping ad filters.
+
+**Optional ad filtering**
+
+On Chrome 145+ choose **Block ad loaders in this tab** on an enabled site without overlapping exclusions. Chrome requests the optional declarative rule permission and access to two script hosts, `pagead2.googlesyndication.com` and `securepubads.g.doubleclick.net`. The rules target third-party GETs to the AdSense and Publisher Tag loader paths. They apply to this tab on the chosen domain and subdomains, with matching initiators, until stopped or Chrome restarts. Other tabs are independent. They do not replace a full ad blocker.
+
+Save your work before reloading. Blocking can break a page. Turn it off in the toolbar and reload to restore scripts. **Pause all** clears rules. **Settings → Clear filters and release extra access** also releases optional permissions except hosts separately enabled as sites. Automatic editing and playback protection reverses page changes only. It cannot restore blocked requests.
 
 **Pause page** reverses changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
 
@@ -28,7 +39,7 @@ This is an unpacked preview. No Chrome Web Store approval is implied. For an exi
 
 ## Limits
 
-Feather does not force garbage collection, discard tabs, replace codecs, intercept scripts, change browser flags or edit Chrome files. The [collector experiment](PERFORMANCE.md#garbage-collection) runs only in disposable Chrome for Testing profiles. The site controls require activeTab, storage, scripting and optional site permissions. No debugger or native messaging permission ships.
+Feather leaves garbage collection, tab lifetimes, codec selection and browser files to Chrome. The [collector experiment](PERFORMANCE.md#garbage-collection) runs only in disposable Chrome for Testing profiles. The site controls require activeTab, storage, scripting and optional site permissions. No debugger or native messaging permission ships.
 
 ## Retiring the helper
 
@@ -44,7 +55,9 @@ npm install --prefix "$deps" --no-audit --no-fund playwright-core@1.66.1 pngjs@7
 node "$deps/node_modules/playwright-core/cli.js" install chromium --no-shell
 export NODE_PATH="$deps/node_modules"
 bash tests/check.sh
-bash bench/compare.sh build/runs 4 bench/runs/product-0.4.json
+mkdir -p build
+FEATHER_ISOLATE=1 node bench/product.cjs 4 > build/product.json
+node bench/report.cjs build/product.json
 ```
 
 See [the benchmark guide](docs/bench.md) for macOS footprint measurement, the competitor comparison and additional checks. Submit a reproducible fixture with rollback coverage for changes affecting layout, interaction or loading. Never submit browsing records, profiles or credentials.

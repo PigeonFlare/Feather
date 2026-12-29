@@ -1,12 +1,8 @@
-importScripts('common.js')
+// Only extension views mutate persistent rules. Serialize concurrent settings windows
+// without starting a background renderer on install, startup or each edit.
+(() => {
 const {siteOf,get,pattern} = Feather
-const scriptFiles=motion=>['common.js','engine.js','policy.js',...(motion?['motion.js']:[]),'page.js']
-let queue = Promise.resolve()
-function serialize(fn) {
-  const run = queue.then(fn,fn)
-  queue = run.catch(() => {})
-  return run
-}
+const scriptFiles=motion=>['gate.js','common.js','engine.js','policy.js',...(motion?['motion.js']:[]),'page.js']
 async function allowed(site) {
   return chrome.permissions.contains({ origins:[pattern(site)] })
 }
@@ -23,9 +19,18 @@ async function reconcile(state) {
       if(prev)await chrome.scripting.unregisterContentScripts({ids:[id]})
       continue
     }
-    const script={id,matches:matches.sort(),js:scriptFiles(id==='feather_motion'),runAt:'document_start',persistAcrossSessions:true}
+    const excludeMatches=[]
+    for(const pattern of matches){
+      const site=pattern.slice(0,-2)
+      for(const section of state.sites[site].skip||[]){
+        const prefix=site+section
+        excludeMatches.push(prefix,prefix+'?*',prefix+'/*')
+      }
+    }
+    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id==='feather_motion'),runAt:'document_end',persistAcrossSessions:true}
     if(!prev)await chrome.scripting.registerContentScripts([script])
-    else if(JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
+    else if(JSON.stringify((prev.excludeMatches||[]).sort())!==JSON.stringify(script.excludeMatches) ||
+      prev.runAt!==script.runAt || JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
       JSON.stringify(prev.js)!==JSON.stringify(script.js))await chrome.scripting.updateContentScripts([script])
   }
 }
@@ -39,6 +44,7 @@ async function repair() {
   }
   for (const site of Object.keys(state.sites)) {
     if (siteOf(site) !== site || !(await allowed(site))) {
+      if(siteOf(site))await FeatherFilter.clear({site})
       delete state.sites[site]
       changed = true
     }
@@ -48,21 +54,34 @@ async function repair() {
     await chrome.storage.local.remove(['desktopEnabled','desktopPolicy'])
   await reconcile(state)
 }
-for (const event of [chrome.permissions.onRemoved,chrome.runtime.onInstalled,chrome.runtime.onStartup])
-  event.addListener(() => serialize(repair).catch(e=>console.warn('Feather could not refresh access.',e.message)))
-
 async function apply(msg) {
   const state = await get()
   const {command,site,tabId} = msg
   if (command === 'pause') {
+    if(msg.value)await FeatherFilter.clear()
     state.paused = !!msg.value
   } else if (site && siteOf(site) === site) {
-    if (command === 'remove') delete state.sites[site]
+    if (command === 'remove') {
+      await FeatherFilter.clear({site})
+      delete state.sites[site]
+    }
+    else if(command==='skip' && state.sites[site]){
+      const {section,value}=msg
+      const tab=await chrome.tabs.get(tabId)
+      if(!section || siteOf(tab.url)!==site || Feather.section(tab.url)!==section)
+        throw Error('Page changed. Reopen Feather.')
+      const skip=new Set(state.sites[site].skip)
+      if(value){
+        await FeatherFilter.clear({site})
+        skip.add(section)
+      }else skip.delete(section)
+      state.sites[site].skip=[...skip]
+    }
     else if (command === 'set' && (msg.render === true || msg.lazy === true || msg.motion === true)) {
       if (!await allowed(site)) throw new Error('Chrome needs permission for this site.')
       if (tabId != null && siteOf((await chrome.tabs.get(tabId)).url) !== site)
         throw new Error('The page changed. Reopen Feather to try again.')
-      state.sites[site] = {render:msg.render === true,lazy:msg.lazy === true,motion:msg.motion === true}
+      state.sites[site] = {...state.sites[site],render:msg.render === true,lazy:msg.lazy === true,motion:msg.motion === true}
     } else throw new Error('Invalid site settings.')
   } else throw new Error('This page is unsupported.')
   // A registration alone is inert. Write the allowlist only once installation succeeds.
@@ -81,9 +100,17 @@ async function apply(msg) {
   }
   return {}
 }
-chrome.runtime.onMessage.addListener((msg,sender,reply) => {
-  if (sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL(''))) return
-  serialize(()=>apply(msg)).then(result => reply({ok:true,...result}),
-    err=>reply({ok:false,message:err.message}))
-  return true
-})
+
+const locked=fn=>navigator.locks.request('feather-config',fn)
+Feather.ready=locked(repair)
+// External changes take effect in Chrome immediately. Reconcile open views too.
+chrome.permissions.onRemoved.addListener(()=>locked(repair).catch(console.warn))
+Feather.filter=async(action,...args)=>{
+  await Feather.ready
+  return locked(()=>FeatherFilter[action](...args))
+}
+Feather.change=async(command,params={})=>{
+  await Feather.ready
+  return locked(()=>apply({command,...params}))
+}
+})()

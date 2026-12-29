@@ -1,0 +1,26 @@
+// A single preflight on each permitted document. No history or worker wakeup.
+globalThis.FeatherAuto=(()=>{
+  function choose(){
+    const none={motion:false,video:false}
+    const body=document.body
+    if(!body||document.contentType!=='text/html'||document.compatMode!=='CSS1Compat'||
+       document.designMode==='on'||body.isContentEditable)return none
+    const videos=document.getElementsByTagName('video')
+    let video=false
+    if(videos.length>=3&&videos.length<=64&&!navigator.connection?.saveData){
+      let n=0
+      for(const v of videos)if(v.matches('[preload=auto i]:not([autoplay],[loop],[loading])')&&++n===3){video=true;break}
+    }
+    // Avoid inspecting computed styles, animation timelines or video layout
+    // until there are enough potential targets to repay the work.
+    const motion=document.querySelectorAll('i[aria-hidden=true]:empty,span[aria-hidden=true]:empty,div[aria-hidden=true]:empty,svg[aria-hidden=true]>circle').length>=32
+    if(!(motion||video)||document.querySelector('[role=application],[role=grid],[role=treegrid],[role=textbox],[contenteditable]:not([contenteditable=false]),dialog[open],[aria-busy=true]'))return none
+    return {motion,video}
+  }
+  return {choose}
+})()
+globalThis.FeatherSkip=(()=>{
+  if(globalThis.FeatherPage)return false
+  const {motion,video}=FeatherAuto.choose()
+  return !motion&&!video
+})()

@@ -1,6 +1,6 @@
 'use strict'
 const el = id=>document.getElementById(id)
-const switches=['lazy','motion','video','early']
+const switches=['auto','lazy','motion','video','early']
 const selected=()=>switches.some(k=>el(k).checked)
 const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
@@ -72,6 +72,10 @@ async function update(){
       note=reasons[st.reason]
     }
   }
+  if(opts?.auto&&!paused&&(title==='Ready'||title==='Standing by')){
+    title='Auto'
+    note='Chrome is handling this page. No qualifying group of distant videos or animations is active.'
+  }
   if(opts?.early && !paused)note+=' Prerender limits apply on reload, independently of page pause.'
   if(opts?.only && !paused)note+=' Only '+opts.only+' and its subpages are enabled.'
   const skipped=outside || opts?.skip?.includes(section)
@@ -117,6 +121,7 @@ el('only').onclick=()=>{
   if(section && !enabled && confirm('Save '+section+' locally and enable only this section on '+site+'? Chrome grants access for the host. This clears overlapping ad filters.'))toggle(section)
 }
 for(const k of switches) el(k).onchange=()=>{
+  if(el(k).checked)for(const other of switches)if((k==='auto')!==(other==='auto'))el(other).checked=false
   if(!enabled)return lock(false)
   commit(()=> !selected() ?
     Feather.change('remove',{site}) : save())

@@ -3,7 +3,7 @@
   if (globalThis.FeatherPage) { globalThis.FeatherPage.refresh(); return }
   const site=Feather.siteOf(location.href)
   if(!site || top!==self)return
-  let hidden=false,version=0,hold,guard
+  let hidden=false,version=0,hold,guard,automatic=false,decorationsOnly=false
   function stop(){
     guard?.abort()
     guard=null
@@ -17,10 +17,14 @@
     stop()
   }
   const editing=el=>el?.isContentEditable || el?.matches?.('input,textarea,select,[role="textbox"],[role="combobox"]')
+  // A silent decorative background video is left alone. Never coexist with
+  // it while managing any media, and stop on unmute or user playback.
+  const background=v=>decorationsOnly&&v.localName==='video'&&v.muted&&v.autoplay&&v.loop&&
+    v.playsInline&&!v.controls&&v.closest('[aria-hidden=true]')
   function playing(){
     for(const tag of ['video','audio']){
       const list=document.getElementsByTagName(tag)
-      for(let i=0;i<list.length;i++)if(!list[i].paused&&!list[i].ended)return true
+      for(let i=0;i<list.length;i++)if(!list[i].paused&&!list[i].ended&&!background(list[i]))return true
     }
     return false
   }
@@ -34,11 +38,15 @@
     const options={signal:guard.signal,capture:true,passive:true}
     const pause=()=>protect('protected')
     document.addEventListener('play',e=>{
+      if(background(e.target))return
       if(!globalThis.FeatherVideo?.playback(e.target))return pause()
       // Video restores the active player and its neighbors independently.
       // Avoid kicking off downloads for unrelated distant clips.
       globalThis.FeatherImages?.stop()
       globalThis.FeatherMotion?.stop()
+    },options)
+    document.addEventListener('volumechange',e=>{
+      if(decorationsOnly&&e.target.paused===false&&!background(e.target))pause()
     },options)
     for(const name of ['enterpictureinpicture','fullscreenchange'])
       document.addEventListener(name,pause,options)
@@ -55,13 +63,18 @@
       if(!opts)hold=null
       const section=Feather.section(location.href)
       if(!opts||(opts.only && section!==opts.only)||opts.skip?.includes(section)||hidden||config.paused||hold)return stop()
+      const auto=opts.auto===true
+      if(automatic!==auto){stop();automatic=auto}
+      const plan=auto?globalThis.FeatherAuto?.choose():opts
+      if(!plan||auto&&!(plan.video||plan.motion))return stop()
+      decorationsOnly=auto&&plan.motion&&!plan.video
       if(sensitive())return protect('protected')
       listen()
-      if(opts.video===true&&document.hidden&&!globalThis.FeatherVideo?.count()){
+      if((plan.video||auto)&&document.hidden&&!globalThis.FeatherVideo?.count()){
         document.addEventListener('visibilitychange',refresh,{once:true,signal:guard.signal})
-      }else globalThis.FeatherVideo?.set(opts.video===true)
-      globalThis.FeatherImages?.set(opts.lazy===true && opts.imageOptIn===true)
-      globalThis.FeatherMotion?.set(opts.motion===true)
+      }else globalThis.FeatherVideo?.set(plan.video===true,auto)
+      globalThis.FeatherImages?.set(!auto && opts.lazy===true && opts.imageOptIn===true)
+      globalThis.FeatherMotion?.set(plan.motion===true,auto)
     }catch{if(seq===version)stop()}
   }
   globalThis.FeatherPage={refresh}

@@ -3,6 +3,7 @@
 importScripts('common.js','filter.js')
 const {siteOf,get,pattern}=Feather
 function scriptFiles(id){
+  if(id==='feather_auto')return ['auto-gate.js','common.js','video.js','motion.js','page.js']
   if(id==='feather_early')return ['immediate.js']
   const files=[id==='feather_images'?'image-gate.js':id==='feather_video'?'video-gate.js':'gate.js','common.js']
   if(id.includes('images')||id==='feather_motion')files.push('images.js')
@@ -11,6 +12,7 @@ function scriptFiles(id){
   return [...files,'page.js']
 }
 function groupFor(opts){
+  if(opts.auto)return 'feather_auto'
   if(opts.video)return 'feather_video'+(opts.lazy?'_images':'')+(opts.motion?'_motion':'')
   if(opts.motion)return opts.lazy?'feather_motion':'feather_motion_only'
   return opts.lazy?'feather_images':null
@@ -20,7 +22,7 @@ async function allowed(site) {
 }
 async function reconcile(state) {
   // Let Chrome match hosts directly, without waking a worker on each navigation.
-  const groups={feather_early:[],feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],
+  const groups={feather_auto:[],feather_early:[],feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[],
     feather_video:[],feather_video_images:[],feather_video_motion:[],feather_video_images_motion:[]}
   if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
     groups[groupFor(opts)]?.push(site)
@@ -77,7 +79,7 @@ async function repair(removed=[]){
       if(k in opts){delete opts[k];changed=true}
     }
     if(siteOf(site)!==site || removed.some(origin=>covers(origin,site)) ||
-       !(opts.lazy||opts.motion||opts.early||opts.video) || !(await allowed(site))){
+       !(opts.auto||opts.lazy||opts.motion||opts.early||opts.video) || !(await allowed(site))){
       delete state.sites[site]
       if(siteOf(site)===site)retired.push(site)
       changed=true
@@ -125,8 +127,9 @@ async function apply(msg) {
       }else skip.delete(section)
       state.sites[site].skip=[...skip]
     }
-    else if (command === 'set' && (msg.video === true || msg.lazy === true || msg.motion === true || msg.early === true)) {
+    else if (command === 'set' && (msg.auto === true || msg.video === true || msg.lazy === true || msg.motion === true || msg.early === true)) {
       if (!await allowed(site)) throw new Error('Chrome needs permission for this site.')
+      if(msg.auto && (msg.video||msg.lazy||msg.motion||msg.early))throw Error('Choose Auto or individual options.')
       const tab=tabId==null?null:await chrome.tabs.get(tabId)
       if (tab && siteOf(tab.url)!==site) throw new Error('The page changed. Reopen Feather to try again.')
       const existing=state.sites[site]
@@ -136,7 +139,7 @@ async function apply(msg) {
         state.sites[site]={only:msg.only}
       }
       if(existing?.only && tab && Feather.section(tab.url)!==existing.only)throw Error('Open the selected section first.')
-      state.sites[site] = {...state.sites[site],imageOptIn:msg.lazy === true,
+      state.sites[site] = {...state.sites[site],auto:msg.auto===true,imageOptIn:msg.lazy === true,
         video:msg.video === true,lazy:msg.lazy === true,motion:msg.motion === true,early:msg.early === true}
     } else throw new Error('Invalid site settings.')
   } else throw new Error('This page is unsupported.')

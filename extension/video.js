@@ -67,7 +67,7 @@
     return box.top>=innerHeight+Math.max(2*innerHeight,1800) && box.width>=160 && box.height>=90 &&
       getComputedStyle(v).position==='static'
   }
-  function set(enabled){
+  function set(enabled,automatic=false){
     if(!enabled)return stop()
     if(session||document.hidden||top!==self)return
     const videos=document.getElementsByTagName('video')
@@ -75,7 +75,7 @@
     // In an app shell the body can scroll independently of the viewport.
     if(clips(document.documentElement)&&clips(document.body))return
     const targets=Array.from(videos).filter(eligible)
-    if(!targets.length)return
+    if(targets.length<(automatic?3:1))return
     session=new AbortController()
     players=new WeakSet(targets)
     const options={capture:true,passive:true,signal:session.signal}

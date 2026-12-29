@@ -28,6 +28,7 @@ final class Dashboard: NSView {
     private let live = NSTextField(labelWithString:"")
     private let report = NSTextField(wrappingLabelWithString:"")
     private let sample = NSButton(title:"Measure for 15s",target:nil,action:nil)
+    private let analyze=NSButton(title:"Analyze profile…",target:nil,action:nil)
     private var timer: Timer?
     private var previous: (Double,Double)?
     private var last: Reading?
@@ -69,7 +70,12 @@ final class Dashboard: NSView {
         sample.target=self
         sample.action=#selector(measure)
         addSubview(sample)
-        label(NSTextField(labelWithString:"Local readings  ·  No history collected"),205,36,295,20,13)
+        analyze.frame=NSRect(x:207,y:28,width:174,height:38)
+        analyze.controlSize = .large
+        analyze.target=self
+        analyze.action=#selector(loadProfile)
+        addSubview(analyze)
+        label(NSTextField(labelWithString:"Local only"),400,36,97,20,13)
         explain()
         clear()
     }
@@ -93,6 +99,27 @@ final class Dashboard: NSView {
             NSAlert(error:error).runModal()
         }
     }
+    @objc private func loadProfile(){
+        let picker=NSOpenPanel()
+        picker.message="Select an uncompressed Chrome Performance trace or .cpuprofile, up to 32 MiB. Feather looks for extension scripts locally and keeps no copy."
+        picker.canChooseDirectories=false
+        picker.allowsMultipleSelection=false
+        guard picker.runModal() == .OK, let file=picker.url else {return}
+        analyze.isEnabled=false
+        sample.isEnabled=false
+        DispatchQueue.global(qos:.userInitiated).async { [self] in
+            let message=ProfileSummary(file:file)?.message
+            DispatchQueue.main.async { [weak self] in
+                guard let view=self,view.window != nil else {return}
+                view.analyze.isEnabled=true
+                view.sample.isEnabled=true
+                let alert=NSAlert()
+                alert.messageText="Extension CPU samples"
+                alert.informativeText=message ?? "No usable samples. Choose an uncompressed Chrome .cpuprofile or Performance JSON file up to 32 MiB with JavaScript sampling enabled."
+                alert.runModal()
+            }
+        }
+    }
     private func clear(){
         let now=Reading()
         live.stringValue=now.map{String(format:"%.0f MiB   ·   %d processes",$0.mib,$0.samples.count)} ?? "Chrome not detected"
@@ -101,6 +128,7 @@ final class Dashboard: NSView {
     func stop(){
         timer?.invalidate()
         timer=nil
+        analyze.isEnabled=true
         sample.title="Measure for 15s"
         profile.isEnabled=setup.present
         last=nil
@@ -111,6 +139,7 @@ final class Dashboard: NSView {
         last=initial
         readings=[]
         profile.isEnabled=false
+        analyze.isEnabled=false
         sample.title="Cancel"
         report.stringValue="Measuring for 15 seconds. Switch to Chrome and perform the task."
         let timer=Timer(timeInterval:1,repeats:true){[weak self] _ in self?.tick()}
@@ -128,7 +157,17 @@ final class Dashboard: NSView {
             stop()
             let mean=readings.reduce((0.0,0.0)){($0.0+$1.0/15,$0.1+$1.1/15)}
             live.stringValue=String(format:"%.1f%% CPU   ·   %.0f MiB",mean.0,mean.1)
-            report.stringValue="15-s average. CPU counts processes present in consecutive samples."
+            let system=ProcessInfo.processInfo
+            let memory=Double(system.physicalMemory)/1048576
+            if system.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue || system.isLowPowerModeEnabled {
+                report.stringValue="Power or heat constraint detected. Try Automatic on linked sites. Repeat after conditions stabilize."
+            } else if mean.1>memory*0.25 {
+                report.stringValue="Chrome uses over a quarter of installed RAM. Check Memory footprint in Chrome’s Task Manager before closing anything."
+            } else if mean.0>80 {
+                report.stringValue="High CPU during this task. Analyze a Performance trace to check extension activity, then compare the same task."
+            } else {
+                report.stringValue="15-second average. Repeat the same task with one setting changed to compare CPU and memory."
+            }
             if let old=previous {
                 report.stringValue += String(format:"\nChange since previous run: %+.1f CPU points, %+.0f MiB.",mean.0-old.0,mean.1-old.1)
             } else {report.stringValue+=" Repeat the same task to compare."}

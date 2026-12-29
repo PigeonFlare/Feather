@@ -20,6 +20,7 @@ button:disabled{cursor:default;opacity:.52}
 button:enabled:hover,.button:hover{filter:brightness(1.12)}
 button.link,.secondary{background:transparent;color:var(--brand);font-size:13px}
 button.link{padding:6px 0;white-space:nowrap}
+button.link[hidden]{display:none}
 button.link:hover{text-decoration:underline}
 .secondary{border:1px solid var(--border)}
 button:focus-visible,input:focus-visible,.button:focus-visible{outline:3px solid #da934b;outline-offset:3px}

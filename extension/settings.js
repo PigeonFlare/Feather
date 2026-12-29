@@ -64,11 +64,18 @@ draw()
 snapshot()
 
 async function displayConnection(){
-  const {desktopPolicy,desktopEnabled}=await chrome.storage.local.get(['desktopPolicy','desktopEnabled'])
+  const {desktopPolicy,desktopEnabled,independentBoost}=await chrome.storage.local.get(['desktopPolicy','desktopEnabled','independentBoost'])
+  $('boost').checked=!!independentBoost
+  $('boost').disabled=!!desktopEnabled
   $('link').checked=!!desktopEnabled
-  $('connection').textContent=!desktopEnabled?'Independent extension controls.':
+  $('connection').textContent=!desktopEnabled?(independentBoost?'Extension · Boost':'Extension · Balanced'):
     desktopPolicy?'Connected · '+desktopPolicy+'. Desktop controls cannot enable new sites.':
     'Waiting for the Mac helper. After installation or repair, switch this link off and back on.'
+}
+$('boost').onchange=async()=>{
+  try{await chrome.storage.local.set({independentBoost:$('boost').checked})}
+  catch(e){$('error').hidden=false;$('error').textContent=e.message}
+  await displayConnection()
 }
 $('link').onchange=async()=>{
   await request('desktop',{value:$('link').checked})

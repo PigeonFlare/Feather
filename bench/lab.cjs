@@ -14,6 +14,8 @@ const threads=os.cpus().length, ram=Math.round(os.totalmem()/2**30)
 const profiles={
   stock:[],extension:[],boost:[],linked:[],schedule:[],gc:[],pressure:[],
   raster:['--num-raster-threads='+Math.max(1,Math.min(3,Math.floor(threads/6)))],
+  young2:['--js-flags=--max-semi-space-size=2'],young4:['--js-flags=--max-semi-space-size=4'],
+  young8:['--js-flags=--max-semi-space-size=8'],critical:[],boostGC:[],
   compact:['--js-flags=--optimize-for-size'],saver:['--js-flags=--memory-saver-mode'],
   battery:['--js-flags=--battery-saver-mode'], noisy:[],diagnose:[]
 }
@@ -86,7 +88,7 @@ async function run(mode){
       await first.evaluate(async({site,mode})=>{
         await Feather.change('set',{site,render:true,lazy:true,motion:true})
         if(mode==='linked')await Feather.change('desktop',{value:true})
-        if(mode==='boost')await chrome.storage.local.set({desktopEnabled:true,desktopPolicy:'boost'})
+        if(['boost','boostGC'].includes(mode))await chrome.storage.local.set({independentBoost:true})
       },{site,mode})
       if(linked)await first.waitForFunction(async()=> (await chrome.storage.local.get('desktopPolicy')).desktopPolicy==='boost')
     }
@@ -164,23 +166,46 @@ async function run(mode){
     let addonSamples=0
     if(mode==='diagnose'){
       const {profile}=await cd.send('Profiler.stop')
-      addonSamples=profile.nodes.filter(n=>n.callFrame.url.startsWith('chrome-extension://')&&n.callFrame.url.endsWith('/spin.js'))
-        .reduce((sum,n)=>sum+n.hitCount,0)
+      const ids=new Set(profile.nodes.filter(n=>n.callFrame.url.startsWith('chrome-extension://')&&n.callFrame.url.endsWith('/spin.js')).map(n=>n.id))
+      addonSamples=profile.samples.filter(id=>ids.has(id)).length
       await cd.send('Profiler.disable')
       assert(addonSamples>0,'did not detect synthetic extension')
+      if(process.env.FEATHER_CHECK_PROFILE){
+        const file=dir+'/synthetic.cpuprofile'
+        fs.writeFileSync(file,JSON.stringify(profile))
+        const result=exec(process.env.FEATHER_CHECK_PROFILE,[file],{encoding:'utf8'})
+        assert(result.includes('('+addonSamples+' of '),'native profile count mismatch '+addonSamples+' vs '+result)
+      }
     }
     const work=await first.evaluate(()=>window.done)
     const completedMs=round(performance.now()-began)
     assert.equal(work[0],work[1])
     assert(Number.isInteger(work[0]))
     const peak=await mem(), pause=performance.now()
-    if(mode==='gc')await cd.send('HeapProfiler.collectGarbage')
+    if(mode==='gc'||mode==='boostGC')await cd.send('HeapProfiler.collectGarbage')
+    if(mode==='critical')await bs.send('Memory.simulatePressureNotification',{level:'critical'})
     if(mode==='pressure')await bs.send('Memory.simulatePressureNotification',{level:'moderate'})
     const interventionMs=performance.now()-pause
     await wait(350)
     const settled=await mem(),after=await counters(cd)
     const cpu=diff(proc0,await processes()).reduce((s,x)=>s+x.spent,0)*1000
+    // Reuse the same document after a pressure intervention. Recheck live layout, not only idle memory.
     const pixels=sha(await p.screenshot())
+    const recovery=await counters(cd)
+    await p.evaluate(async()=>{
+      for(let n=0;n<3;n++){
+        const rows=Array.from({length:170000},(_,i)=>({i,text:'next '+(i+n)}))
+        if(rows[3].i!==3)throw Error('lost live data')
+        for(let j=0;j<6;j++){
+          await new Promise(requestAnimationFrame)
+          document.querySelector('button').click()
+          void document.body.offsetHeight
+        }
+      }
+    })
+    const resumeMs=round(duration(recovery,await counters(cd)).threadCPUms)
+    const resumedMiB=await mem()
+    assert.equal(sha(await p.screenshot()),pixels,'resume layout mismatch')
     await p.goto(base+'/video')
     const v0=await counters(cd)
     const video=await p.evaluate(async()=>{
@@ -197,7 +222,7 @@ async function run(mode){
     const v1=await counters(cd)
     for(const [i,q] of notes.entries())assert(await q.evaluate(i=>document.querySelector('textarea').value==='draft '+i&&window.buffer[4096]===i+1,i))
     assert.deepEqual(errors,[])
-    return {completedMs,threadMs:round(duration(start,end).threadCPUms),browserMs:round(cpu),frame95:round(result.frame95),wallMs:round(result.wallMs),
+    return {completedMs,resumeMs,resumedMiB,threadMs:round(duration(start,end).threadCPUms),browserMs:round(cpu),frame95:round(result.frame95),wallMs:round(result.wallMs),
       beforeMiB:peak,afterMiB:settled,heapMiB:round(after.JSHeapUsedSize/2**20),interventionMs:round(interventionMs),
       videoProcessMs:round(duration(v0,v1).processCPUms),...video,addonSamples,pixels}
   } finally { await c.close();fs.rmSync(dir,{recursive:true,force:true}) }

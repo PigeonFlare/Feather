@@ -4,7 +4,17 @@ The Mac app can sample official Google Chrome across profiles for 15 seconds wit
 
 The optional link applies a policy to pages the user has already approved. The host watches its directory for mode changes and subscribes to system power, memory pressure and thermal events. It sends only the effective mode. Automatic selects Boost on warning or critical pressure, Low Power Mode or serious thermal load, and Balanced otherwise. Boost reacts at the first reading-width change. Balanced waits for three. Pause stops Feather changes. A mode switch does not throw away active media hints except when pausing, which restores the page and can start deferred requests. The controller cannot rewrite Chrome's engine, force recovery of live memory or enable new sites.
 
-The extension works independently of this link. The optional companion also reports a local snapshot of system resources. It never receives tab addresses or page contents, changes Chrome flags, modifies browser preferences, installs a background service or alters OS settings.
+The extension works independently of this link. The optional companion also reports a local snapshot of system resources. The native messaging host never receives tab addresses or page contents, changes Chrome flags, modifies browser preferences, installs a background service or alters OS settings.
+
+## Investigate an expensive extension
+
+Open Chrome DevTools on a page you are comfortable profiling. In Performance, record a short repeatable interaction with JavaScript sampling enabled. Stop recording and save the trace as uncompressed JSON. If the export is compressed, decompress it locally first. A CPU profile with nodes and samples also works. Recordings may include addresses, page content and other sensitive data. Keep the file local.
+
+In Feather choose **Analyze profile…**. The app reads a regular file of at most 32 MiB and lists the top four extension IDs by direct sample count. It accepts standalone CPU profiles and ProfileChunk events grouped by process and profile ID. It does not upload, persist or display the recording. Match an ID in Chrome’s extensions page with Developer mode on. Compare the same task again with just that optional extension off. Restore it afterward. Leave required, security and managed tools alone.
+
+The denominator includes all supplied samples, including idle samples when present. An extension can perform work in other processes, call browser APIs, inject code without its ID or have its work attributed elsewhere. The report is a diagnostic clue. A large share alone does not demonstrate a slowdown, and an empty result cannot rule one out.
+
+**Measure for 15s** works without a recording. Suggestions prioritize thermal or power constraints, a Chrome footprint above one quarter of installed memory, then average CPU above 80% of one core. These are prompts to investigate. Neither high memory usage nor high CPU on its own proves inefficiency.
 
 ## Set up on a Mac
 

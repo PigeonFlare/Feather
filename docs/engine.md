@@ -47,3 +47,11 @@ FeatherEngine.stop()
 The result contains `active`, `rendered`, `lazy` and `reason`. A waiting or running session can have zero matches. Counts describe current applied hints. They are not measurements of hidden elements, requests avoided, bytes freed or CPU saved. Reasons are `waiting`, `active`, `off`, `unsupported`, `interactive`, `layout`, `dynamic` and `error`.
 
 With the same Playwright Core package and Chromium bundle as the benchmark, run `node --test tests/engine.cjs` from the project root. The test uses a temporary Chromium profile and intercepted fixture requests. It exercises the script directly. The benchmark also exercises a separate JavaScript world. Neither replaces a real extension release test.
+
+## Page safety in 0.3
+
+A top-frame listener on approved documents backs out of rendering hints, lazy hints and held animations on focus in an input, select, textarea, editable element, textbox or combobox. The same protection applies to media play, picture-in-picture entry and fullscreen changes. Resume checks for active editing, playing media, picture-in-picture and fullscreen before starting up again. The guard uses event listeners and an explicit check on activation. It cannot see every activity inside other frames or closed shadow trees.
+
+A manual or automatic pause belongs to that document in the isolated world. Changing the global mode will not clear it. Reloading creates a new document. Removing a site or pausing globally still disables work. Rollback can start an image request when the lazy hint is removed. It cannot undo network activity, animation events or work that already ran. The site and global controls remain available.
+
+The independent Boost switch is local to the Chrome profile, off by default. A linked host determines the threshold instead. No new privileged extension permission is used.

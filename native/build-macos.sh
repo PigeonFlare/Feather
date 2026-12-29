@@ -53,7 +53,7 @@ clang -Wall -Wextra -Werror -Os -fobjc-arc -mmacosx-version-min=12.0 \
 for arch in arm64 x86_64; do
     clang -Os -Wall -Wextra -Werror -arch "$arch" -mmacosx-version-min=12.0 -c "$src/Meter.c" -o "$stage/$arch.o"
     swiftc -target "$arch-apple-macosx12.0" -Osize -whole-module-optimization \
-        -import-objc-header "$src/Meter.h" "$src/Dashboard.swift" "$stage/$arch.o" "$src/Install.swift" "$src/main.swift" -o "$stage/$arch"
+        -import-objc-header "$src/Meter.h" "$src/Dashboard.swift" "$src/Profile.swift" "$stage/$arch.o" "$src/Install.swift" "$src/main.swift" -o "$stage/$arch"
 done
 lipo -create "$stage/arm64" "$stage/x86_64" -output "$bin/FeatherSetup"
 codesign --force --sign - "$resources/feather-host"

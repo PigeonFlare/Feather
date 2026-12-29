@@ -1,6 +1,8 @@
 'use strict'
 const el = id=>document.getElementById(id)
 const reasons = {
+  manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
+  protected:'Paused for editing, playback or fullscreen use. Resume when finished or reload.',
   desktop:'Paused by the Mac app. Resume in Feather or disconnect Desktop control in Settings.',
   observing:'Watching the reading width. Waiting for repeated layout changes before skipping offscreen work.',
   waiting:'Waiting for the page to finish loading.',
@@ -15,6 +17,7 @@ let site, tabId, enabled, paused, grantedBefore = false, busy = true
 function lock(value){
   busy=value
   el('pause').disabled=value
+  el('pagePause').disabled=value
   el('toggle').disabled=value || !site || paused
   for(const k of ['lazy','render','motion']) el(k).disabled=value || paused || !site
 }
@@ -31,11 +34,16 @@ async function update(){
   el('toggle').hidden = !site || paused
   el('toggle').textContent = enabled ? 'Turn off for this site' : 'Enable on this site'
   el('counts').hidden=true
+  el('pagePause').hidden=true
   let title='Off', note='Choose what to optimize. Access applies to this host on '+(site?.startsWith('https:')?'HTTPS':'HTTP')+' across all ports.'
   if(!site) {title='Unavailable';note='Open a regular web page to use Feather. Chrome settings and restricted pages stay untouched.'}
   else if(paused) {title='Paused';note='All sites are paused. Your preferences are saved.'}
   else if(enabled) {
     const st=await chrome.tabs.sendMessage(tabId,{command:'status'},{frameId:0}).catch(()=>null)
+    const held=st?.reason==='manual'||st?.reason==='protected'
+    el('pagePause').hidden=!st||st.reason==='desktop'
+    el('pagePause').textContent=held?'Resume page':'Pause page'
+    el('pagePause').dataset.held=String(held)
     title='Ready'
     note='Reload to apply your settings to this page.'
     if(st?.reason==='active'||st?.motion){
@@ -47,6 +55,7 @@ async function update(){
       el('counts').hidden=!count
     } else if(st && reasons[st.reason]) {
       title=st.reason==='waiting'?'Checking':(st.reason==='observing'?'Adaptive':'Standing by')
+      if(held)title='Paused'
       note=reasons[st.reason]
     }
   }
@@ -78,6 +87,11 @@ for(const k of ['render','lazy','motion']) el(k).onchange=()=>{
   if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked && !el('motion').checked) ?
     Feather.change('remove',{site}) : save())
 }
+el('pagePause').onclick=()=>commit(async()=>{
+  const value=el('pagePause').dataset.held!=='true'
+  const changed=await chrome.tabs.sendMessage(tabId,{command:'pagePause',site,value},{frameId:0})
+  if(!changed)throw new Error('Finish editing or playback and exit fullscreen before resuming.')
+})
 el('pause').onclick=()=>commit(()=>Feather.change('pause',{value:!paused}))
 el('manage').onclick=()=>chrome.runtime.openOptionsPage()
 async function init(){

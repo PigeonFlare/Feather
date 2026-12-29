@@ -12,6 +12,7 @@ if [[ $(uname -s) == Darwin ]]; then
   bash native/build-macos.sh "$out"
   app="$out/Feather.app"
   python3 -B tests/native_macos.py "$app"
+  python3 -B tests/profile.py
   node tests/bridge.cjs "$app"
   node tests/control.cjs "$app"
   diff -rq extension "$app/Contents/Resources/extension"

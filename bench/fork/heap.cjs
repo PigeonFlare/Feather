@@ -5,7 +5,9 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 const {round}=require('../field-metrics.cjs')
 assert(process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
-const flags={base:[],size:['--js-flags=--optimize-for-size'],repeat:[],lite:['--js-flags=--lite-mode']}
+const flags=process.argv[3]==='nursery'?
+  {base:[],four:['--js-flags=--max-semi-space-size=4'],repeat:[],eight:['--js-flags=--max-semi-space-size=8']}:
+  {base:[],size:['--js-flags=--optimize-for-size'],repeat:[],lite:['--js-flags=--lite-mode']}
 const report={flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const server=http.createServer((req,res)=>{
   res.setHeader('Content-Type','text/html')

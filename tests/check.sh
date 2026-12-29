@@ -6,6 +6,7 @@ for file in extension/*.js tests/*.cjs bench/*.cjs bench/lab/*.js bench/lab/*.cj
 node --test bench/lab/engine.cjs
 node tests/images.cjs
 node tests/video.cjs
+node tests/visibility.cjs
 node tests/control.cjs
 node bench/readiness.cjs >/dev/null
 node tests/extension.cjs

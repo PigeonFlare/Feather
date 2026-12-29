@@ -59,6 +59,25 @@ async function run(){
     await p.evaluate(()=>document.querySelector('#v0 source').src='/changed')
     assert.equal(await p.locator('#v0').getAttribute('preload'),'auto')
     assert.equal(await p.locator('#v0 source').getAttribute('src'),'/changed')
+    await p.evaluate(()=>{
+      const pane=document.createElement('div')
+      pane.style='overflow:auto;height:400px'
+      document.body.append(pane)
+      pane.append(document.querySelector('#v0'))
+    })
+    await start()
+    assert.equal(await p.locator('#v0').getAttribute('preload'),'auto')
+    await p.evaluate(()=>{
+      document.body.append(document.querySelector('#v0'))
+      document.querySelector('#v1 source').removeAttribute('media')
+    })
+    await start()
+    assert.equal(await p.evaluate(()=>FeatherVideo.count()),2)
+    assert.equal(await p.evaluate(()=>FeatherVideo.playback(document.querySelector('#v0'))),true)
+    assert.equal(await p.locator('#v0').getAttribute('preload'),'auto')
+    assert.equal(await p.locator('#v1').getAttribute('preload'),'metadata')
+    await p.evaluate(()=>FeatherVideo.stop())
+    assert.equal(await p.locator('#v1').getAttribute('preload'),'auto')
     console.log('PASS video guards, timeout, explicit pause, author changes and geometry rollback')
   }finally{await b.close()}
 }

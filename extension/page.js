@@ -33,7 +33,14 @@
     guard=new AbortController()
     const options={signal:guard.signal,capture:true,passive:true}
     const pause=()=>protect('protected')
-    for(const name of ['play','enterpictureinpicture','fullscreenchange'])
+    document.addEventListener('play',e=>{
+      if(!globalThis.FeatherVideo?.playback(e.target))return pause()
+      // Video restores the active player and its neighbors independently.
+      // Avoid kicking off downloads for unrelated distant clips.
+      globalThis.FeatherImages?.stop()
+      globalThis.FeatherMotion?.stop()
+    },options)
+    for(const name of ['enterpictureinpicture','fullscreenchange'])
       document.addEventListener(name,pause,options)
     document.addEventListener('focusin',event=>{
       if(editing(event.composedPath()[0]))pause()
@@ -50,7 +57,9 @@
       if(!opts||(opts.only && section!==opts.only)||opts.skip?.includes(section)||hidden||config.paused||hold)return stop()
       if(sensitive())return protect('protected')
       listen()
-      globalThis.FeatherVideo?.set(opts.video===true)
+      if(opts.video===true&&document.hidden&&!globalThis.FeatherVideo?.count()){
+        document.addEventListener('visibilitychange',refresh,{once:true,signal:guard.signal})
+      }else globalThis.FeatherVideo?.set(opts.video===true)
       globalThis.FeatherImages?.set(opts.lazy===true && opts.imageOptIn===true)
       globalThis.FeatherMotion?.set(opts.motion===true)
     }catch{if(seq===version)stop()}

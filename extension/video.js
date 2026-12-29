@@ -11,7 +11,7 @@
       else refs.delete(ref)
     }
   }
-  let session,near,timer
+  let session,near,timer,players
   function restore(video,records=[]){
     const record=managed.get(video)
     if(!record)return
@@ -29,7 +29,7 @@
   }
   function disconnect(){
     session?.abort()
-    session=null
+    session=players=null
     near?.disconnect()
     clearTimeout(timer)
   }
@@ -57,6 +57,11 @@
       v.autoplay||v.loop||v.played.length||v.currentTime||!v.paused||v.error||v.mediaKeys||
       v.matches('[onload],[onloadeddata],[onloadedmetadata],[oncanplay],[oncanplaythrough],[onprogress]')||
       v.closest('dialog,form,[hidden],[inert],[aria-live],[aria-busy=true],[contenteditable]')||!simplePlayer(v))return false
+    // A viewport margin cannot see through an inner scrolling clip.
+    for(let p=v.parentElement;p&&p!==document.body;p=p.parentElement){
+      const s=getComputedStyle(p)
+      if(s.overflowY!=='visible'||s.overflowX!=='visible')return false
+    }
     const box=v.getBoundingClientRect()
     return box.top>=innerHeight+Math.max(2*innerHeight,1800) && box.width>=160 && box.height>=90 &&
       getComputedStyle(v).position==='static'
@@ -69,10 +74,11 @@
     const targets=Array.from(videos).filter(eligible)
     if(!targets.length)return
     session=new AbortController()
+    players=new WeakSet(targets)
     const options={capture:true,passive:true,signal:session.signal}
     // A video's own resize at metadata discovery is not a viewport change.
     addEventListener('resize',stop,{signal:session.signal,passive:true})
-    for(const event of ['pagehide','popstate','hashchange','beforeprint','visibilitychange'])
+    for(const event of ['pagehide','popstate','hashchange','beforeprint'])
       addEventListener(event,stop,options)
     window.navigation?.addEventListener('navigatesuccess',stop,options)
     near=new IntersectionObserver(entries=>{
@@ -93,7 +99,12 @@
       edits.observe(video,{attributes:true,attributeFilter:['src','type','media','autoplay','loop','preload','loading'],childList:true,subtree:true})
     }
     if(root.scrollWidth!==width||root.scrollHeight!==height||targets.some((v,i)=>{
-      const box=v.getBoundingClientRect()
+      // A viewport margin cannot see through an inner scrolling clip.
+    for(let p=v.parentElement;p&&p!==document.body;p=p.parentElement){
+      const s=getComputedStyle(p)
+      if(s.overflowY!=='visible'||s.overflowX!=='visible')return false
+    }
+    const box=v.getBoundingClientRect()
       return ['top','left','height','width'].some(k=>box[k]!==boxes[i][k])
     }))return stop()
     // If the page could be waiting for canplaythrough, give control back.
@@ -101,5 +112,12 @@
       for(const v of current())if(v.readyState<4||!v.isConnected)restore(v)
     },2500)
   }
-  globalThis.FeatherVideo=Object.freeze({set,stop,count:()=>Array.from(current()).length})
+  function playback(video){
+    // Only separate a player we checked in this same session. An unrelated
+    // player, audio stream or app still requests full document protection.
+    if(!players?.has(video))return false
+    restore(video)
+    return refs.size>0
+  }
+  globalThis.FeatherVideo=Object.freeze({set,stop,playback,count:()=>Array.from(current()).length})
 })()

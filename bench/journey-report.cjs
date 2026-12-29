@@ -19,7 +19,7 @@ const metrics=[
   ['5s playing CPU ms',r=>r.samples[7].cpuMs,true],
   ['5s playing sent MiB',r=>r.samples[7].bytes/1048576,true]
 ]
-const arms=['stock','repeat','inactive',...(rows.some(r=>r.arm==='prior')?['prior']:[]),'current']
+const arms=['stock','repeat','inactive','prior','current'].filter(a=>rows.some(r=>r.arm===a))
 const pairs=[...new Set(rows.map(r=>r.pair))].map(i=>{
   const group=rows.filter(r=>r.pair===i)
   const pair=Object.fromEntries(group.map(r=>[r.arm,r]))
@@ -33,6 +33,6 @@ for(const [name,get,play] of metrics){
   const values=f=>subset.map(f)
   const wins=a=>values(p=>get(p.current)<get(p[a])).filter(Boolean).length+'/'+subset.length
   console.log([name,...arms.map(a=>fmt(median(values(p=>get(p[a]))))),
-    fmt(median(values(p=>Math.abs(get(p.stock)-get(p.repeat))))),
+    arms.includes('repeat')?fmt(median(values(p=>Math.abs(get(p.stock)-get(p.repeat))))):'-',
     fmt(median(values(p=>get(p.current)-get(p.stock)))),wins('stock'),arms.includes('prior')?wins('prior'):'-'].join(' | '))
 }

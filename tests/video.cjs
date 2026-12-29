@@ -23,7 +23,7 @@ async function run(){
     await p.evaluate(()=>FeatherVideo.stop())
     assert.equal(await read(),'auto')
     await start()
-    await p.waitForFunction(()=>document.querySelector('#candidate').preload==='auto',null,{timeout:4000})
+    await p.waitForFunction(()=>document.querySelector('#candidate').preload==='auto',null,{timeout:1000})
     await start()
     await p.locator('#candidate').evaluate(v=>v.preload='none')
     await p.evaluate(()=>FeatherVideo.stop())

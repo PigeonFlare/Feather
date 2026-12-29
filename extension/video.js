@@ -99,18 +99,14 @@
       edits.observe(video,{attributes:true,attributeFilter:['src','type','media','autoplay','loop','preload','loading'],childList:true,subtree:true})
     }
     if(root.scrollWidth!==width||root.scrollHeight!==height||targets.some((v,i)=>{
-      // A viewport margin cannot see through an inner scrolling clip.
-    for(let p=v.parentElement;p&&p!==document.body;p=p.parentElement){
-      const s=getComputedStyle(p)
-      if(s.overflowY!=='visible'||s.overflowX!=='visible')return false
-    }
-    const box=v.getBoundingClientRect()
+      const box=v.getBoundingClientRect()
       return ['top','left','height','width'].some(k=>box[k]!==boxes[i][k])
     }))return stop()
-    // If the page could be waiting for canplaythrough, give control back.
+    // A slow first response makes a second round trip on play expensive.
+    // Keep the hint only if Chrome already reports enough data to play.
     timer=setTimeout(()=>{
       for(const v of current())if(v.readyState<4||!v.isConnected)restore(v)
-    },2500)
+    },180)
   }
   function playback(video){
     // Only separate a player we checked in this same session. An unrelated

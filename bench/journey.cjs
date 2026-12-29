@@ -8,6 +8,9 @@ const hash=data=>require('node:crypto').createHash('sha256').update(data).digest
 const args=process.argv.slice(2).filter(x=>!x.startsWith('--'))
 const rounds=Number(args[0]||10),prior=args[1]
 const stress=process.argv.includes('--stress')
+const spread=stress||process.argv.includes('--spread')
+const paired=process.argv.includes('--paired')
+const harness=hash(fs.readFileSync(__filename))
 assert(Number.isInteger(rounds)&&rounds>0&&rounds<=50)
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'feather-journey-'))
 const origin='http://127.0.0.1'
@@ -26,7 +29,7 @@ function stage(name,dir){
 const head='<!doctype html><style>main{max-width:94vw;font:17px/1.4 system-ui}video{display:block}</style>'
 const story=Array.from({length:90},(_,i)=>'<article><h2>Entry '+i+'</h2>'+
   '<p>Walking the coastal trail at low tide, we tracked the shorebirds and logged the time, the weather and the distance to the next beach.</p>'.repeat(6)+'</article>').join('')
-const feed=head+(stress?'<style>video{margin-bottom:4400px}</style>':'')+'<main>'+story.slice(0,story.indexOf('<article><h2>Entry 18<'))+
+const feed=head+(spread?'<style>video{margin-bottom:4400px}</style>':'')+'<main>'+story.slice(0,story.indexOf('<article><h2>Entry 18<'))+
   [0,1,2].map(i=>'<video controls preload="auto" width="640" height="360" '+
     (i===0?'src="/clip/0">':'><source type="video/webm" src="/clip/'+i+'">')+'</video>').join('')+'</main>'+
   '<script>window.ready=new Set();document.addEventListener("canplaythrough",e=>ready.add(e.target),true)</script>'
@@ -69,12 +72,13 @@ async function session(base,arm,pair,ext){
     await draft.goto(base+'/draft')
     await draft.locator('textarea').fill('keep my draft')
     const p=await c.newPage()
-    const row={arm,pair,play:stress||pair%2===1,index:stress?pair%2:Math.floor(pair/2)%2,sent:0,samples:[]}
+    const row={arm,pair,play:spread||pair%2===1,index:spread?pair%2:Math.floor(pair/2)%2,sent:0,samples:[]}
     rows.push(row)
     const metrics=await c.newCDPSession(p)
     await metrics.send('Performance.enable')
     const thread=async()=>1000*(await metrics.send('Performance.getMetrics')).metrics.find(m=>m.name==='ThreadTime').value
     const processes=async()=>(await cd.send('SystemInfo.getProcessInfo')).processInfo
+    const initialThread=await thread()
     const before=new Map((await processes()).map(r=>[r.id,r.cpuTime]))
     await p.goto(base+'/story')
     const length=await p.evaluate(()=>document.body.innerText.length)
@@ -83,7 +87,7 @@ async function session(base,arm,pair,ext){
       await p.evaluate(()=>new Promise(resolve=>{scrollBy(0,760);requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))}))
     }
     assert.equal(await p.evaluate(()=>document.body.innerText.length),length)
-    row.storyCPU=round(await thread())
+    row.storyCPU=round(await thread()-initialThread)
     await p.goto(base+'/feed',{waitUntil:'domcontentloaded'})
     const start=performance.now()
     async function sample(at){
@@ -107,9 +111,11 @@ async function session(base,arm,pair,ext){
         window.stalls=0
         const start=performance.now()
         const first=new Promise(resolve=>v.requestVideoFrameCallback(()=>resolve(Math.round(performance.now()-start))))
-        await v.play()
+        let timer
+        const deadline=new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('No playback within five seconds')),5000))
+        await Promise.race([v.play(),deadline])
         v.addEventListener('waiting',()=>window.stalls++)
-        return first
+        try{return await Promise.race([first,deadline])}finally{clearTimeout(timer)}
       },row.index)
       for(const ms of [3500,4200,5000])await sample(ms)
       row.playback=await p.evaluate(index=>{
@@ -132,14 +138,14 @@ async function run(){
   execFileSync('clang',['-O2',path.join(__dirname,'footprint.c'),'-o',tmp+'/meter'])
   const data=fs.readFileSync(file),server=serve(data)
   const current=stage('current',path.join(__dirname,'../extension'))
-  const arms={stock:null,repeat:null,inactive:current,...(prior?{prior:stage('prior',prior)}:{}),current}
+  const arms={stock:null,...(paired?{}:{repeat:null,inactive:current}),...(prior?{prior:stage('prior',prior)}:{}),current}
   const names=Object.keys(arms)
   let seed=57571
   function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   try{
     let version
-    const report=()=>console.log(JSON.stringify({version,stress,sources,fileBytes:data.length,harness:hash(fs.readFileSync(__filename)),rows},null,2))
+    const report=()=>console.log(JSON.stringify({version,stress,spread,paired,sources,fileBytes:data.length,harness,rows},null,2))
     try{
       for(let pair=0;pair<rounds;pair++){
         for(let i=names.length-1;i>0;i--){

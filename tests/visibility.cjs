@@ -17,6 +17,8 @@ async function run(){
     const state=()=>page.run(()=>[document.hidden,document.querySelector('video').preload])
     await page.run(()=>{
       document.body.innerHTML='<div style="height:6000px"></div><video width="320" height="180" preload="auto" src="/clip"></video>'
+      // Isolate switching from the short network-readiness deadline.
+      Object.defineProperty(document.querySelector('video'),'readyState',{value:4})
       const listeners={addListener(){}}
       window.chrome={runtime:{onMessage:listeners},storage:{onChanged:listeners,local:{
         get:async()=>({config:{sites:{'http://127.0.0.1':{video:true}}}})

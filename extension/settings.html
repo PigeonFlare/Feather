@@ -3,7 +3,7 @@
 <title>Feather • Settings</title><link rel="stylesheet" href="style.css">
 <script defer src="common.js"></script><script defer src="filter.js"></script><script defer src="control.js"></script><script defer src="settings.js"></script></head>
 <body class="full">
-<header><div class="brand"><img src="icons/48.png" width="34" height="34" alt="">Feather</div><span class="tag">Local preview · 0.6.0</span></header>
+<header><div class="brand"><img src="icons/48.png" width="34" height="34" alt="">Feather</div><span class="tag">Local preview · 0.7.0</span></header>
 <main>
 <h1>Site settings</h1><p>Feather only runs on sites you choose. It never suspends a tab or changes Chrome’s files.</p>
 <section class="feature">
@@ -12,25 +12,17 @@
 <div id="list"></div><p hidden role="alert" id="error"></p>
 </section>
 <section>
-<h2>Reading mode</h2>
-<p>Only applies to sites where you explicitly enable experimental offscreen rendering. It can hide text from scripts or change numbering. Balanced waits for three quick changes in text width. Boost reacts to the first one.</p>
-<label><span><b>Boost</b><small>Use on frequently resizing pages. On quiet pages it can cost extra CPU.</small></span><input type="checkbox" role="switch" id="boost"></label>
-</section>
-<section>
 <span class="tag">Offline analysis</span>
 <h2>Which extensions cost CPU time?</h2>
 <p>Choose an uncompressed Chrome Performance trace or CPU profile up to 32 MiB. Feather reads it here, reports direct samples by extension ID and keeps no copy. Never share a recording that contains private information.</p>
 <div class="actions"><input type="file" id="recording" aria-label="Choose CPU profile" accept=".json,.cpuprofile"><button class="link" id="clear" hidden>Clear</button></div>
 <div id="analysis" aria-live="polite"></div>
 </section>
-<section><span class="tag">Local experiment</span><h2>What does Feather change?</h2>
-<p>Compare layout work on a sample reading page. The test applies rendering hints immediately to show their effect. In Balanced mode Feather waits for repeated changes. No site access is needed.</p>
-<div class="actions"><a class="button" href="sample.html">Open the test page →</a></div></section>
 <section><h2>Optional ad filtering</h2>
 <p>From the toolbar on an enabled site, you can block the Google AdSense and Publisher Tag loader scripts for that tab and domain, including subdomains. Requires Chrome 145+ and access to pagead2.googlesyndication.com and securepubads.g.doubleclick.net. Rules end on browser restart. Reload after switching. Some sites may require ads.</p>
 <button class="secondary" id="revoke">Clear filters and release extra access</button><p id="filterStatus" role="status"></p></section>
 <h2>Compatibility &amp; privacy</h2>
-<p>Enable individual options from the toolbar on a normal web page. Feather pauses image, rendering and animation changes when it detects editing, playback or fullscreen use. Resume in the popup after finishing or reload the page. On some sites it can affect layout. Media hints can change when a request starts. Disable Feather and reload if something looks wrong. Pausing offscreen decorations can change animation timing. Already started downloads cannot be undone. The optional prerender limit removes some early rules and may slow navigation. Turn it off and reload to restore them.</p>
-<p>Only host choices, explicitly skipped sections and switch positions are saved locally. No account or analytics.</p>
+<p>Enable individual options from the toolbar on a normal web page. Feather pauses image and animation changes when it detects editing, playback or fullscreen use. Resume in the popup after finishing or reload the page. Gallery hints can delay image-dependent pages by about two seconds. Earlier image preferences have been reset. Offscreen text rendering has been retired. Disable Feather and reload if something looks wrong. Pausing offscreen decorations can change animation timing. Already started downloads cannot be undone. The optional prerender limit removes some early rules and may slow navigation. Turn it off and reload to restore them.</p>
+<p>Only host choices, selected or excluded sections and switch positions are saved locally. No account or analytics.</p>
 <p>To uninstall, remove the extension from Chrome. Refresh any pages you had open.</p>
 </main></body></html>

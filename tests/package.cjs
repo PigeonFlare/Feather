@@ -5,13 +5,15 @@ const m=JSON.parse(read('manifest.json'))
 assert.deepEqual(m.permissions.sort(),['activeTab','scripting','storage'])
 assert.deepEqual(m.optional_permissions,["declarativeNetRequestWithHostAccess"])
 assert.deepEqual(m.optional_host_permissions.sort(),['http://*/*','https://*/*'])
-for(const field of ['background','host_permissions','content_scripts','externally_connectable','web_accessible_resources'])
+assert.deepEqual(m.background,{service_worker:'worker.js'})
+assert(!fs.existsSync(ext+'/engine.js'))
+for(const field of ['host_permissions','content_scripts','externally_connectable','web_accessible_resources'])
   assert(!m[field],field)
-const required=[m.action.default_popup,m.options_ui.page,...Object.values(m.icons)]
+const required=[m.background.service_worker,m.action.default_popup,m.options_ui.page,...Object.values(m.icons)]
 for(const file of fs.readdirSync(ext,{recursive:true})){
   assert(!fs.lstatSync(path.join(ext,file)).isSymbolicLink())
   if(file.endsWith('.html'))for(const [,link] of read(file).matchAll(/(?:href|src)="([^"]+)"/g))required.push(link)
-  if(file.endsWith('.js'))assert(!/chrome\.(debugger|management|tabs\.discard)|connectNative|sendNativeMessage|HeapProfiler|\beval\(|\bfetch\(/.test(read(file)),file)
+  if(file.endsWith('.js'))assert(!/chrome\.(debugger|management|tabs\.discard)|contentVisibility|content-visibility|connectNative|sendNativeMessage|HeapProfiler|\beval\(|\bfetch\(/.test(read(file)),file)
 }
 for(const file of required)assert(fs.statSync(path.join(ext,file)).isFile())
 console.log('PASS permission ceiling, local assets and package integrity')

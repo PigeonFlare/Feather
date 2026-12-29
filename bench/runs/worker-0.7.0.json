@@ -1,0 +1,90 @@
+{
+  "chrome": "Google Chrome for Testing 161.0.8219.4",
+  "source": "9e311b56d914776893a89f2e8bfdb2fda3ed5f1ffe97de55a0d62104e9a59f96",
+  "rows": [
+    {
+      "mode": "stock",
+      "round": 0,
+      "fresh": {
+        "renderers": 5,
+        "rendererMiB": 113.19,
+        "treeMiB": 232.24
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 72.69,
+        "treeMiB": 182.43
+      }
+    },
+    {
+      "mode": "feather",
+      "round": 0,
+      "fresh": {
+        "renderers": 6,
+        "rendererMiB": 130.87,
+        "treeMiB": 248.36
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 72.22,
+        "treeMiB": 182.38
+      }
+    },
+    {
+      "mode": "feather",
+      "round": 1,
+      "fresh": {
+        "renderers": 6,
+        "rendererMiB": 133.27,
+        "treeMiB": 249.7
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 73.38,
+        "treeMiB": 181.68
+      }
+    },
+    {
+      "mode": "stock",
+      "round": 1,
+      "fresh": {
+        "renderers": 5,
+        "rendererMiB": 113.44,
+        "treeMiB": 229.93
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 70.99,
+        "treeMiB": 181.24
+      }
+    },
+    {
+      "mode": "stock",
+      "round": 2,
+      "fresh": {
+        "renderers": 5,
+        "rendererMiB": 114.15,
+        "treeMiB": 230.68
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 72.53,
+        "treeMiB": 182.91
+      }
+    },
+    {
+      "mode": "feather",
+      "round": 2,
+      "fresh": {
+        "renderers": 6,
+        "rendererMiB": 131.1,
+        "treeMiB": 249.26
+      },
+      "idle": {
+        "renderers": 3,
+        "rendererMiB": 71.74,
+        "treeMiB": 184.29
+      }
+    }
+  ]
+}

@@ -17,11 +17,11 @@ const server=http.createServer((req,res)=>{
     <script type="speculationrules" id="site">{"prerender":[{"urls":["/identified"]}]}</script>
     <script type="speculationrules">bad JSON</script>
     </head><body><script type="speculationrules">{"prerender":[{"urls":["/body"]}]}</script>`)
-  if(req.url==='/motion')return res.end(fixture('reader').replace('</main>',
+  if(req.url==='/motion')return res.end(fixture('delayed').replace('</main>',
     '</main><style>i{display:block;height:20px;animation:test 1s infinite}@keyframes test{to{color:red}}</style><i aria-hidden="true"></i>'))
   if(req.url==='/grid')return res.end('<!doctype html><main role="grid"><div aria-hidden="true"></div></main>')
   if(req.url==='/icon')return res.end('<!doctype html><main><i aria-hidden="true">★</i></main>')
-  res.end(fixture('reader'))
+  res.end(fixture('delayed'))
 })
 async function main(){
   let c
@@ -37,7 +37,7 @@ async function main(){
       c=await chromium.launchPersistentContext(root+'/profile',{channel:'chromium',headless:true,
         args:['--disable-extensions-except='+dir,'--load-extension='+dir]})
       c.setDefaultTimeout(4500)
-      assert.equal(c.serviceWorkers().length,0)
+      await c.pages()[0].waitForLoadState()
     }
     await launch()
     let control=c.pages()[0]
@@ -45,11 +45,11 @@ async function main(){
     const second=await c.newPage()
     await second.goto(settings)
     await Promise.all([control,second].map((view,i)=>view.evaluate(site=>
-      Feather.change('set',{site,render:true}),i?'http://localhost':site)))
+      Feather.change('set',{site,lazy:true}),i?'http://localhost':site)))
     assert.equal(await control.evaluate(async()=>Object.keys((await Feather.get()).sites).length),2)
     await second.close()
     let page=await c.newPage()
-    const blocks=()=>page.locator('article[style*="content-visibility"]').first()
+    const blocks=()=>page.locator('img[loading="lazy"]').first()
     const trigger=()=>page.evaluate(async()=>{
       for(let i=0;i<7;i++){
         await new Promise(requestAnimationFrame)
@@ -76,18 +76,18 @@ async function main(){
     await paused()
     await trigger()
     assert.equal(await blocks().count(),0)
-    const toggleRender=async render=>control.evaluate(([site,tabId,render])=>
-      Feather.change('set',{site,tabId,motion:true,render}),[site,await tabId(),render])
-    await toggleRender(true)
+    const toggleImages=async lazy=>control.evaluate(([site,tabId,lazy])=>
+      Feather.change('set',{site,tabId,motion:true,lazy}),[site,await tabId(),lazy])
+    await toggleImages(true)
     await trigger()
     await blocks().waitFor({state:'attached'})
-    await toggleRender(false)
+    await toggleImages(false)
     await paused()
     await blocks().waitFor({state:'detached'})
     await control.evaluate(()=>Feather.change('pause',{value:true}))
     await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState==='running'))
     await control.evaluate(async site=>{
-      await Feather.change('set',{site,render:true})
+      await Feather.change('set',{site,lazy:true})
       await Feather.change('pause',{value:false})
     },site)
     console.log('PASS grid and icon early exits, motion-only group, live upgrades and rollback')
@@ -115,7 +115,7 @@ async function main(){
     page=c.pages()[0]
     // --load-extension installs an unpacked copy again at each launch. It can
     // clear dynamic scripts. Opening a view must reconstruct both include and
-    // exclude patterns from saved settings, without starting a service worker.
+    // exclude patterns from saved settings.
     control=await c.newPage()
     await control.goto(settings)
     await control.evaluate(()=>Feather.ready)
@@ -145,6 +145,7 @@ async function main(){
     await rules('/edit/rules',true)
     await skip(true)
     await rules('/edit/rules',false)
+    await rules('/Edit/rules',true) // URL paths are case sensitive
     await rules('/rules',true)
     await control.evaluate(()=>Feather.change('pause',{value:true}))
     await rules('/rules',false)
@@ -152,7 +153,7 @@ async function main(){
     await rules('/rules',true)
     await setEarly(false)
     await rules('/rules',false)
-    await control.evaluate(site=>Feather.change('set',{site,render:true}),site)
+    await control.evaluate(site=>Feather.change('set',{site,lazy:true}),site)
     await page.goto(base+'/editor')
     await trigger()
     await blocks().waitFor({state:'attached'})
@@ -163,17 +164,16 @@ async function main(){
     assert(await control.evaluate(async()=>(await Feather.get()).paused))
     await blocks().waitFor({state:'detached'})
     console.log('PASS simultaneous edits, section bypass, restart, restoration and legacy pause')
-    // The disposable manifest makes loopback mandatory. Chrome must refuse
-    // the final permission release, after settings and scripts are removed.
+    // Loopback is mandatory in this disposable manifest. Verify removal of site state.
     const removeFixture=async()=>{
-      await assert.rejects(control.evaluate(site=>Feather.change('remove',{site}),site),/cannot remove required permissions/i)
+      await control.evaluate(site=>Feather.change('remove',{site}),site)
       assert.equal(await control.evaluate(async site=>(await Feather.get()).sites[site],site),undefined)
     }
     await removeFixture()
     await control.evaluate(()=>Feather.change('pause',{value:false}))
     await page.goto(base+'/photos/private-id?q=private#fragment')
     const only=async section=>control.evaluate(([site,tabId,only])=>
-      Feather.change('set',{site,tabId,only,render:true,early:true}),[site,await tabId(),section])
+      Feather.change('set',{site,tabId,only,lazy:true,early:true}),[site,await tabId(),section])
     await assert.rejects(only('/wrong'),/Page changed/)
     await only('/photos')
     const scoped=await control.evaluate(async site=>{

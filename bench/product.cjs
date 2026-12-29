@@ -23,7 +23,7 @@ const gateCheck=process.env.FEATHER_GATE_CHECK==='1'
 if(gateCheck)assert(isolated && controls && !files.release && process.platform==='darwin')
 const scopeCheck=process.env.FEATHER_SCOPE==='1'
 if(scopeCheck)assert(isolated && controls && !gateCheck && !files.release)
-const modes=scopeCheck?['stock','defaults','scoped']:gateCheck?['stock','inert','empty','selector','defaults']:['stock',...(controls?['inert','defaults']:[]),...(files.release?['release']:[]),'candidate',...(isolated?[]:['boost'])]
+const modes=scopeCheck?['stock','imagesOnly','scoped']:gateCheck?['stock','inert','empty','selector','imagesOnly']:['stock',...(controls?['inert','imagesOnly']:[]),...(files.release?['release']:[]),'candidate']
 const mac=process.platform==='darwin'
 function digest(dir){
   return hash(fs.readdirSync(dir).filter(x=>x.endsWith('.js')||x==='manifest.json').sort().map(f=>f+':'+hash(fs.readFileSync(path.join(dir,f)))).join('\n'))
@@ -114,7 +114,6 @@ async function setup(mode,base){
         assert.equal(worker.url(),id+'worker.js')
       }
       await first.goto(id+'settings.html')
-      if(mode==='boost')await first.evaluate(()=>chrome.storage.local.set({independentBoost:true}))
       if(scopeCheck){
         // Enroll via an actual active loopback tab. Same setup for both arms.
         const tab=await c.newPage()
@@ -127,7 +126,7 @@ async function setup(mode,base){
       }else if(mode==='inert'){
         await first.evaluate(()=>Feather.ready)
         assert.equal(await first.evaluate(async()=>(await chrome.scripting.getRegisteredContentScripts()).length),0)
-      }else await first.evaluate(([site,defaults])=>Feather.change('set',{site,render:!defaults,lazy:true,motion:!defaults}),[site,gateCheck||mode==='defaults'])
+      }else await first.evaluate(([site,imagesOnly])=>Feather.change('set',{site,lazy:true,motion:!imagesOnly}),[site,gateCheck||mode==='imagesOnly'])
     }
     if(isolated){
       const clean=await c.newPage()
@@ -205,7 +204,7 @@ async function sample(env,name){
     const end=await counters(cd)
     const mem=await footprint(env.bs)
     if(scopeCheck){
-      assert.equal(injected,env.mode==='defaults'||(env.mode==='scoped'&&name==='gallery'))
+      assert.equal(injected,env.mode==='imagesOnly'||(env.mode==='scoped'&&name==='gallery'))
       mem.injected=injected
     }
     if(gateCheck){
@@ -225,16 +224,18 @@ async function sample(env,name){
       assert.equal(await p.locator('button').innerText(),'Saved')
       assert.equal(await p.locator('[contenteditable]').innerText(),'Keep me')
     }
-    if(scopeCheck||gateCheck||['stock','defaults','inert'].includes(env.mode))assert.equal(state.blocks+state.paused,0)
-    else if(name==='resize')assert(state.blocks>0)
+    if(env.mode!=='release')assert.equal(state.blocks,0)
+    if(env.mode!=='candidate'&&env.mode!=='release')assert.equal(state.paused,0)
     if(['stock','inert'].includes(env.mode)&&name==='gallery')assert.equal(state.lazy,0)
     if(!['stock','inert'].includes(env.mode)&&name==='gallery')assert(state.lazy>0)
-    if(['boost','candidate','defaults'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
-    if(['boost','candidate'].includes(env.mode)&&name==='column')assert(state.blocks>0)
+    if(['candidate','imagesOnly'].includes(env.mode)&&['late','heading'].includes(name))assert(state.lazy>0)
     if(domains.names.includes(name)&&name!=='burst'&&name!=='triple'&&name!=='native'&&(name!=='pair'||env.mode!=='release'))
       assert.equal(state.blocks+state.lazy+state.paused,0,name)
     const requested=images.size
     if(name==='gallery'||name==='loaded'||name==='late'||name==='heading'){
+      // A hint is only a first checkpoint. Require eventual completion without
+      // any scrolling or user intervention, then verify decoding on scroll.
+      if(env.mode!=='release')await p.waitForFunction(()=>[...document.images].every(i=>i.naturalWidth===1600))
       await p.evaluate(()=>document.images[55].scrollIntoView())
       await p.waitForFunction(()=>document.images[55].naturalWidth===1600)
       await p.evaluate(()=>document.images[55].decode())
@@ -248,7 +249,7 @@ async function sample(env,name){
       assert.equal(images.size,56)
     }
     if(name==='motion'||name==='loops'){
-      if(env.mode==='candidate'||env.mode==='boost')assert.equal(state.paused,name==='loops'?360:160)
+      if(env.mode==='candidate')assert.equal(state.paused,name==='loops'?360:160)
       await p.evaluate(()=>document.querySelector('i').scrollIntoView())
       await p.waitForFunction(()=>document.querySelector('i').getAnimations()[0]?.playState==='running')
     }

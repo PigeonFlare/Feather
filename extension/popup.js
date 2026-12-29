@@ -1,11 +1,12 @@
 'use strict'
 const el = id=>document.getElementById(id)
-const switches=['render','lazy','motion','early']
+const switches=['lazy','motion','early']
 const selected=()=>switches.some(k=>el(k).checked)
 const reasons = {
   manual:'Paused until you resume this page or reload it. Other tabs are unchanged.',
   protected:'Paused for editing, playback or fullscreen use. Resume when finished or reload.',
-  observing:'Watching the reading width. Waiting for repeated layout changes before skipping offscreen work.',
+  none:'No eligible gallery was found.',
+  released:'Gallery hints expired. Chrome now handles all images.',
   waiting:'Waiting for the page to finish loading.',
   unsupported:'This document is outside the supported formats.',
   interactive:'An editor or interactive application was detected. The page is untouched.',
@@ -17,22 +18,21 @@ const reasons = {
 let site, section, tabId, enabled, paused, grantedBefore = false, busy = true
 function lock(value){
   busy=value
-  el('only').disabled=value
   el('skip').disabled=value
   el('filter').disabled=value
   el('pause').disabled=value
   el('pagePause').disabled=value
-  el('toggle').disabled=value || !site || paused
+  el('toggle').disabled=value || !site || paused || (!enabled&&!selected())
+  el('only').disabled=el('toggle').disabled
   for(const k of switches) el(k).disabled=value || paused || !site
 }
 async function update(){
-  const [config,{independentBoost}]=await Promise.all([Feather.get(),chrome.storage.local.get('independentBoost')])
-  el('snapshot').textContent=independentBoost?'Boost mode':'Balanced mode'
+  const config=await Feather.get()
   paused = config.paused
   const opts = config.sites[site]
   grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
   enabled = !!opts
-  for(const k of switches) el(k).checked = opts ? !!opts[k] : k==='lazy'
+  for(const k of switches) el(k).checked = !!opts?.[k]
   el('pause').textContent = paused ? 'Resume all' : 'Pause all'
   el('site').textContent = site ? new URL(site).hostname : 'Protected page'
   const outside=opts?.only && opts.only!==section
@@ -43,7 +43,7 @@ async function update(){
   el('toggle').textContent = enabled ? 'Turn off for this site' : 'Enable on this site'
   el('counts').hidden=true
   el('pagePause').hidden=true
-  let title='Off', note='Choose what to optimize. Access applies to this host on '+(site?.startsWith('https:')?'HTTPS':'HTTP')+' across all ports.'
+  let title='Off', note='Select a feature below to enable Feather. Access applies to this host on '+(site?.startsWith('https:')?'HTTPS':'HTTP')+' across all ports.'
   if(!site) {title='Unavailable';note='Open a regular web page to use Feather. Chrome settings and restricted pages stay untouched.'}
   else if(paused) {title='Paused';note='All sites are paused. Your preferences are saved.'}
   else if(enabled) {
@@ -55,19 +55,18 @@ async function update(){
     title='Ready'
     note='Chrome is handling this page. Reload after changing site access.'
     if(st?.reason==='active'||st?.motion){
-      const count=st.rendered+st.lazy+(st.motion||0)
+      const count=st.lazy+(st.motion||0)
       title=count ? 'Active':'No changes'
       note=st.motion?st.motion+' distant animation(s) paused.':count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
-      el('renderCount').textContent=st.rendered
+      el('motionCount').textContent=st.motion||0
       el('mediaCount').textContent=st.lazy
       el('counts').hidden=!count
     } else if(st && reasons[st.reason]) {
-      title=st.reason==='waiting'?'Checking':(st.reason==='observing'?'Adaptive':'Standing by')
+      title=st.reason==='waiting'?'Checking':'Standing by'
       if(held)title='Paused'
-      note=st.reason==='observing'&&independentBoost?'Boost is ready for the next change in reading width.':reasons[st.reason]
+      note=reasons[st.reason]
     }
   }
-  if(opts?.reviewRender && !paused)note='Offscreen rendering was reset for compatibility. Review its warning before enabling it again.'
   if(opts?.early && !paused)note+=' Prerender limits apply on reload, independently of page pause.'
   if(opts?.only && !paused)note+=' Only '+opts.only+' and its subpages are enabled.'
   const skipped=outside || opts?.skip?.includes(section)
@@ -113,7 +112,8 @@ el('only').onclick=()=>{
   if(section && !enabled && confirm('Save '+section+' locally and enable only this section on '+site+'? Chrome grants access for the host. This clears overlapping ad filters.'))toggle(section)
 }
 for(const k of switches) el(k).onchange=()=>{
-  if(enabled) commit(()=> (!selected()) ?
+  if(!enabled)return lock(false)
+  commit(()=> !selected() ?
     Feather.change('remove',{site}) : save())
 }
 el('skip').onclick=()=>commit(async()=>{

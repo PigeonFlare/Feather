@@ -17,14 +17,14 @@ async function draw(){
   $('summary').textContent=(paused?'Paused on ':'Enabled on ')+keys.length+(keys.length===1?' site':' sites')
   $('guide').textContent=paused?'All changes are paused. Resume and reload pages opened while paused.':
     keys.length?'Use the toolbar to edit each site. Removing a site also releases its requested permission.':
-    'Open an article, choose Feather in the Extensions menu and select Enable on this site.'
+    'Open a site, select a feature in Feather and choose a section or the whole site.'
   $('pause').textContent=paused?'Resume all':'Pause all'
   $('pause').onclick=()=>request('pause',{value:!paused})
   $('list').replaceChildren()
   for(const site of keys){
     const p=sites[site], row=node('div'), title=node('div')
     row.className='row'
-    title.append(node('b',site),node('small',[p.render?'Offscreen rendering':'',p.lazy?'Media hints':'',p.motion?'Decorations':'',p.early?'Limit prerendering':'',p.reviewRender?'Rendering reset · review in toolbar':''].filter(Boolean).join(' · ')))
+    title.append(node('b',site),node('small',[p.lazy?'Gallery hints':'',p.motion?'Decorations':'',p.early?'Limit prerendering':''].filter(Boolean).join(' · ')))
     if(p.only)title.append(node('small','Only '+p.only+' and its subpages'))
     if(p.skip?.length)title.append(node('small','Skipped sections · '+p.skip.join(', ')))
     const btn=node('button','Remove')
@@ -36,22 +36,11 @@ async function draw(){
   }
 }
 
-async function profile(){
-  const {independentBoost}=await chrome.storage.local.get('independentBoost')
-  $('boost').checked=!!independentBoost
-}
-$('boost').onchange=async()=>{
-  try{await chrome.storage.local.set({independentBoost:$('boost').checked})}
-  catch(e){$('error').hidden=false;$('error').textContent=e.message}
-  await profile()
-}
 chrome.storage.onChanged.addListener((changes,area)=>{
   if(area!=='local')return
   if(changes.config)draw()
-  if(changes.independentBoost)profile()
 })
 draw()
-profile()
 
 // Process the selected file in a short-lived worker, away from the settings UI.
 $('revoke').onclick=async()=>{

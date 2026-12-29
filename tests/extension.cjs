@@ -48,14 +48,9 @@ async function main(){
     assert.equal(await page.locator('#analysis').innerText(),'')
     console.log('PASS offline profile worker, direct counts, chunk isolation, invalid input and clear')
     if(artifacts)await page.screenshot({path:path.join(artifacts,'settings.png'),fullPage:true})
-    await page.click('a[href="sample.html"]')
-    await page.click('#run')
-    await page.waitForFunction(()=>!document.getElementById('run').disabled)
-    console.log(await page.locator('#status').innerText())
-    assert(await page.locator('#facts').isVisible())
-    assert.equal(await page.locator('article[style]').count(),0)
+    assert.equal(await page.locator('#boost,a[href="sample.html"]').count(),0)
     assert.deepEqual(errors,[])
-    console.log('PASS release manifest, no initial host grants, local layout experiment, cleanup')
+    console.log('PASS standalone manifest, no initial host grants or text controls')
     await c.close()
 
     // Pregrant only the loopback fixture host in a temporary copy. Chrome's native
@@ -71,45 +66,33 @@ async function main(){
     await controller.goto(expected+'settings.html')
     const active=await c.newPage()
     active.setDefaultTimeout(4000)
-    await active.goto(server.base+'/reader')
-    const modified=()=>active.locator('article[style*="content-visibility"]')
-    async function trigger(){
-      // No proactive containment during an ordinary read. Repeated changes in the
-      // width of the reading column arm containment for eligible text blocks.
-      await active.waitForTimeout(110)
-      assert.equal(await modified().count(),0)
-      await active.evaluate(async()=>{
-        for(let i=0;i<6;i++){
-          await new Promise(requestAnimationFrame)
-          document.querySelector('#toggle').click()
-        }
-      })
-      await modified().first().waitFor({state:'attached'})
-    }
+    await active.goto(server.base+'/delayed')
+    const modified=()=>active.locator('img[loading="lazy"]')
+    const trigger=()=>modified().first().waitFor({state:'attached'})
     assert.equal(await modified().count(),0)
 
     // Inspect an actual browser-action popup via another view of the same extension.
     const popup=async fn=>controller.evaluate(fn)
     await controller.evaluate(()=>chrome.action.openPopup())
-    await controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('toggle')?.matches(':enabled'),null,{timeout:4000})
+    await controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('lazy')?.matches(':enabled'),null,{timeout:4000})
     const read=()=>popup(()=>chrome.extension.getViews({type:'popup'})[0]?.document.body.innerText)
     const click=id=>controller.evaluate(id=>chrome.extension.getViews({type:'popup'})[0].document.getElementById(id).click(),id)
     const ready=()=>controller.waitForFunction(()=>!!chrome.extension.getViews({type:'popup'})[0]?.document.getElementById('pause')?.matches(':enabled'),null,{timeout:5000})
     const state=async()=>controller.evaluate(()=>chrome.storage.local.get('config'))
     assert.match(await read(),/127.0.0.1/)
-    assert.match(await read(),/Enable only on \/reader/)
+    assert.match(await read(),/Enable only on \/delayed/)
+    assert(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.getElementById('toggle').disabled))
+    assert.equal(await popup(()=>chrome.extension.getViews({type:'popup'})[0].document.querySelectorAll('input:checked').length),0)
+    await click('lazy')
     await click('toggle')
     await ready()
     const sc='http://127.0.0.1'
     let config=(await state()).config
     if(!config?.sites?.[sc])throw Error('Popup failed to enable. '+await read())
-    assert.equal(config.sites[sc].render,false)
+    assert.equal(config.sites[sc].imageOptIn,true)
     assert.equal(config.sites[sc].motion,false)
     assert.equal(config.sites[sc].early,false)
     assert.equal(config.sites[sc].lazy,true)
-    await click('render');await ready()
-    config=(await state()).config
-    assert.equal(config.sites[sc].renderOptIn,true)
     const scripts=async()=>controller.evaluate(()=>chrome.scripting.getRegisteredContentScripts())
     assert(!(await scripts())[0].js.includes('motion.js'))
     await click('motion')
@@ -134,10 +117,12 @@ async function main(){
     await click('pause')
     await ready()
     await trigger()
-    await click('render')
+    await click('motion')
+    await ready()
+    await click('lazy')
     await ready()
     await modified().first().waitFor({state:'detached'})
-    await click('render')
+    await click('lazy')
     await ready()
     await trigger()
     console.log('PASS popup enable, pause, resume and individual switch')
@@ -145,7 +130,32 @@ async function main(){
       const pop=c.pages().find(page=>page.url()===expected+'popup.html')
       if(pop)await pop.screenshot({path:path.join(artifacts,'popup.png')})
     }
+    // Hold the storage write in the disposable worker, close the real popup,
+    // and release the write. A discarded view must not undo Pause all.
+    const worker=c.serviceWorkers().find(w=>w.url()===expected+'worker.js')
+    await worker.evaluate(()=>{
+      const area=chrome.storage.local,write=area.set.bind(area)
+      globalThis.waitingForSave=new Promise(start=>{
+        area.set=async data=>{
+          area.set=write
+          await new Promise(resolve=>{globalThis.allowSave=resolve;start()})
+          return write(data)
+        }
+      })
+    })
+    await click('pause')
+    await worker.evaluate(()=>Promise.race([globalThis.waitingForSave,
+      new Promise((_,reject)=>setTimeout(()=>reject(Error('save did not start')),3000))]))
     await popup(()=>chrome.extension.getViews({type:'popup'})[0]?.close())
+    await worker.evaluate(()=>globalThis.allowSave())
+    await controller.waitForFunction(async()=> (await Feather.get()).paused &&
+      !(await chrome.scripting.getRegisteredContentScripts()).length,null,{timeout:4000})
+    await controller.reload()
+    await controller.evaluate(()=>Feather.ready)
+    assert((await state()).config.paused)
+    assert.equal((await scripts()).length,0)
+    await controller.evaluate(()=>Feather.change('pause',{value:false}))
+    console.log('PASS popup closed mid-save, persistent pause and repair')
     await active.reload()
     await trigger()
     await active.evaluate(()=>{
@@ -179,18 +189,9 @@ async function main(){
       clip.pause()
       clip.srcObject.getTracks().forEach(track=>track.stop())
     })
-    await controller.evaluate(()=>document.getElementById('boost').click())
-    await controller.waitForFunction(async()=>(await chrome.storage.local.get('independentBoost')).independentBoost)
-    assert.equal(await modified().count(),0)
-    await active.reload()
-    await active.waitForTimeout(150)
-    await active.locator('#toggle').click()
-    await modified().first().waitFor({state:'attached'})
-    await tell(true)
-    await modified().first().waitFor({state:'detached'})
     await active.reload()
     await trigger()
-    console.log('PASS document pause, draft and media protection, explicit resume and independent Boost')
+    console.log('PASS document pause, draft and media protection, explicit resume')
     await active.goto(server.base+'/delayed')
     const hints=active.locator('img[loading="lazy"]')
     await hints.first().waitFor({state:'attached'})
@@ -211,11 +212,11 @@ async function main(){
     assert.equal(requests.size,56)
     console.log('PASS unpacked media profile, initial requests '+early+'/56, scroll and rollback restored every image')
     await controller.evaluate(()=>Feather.change('pause',{value:false}))
-    await active.goto(server.base+'/reader')
+    await active.goto(server.base+'/delayed')
     await trigger()
     const other=await c.newPage()
-    await other.goto(server.base.replace('127.0.0.1','localhost')+'/reader')
-    assert.equal(await other.locator('article[style]').count(),0)
+    await other.goto(server.base.replace('127.0.0.1','localhost')+'/delayed')
+    assert.equal(await other.locator('img[loading]').count(),0)
     await other.close()
     await controller.bringToFront()
     await controller.getByRole('button',{name:'Remove '+sc}).click({timeout:4000})

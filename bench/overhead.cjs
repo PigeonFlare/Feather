@@ -34,11 +34,11 @@ async function main(){
       viewport:{width:1280,height:800},args:['--disable-extensions-except='+ext,'--load-extension='+ext]})
     const settings=c.pages()[0]
     await settings.goto(id+'/settings.html')
-    await settings.evaluate(site=>Feather.change('set',{site,render:true,lazy:true,motion:true}),origin)
+    await settings.evaluate(site=>Feather.change('set',{site,lazy:true,motion:true}),origin)
     const rows=[]
     // With --profiles the same image option runs through either gate.
     // An early-only arm measures the cost on pages without speculation rules.
-    const modes=compare?['paused','generic','images','early','render']:['enabled','paused']
+    const modes=compare?['paused','generic','images','early','motion']:['enabled','paused']
     for(let round=-1;round<n;round++){
       const row={}
       const i=(round+modes.length)%modes.length
@@ -46,7 +46,7 @@ async function main(){
         row[mode]={}
         await settings.evaluate(value=>Feather.change('pause',{value}),mode==='paused')
         if(compare&&mode!=='paused')await settings.evaluate(async([site,mode])=>{
-          await Feather.change('set',{site,lazy:mode!=='early',render:mode==='render',early:mode==='early'})
+          await Feather.change('set',{site,lazy:mode!=='early',motion:mode==='motion',early:mode==='early'})
           if(mode==='generic'){
             const [registration]=await chrome.scripting.getRegisteredContentScripts()
             const js=['gate.js',...registration.js.slice(1)]
@@ -73,10 +73,7 @@ async function main(){
               const [active]=await chrome.tabs.query({active:true,currentWindow:true})
               return chrome.tabs.sendMessage(active.id,{command:'status'},{frameId:0}).catch(()=>null)
             })
-            if(['generic','render'].includes(mode) && name!=='grid'){
-              assert(controller)
-              assert.equal(controller.rendered+controller.lazy,0)
-            }else assert.equal(controller,null)
+            assert.equal(controller,null)
             row[mode][name]={paintMs:+(start.ThreadTime*1000).toFixed(3),
               editsMs:duration(start,end).threadCPUms,heapKiB:Math.round(start.JSHeapUsedSize/1024),injected}
           }finally{await page.close()}

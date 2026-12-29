@@ -1,0 +1,183 @@
+{
+  "browser": "161.0.8219.4",
+  "fixture": "96ba17c4d8e4842ebf9e7ecad3142c7980fc98bb7d39990434e1ac1f97cda6da",
+  "video": [
+    {
+      "preload": "auto",
+      "bytes": 17098008,
+      "before": 6,
+      "restored": 6
+    },
+    {
+      "preload": "metadata",
+      "bytes": 5505024,
+      "before": 6,
+      "restored": 6
+    }
+  ],
+  "willChangePixelsDiffer": true,
+  "rows": [
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 261.247
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 265.705
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 110.706
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 268.06
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 114.54
+    },
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 262.533
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 101.547
+    },
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 259.037
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 270.458
+    },
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 262.045
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 262.571
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 101.827
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 271.122
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 106.307
+    },
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 255.543
+    },
+    {
+      "mode": "pin",
+      "initial": 500,
+      "first": 500,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 100.766
+    },
+    {
+      "mode": "none",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 256.761
+    },
+    {
+      "mode": "layout",
+      "initial": 500,
+      "first": 1020,
+      "final": 500,
+      "before": 258063,
+      "after": 258063,
+      "cpu": 260.093
+    }
+  ]
+}

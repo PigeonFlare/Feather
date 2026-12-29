@@ -11,7 +11,7 @@ const {source, viewport, hash, afterPaint, inject, counters, duration, memory, f
 const pairs = Number(process.argv[2] || '4');
 const count = 56;
 const adaptive = process.argv.includes('--adaptive');
-const policy = require('fs').readFileSync(require('path').join(__dirname,'../extension/policy.js'),'utf8');
+const policy = require('fs').readFileSync(require('path').join(__dirname,'./lab/policy.js'),'utf8');
 async function prepare() {
   const producer = await chromium.launch({channel:'chromium',headless:true});
   const images = [];

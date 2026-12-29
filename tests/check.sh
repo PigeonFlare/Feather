@@ -2,8 +2,11 @@
 # Run from a source checkout. NODE_PATH may point at external dev dependencies.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for file in extension/*.js tests/*.cjs bench/*.cjs; do node --check "$file"; done
-node --test tests/engine.cjs
+for file in extension/*.js tests/*.cjs bench/*.cjs bench/lab/*.js bench/lab/*.cjs; do node --check "$file"; done
+node --test bench/lab/engine.cjs
+node tests/images.cjs
+node tests/control.cjs
+node bench/readiness.cjs >/dev/null
 node tests/extension.cjs
 node tests/sections.cjs
 node tests/semantics.cjs

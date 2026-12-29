@@ -48,7 +48,7 @@ async function run(mode,verify){
       await control.goto(settings)
       await p.bringToFront()
       tabId=await control.evaluate(async site=>{
-        await Feather.change('set',{site,render:true,lazy:true})
+        await Feather.change('set',{site,lazy:true})
         return (await chrome.tabs.query({active:true,currentWindow:true}))[0].id
       },site)
       if(mode==='on')await control.evaluate(([site,id])=>Feather.filter('enable',site,id),[site,tabId])

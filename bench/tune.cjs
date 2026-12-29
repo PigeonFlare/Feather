@@ -4,7 +4,7 @@ const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const {fixture}=require('./fixtures.cjs')
 const {afterPaint,counters,duration,source,hash}=require('./run.cjs')
-const policy=fs.readFileSync(__dirname+'/../extension/policy.js','utf8')
+const policy=fs.readFileSync(__dirname+'/./lab/policy.js','utf8')
 const reps=Number(process.argv[2]||5)
 const cases=[1,2,3,4,Infinity]
 const mid=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)]

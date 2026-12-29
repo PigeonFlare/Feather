@@ -11,11 +11,11 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 baseline=${FEATHER_RELEASE_DIR:-}
 if [[ -z "$baseline" ]]; then
-    git rev-parse --verify '1a95a5c^{commit}' >/dev/null || {
-      echo 'Provide FEATHER_RELEASE_DIR pointing at an extracted release or use a checkout with the 1a95a5c commit.' >&2
+    git rev-parse --verify '638955f^{commit}' >/dev/null || {
+      echo 'Provide FEATHER_RELEASE_DIR pointing at an extracted release or use a checkout with the 638955f commit.' >&2
       exit 1
     }
-    git archive 1a95a5c extension | tar -x -C "$tmp"
+    git archive 638955f extension | tar -x -C "$tmp"
     baseline="$tmp/extension"
 fi
 args=("$pairs" "$baseline")

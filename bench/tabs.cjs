@@ -30,7 +30,7 @@ async function run(mode){
       await first.evaluate(async([site,mode])=>{
         await Feather.ready
         if(mode==='off')return
-        await Feather.change('set',{site,render:true,lazy:true})
+        await Feather.change('set',{site,lazy:true})
         const [{id:tabId}]=await chrome.tabs.query({active:true,currentWindow:true})
         if(mode==='exclude')await Feather.change('skip',{site,section:'/mail',tabId,value:true})
       },[site,mode])

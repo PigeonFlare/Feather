@@ -8,7 +8,7 @@ assert(Number.isInteger(rounds)&&rounds>=2&&rounds<=20)
 const source={}
 for(const [key,dir] of Object.entries({prior:process.argv[2],current:path.join(__dirname,'../extension')})){
   source[key]={}
-  for(const file of ['engine','motion'])source[key][file]=fs.readFileSync(path.join(dir,file+'.js'),'utf8')
+  for(const file of ['engine','motion'])source[key][file]=fs.readFileSync(path.join(key==='current'&&file==='engine'?__dirname+'/lab':dir,file+'.js'),'utf8')
 }
 async function main(){
   const b=await chromium.launch({channel:'chromium'})

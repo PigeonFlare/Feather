@@ -1,0 +1,167 @@
+// One event-driven extension worker owns settings edits, including after the
+// initiating popup closes. It never receives page loads or browsing history.
+importScripts('common.js','filter.js')
+const {siteOf,get,pattern}=Feather
+function scriptFiles(id){
+  if(id==='feather_early')return ['immediate.js']
+  if(id==='feather_motion_only')return ['gate.js','common.js','motion.js','page.js']
+  if(id==='feather_images')return ['image-gate.js','common.js','images.js','page.js']
+  return ['gate.js','common.js','images.js','motion.js','page.js']
+}
+const groupFor=opts=>opts.motion?(opts.lazy?'feather_motion':'feather_motion_only'):opts.lazy?'feather_images':null
+async function allowed(site) {
+  return chrome.permissions.contains({ origins:[pattern(site)] })
+}
+async function reconcile(state) {
+  // Let Chrome match hosts directly, without waking a worker on each navigation.
+  const groups={feather_early:[],feather_main:[],feather_motion:[],feather_motion_only:[],feather_images:[]}
+  if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
+    groups[groupFor(opts)]?.push(site)
+    if(opts.early)groups.feather_early.push(site)
+  }
+  const prior=await chrome.scripting.getRegisteredContentScripts({ids:Object.keys(groups)})
+  for(const [id,sites] of Object.entries(groups)){
+    const prev=prior.find(script=>script.id===id)
+    if(!sites.length){
+      if(prev)await chrome.scripting.unregisterContentScripts({ids:[id]})
+      continue
+    }
+    const matches=[],excludeMatches=[]
+    for(const site of sites){
+      const {only,skip}=state.sites[site]
+      const paths=section=>[site+section,site+section+'?*',site+section+'/*']
+      if(only)matches.push(...paths(only))
+      else matches.push(pattern(site))
+      for(const section of skip||[])excludeMatches.push(...paths(section))
+    }
+    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id),runAt:id==='feather_early'?'document_start':'document_end',persistAcrossSessions:true}
+    if(!prev)await chrome.scripting.registerContentScripts([script])
+    else if(JSON.stringify((prev.excludeMatches||[]).sort())!==JSON.stringify(script.excludeMatches) ||
+      prev.runAt!==script.runAt || JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
+      JSON.stringify(prev.js)!==JSON.stringify(script.js))await chrome.scripting.updateContentScripts([script])
+  }
+}
+// Always persist intent before registering. Retry reconciliation from the saved
+// choices on an interrupted Chrome API call. Never re-enable the prior state.
+async function sync(state){
+  try{await reconcile(state)}
+  catch{await reconcile(state)}
+}
+async function release(site){
+  const origin=pattern(site)
+  if(!chrome.runtime.getManifest().host_permissions?.includes(origin)&&await allowed(site)){
+    await chrome.permissions.remove({origins:[origin]})
+  }
+}
+async function repair(removed=[]){
+  const state=await get()
+  const old=await chrome.storage.local.get(['desktopEnabled','desktopPolicy','independentBoost'])
+  let changed=false
+  if(old.desktopEnabled && old.desktopPolicy==='paused'){
+    state.paused=true
+    changed=true
+  }
+  const retired=[]
+  for(const [site,opts] of Object.entries(state.sites)){
+    // Old versions preselected images and offered text containment. Preserve
+    // unrelated explicit options and section scope, never infer image consent.
+    if(opts.lazy && opts.imageOptIn!==true){opts.lazy=false;changed=true}
+    for(const k of ['render','reviewRender','renderOptIn']){
+      if(k in opts){delete opts[k];changed=true}
+    }
+    if(siteOf(site)!==site || removed.some(origin=>covers(origin,site)) ||
+       !(opts.lazy||opts.motion||opts.early) || !(await allowed(site))){
+      delete state.sites[site]
+      if(siteOf(site)===site)retired.push(site)
+      changed=true
+    }
+  }
+  if(changed)await chrome.storage.local.set({config:state})
+  await sync(state)
+  if(Object.keys(old).length)await chrome.storage.local.remove(Object.keys(old))
+  if(state.paused)await FeatherFilter.clear()
+  for(const site of retired){
+    await FeatherFilter.clear({site})
+    await release(site)
+  }
+  try{await FeatherFilter.prune()}catch{console.warn('Could not prune closed tab rules.')}
+}
+function covers(origin,site){
+  if(origin==='<all_urls>')return true
+  const match=origin.match(/^(https?|\*):\/\/([^/]+)/)
+  if(!match)return false
+  const url=new URL(site),host=match[2]
+  if(match[1]!=='*' && match[1]+':'!==url.protocol)return false
+  return host==='*'||host===url.hostname||(host.startsWith('*.')&&
+    (url.hostname===host.slice(2)||url.hostname.endsWith(host.slice(1))))
+}
+async function apply(msg) {
+  const state = await get()
+  const {command,site,tabId} = msg
+  let clearSite=false
+  if (command === 'pause') {
+    state.paused = !!msg.value
+  } else if (site && siteOf(site) === site) {
+    if (command === 'remove') {
+      clearSite=true
+      delete state.sites[site]
+    }
+    else if(command==='skip' && state.sites[site] && !state.sites[site].only){
+      const {section,value}=msg
+      const tab=await chrome.tabs.get(tabId)
+      if(!section || siteOf(tab.url)!==site || Feather.section(tab.url)!==section)
+        throw Error('Page changed. Reopen Feather.')
+      const skip=new Set(state.sites[site].skip)
+      if(value){
+        clearSite=true
+        skip.add(section)
+      }else skip.delete(section)
+      state.sites[site].skip=[...skip]
+    }
+    else if (command === 'set' && (msg.lazy === true || msg.motion === true || msg.early === true)) {
+      if (!await allowed(site)) throw new Error('Chrome needs permission for this site.')
+      const tab=tabId==null?null:await chrome.tabs.get(tabId)
+      if (tab && siteOf(tab.url)!==site) throw new Error('The page changed. Reopen Feather to try again.')
+      const existing=state.sites[site]
+      if(msg.only){
+        if(existing || !tab || Feather.section(tab.url)!==msg.only)throw Error('Page changed. Reopen Feather.')
+        clearSite=true
+        state.sites[site]={only:msg.only}
+      }
+      if(existing?.only && tab && Feather.section(tab.url)!==existing.only)throw Error('Open the selected section first.')
+      state.sites[site] = {...state.sites[site],imageOptIn:msg.lazy === true,
+        lazy:msg.lazy === true,motion:msg.motion === true,early:msg.early === true}
+    } else throw new Error('Invalid site settings.')
+  } else throw new Error('This page is unsupported.')
+  await chrome.storage.local.set({config:state})
+  // Failure of an unrelated rule API must not prevent other off operations.
+  const jobs=[sync(state)]
+  if(state.paused)jobs.push(FeatherFilter.clear())
+  else if(clearSite)jobs.push(FeatherFilter.clear({site}))
+  if(command==='remove')jobs.push(release(site))
+  const results=await Promise.allSettled(jobs)
+  if(results.some(r=>r.status==='rejected'))throw Error('Settings saved. Reopen Feather to retry applying them before reloading the site.')
+  if (command === 'set' && groupFor(msg) && !state.paused && Number.isInteger(tabId)) {
+    try {
+      await chrome.scripting.executeScript({target:{tabId},files:scriptFiles(groupFor(msg))})
+    } catch { return {reload:true} }
+  }
+  return {}
+}
+
+const locked=fn=>navigator.locks.request('feather-config',fn)
+const recover=origins=>locked(()=>repair(origins)).catch(e=>console.error(e.message))
+chrome.runtime.onInstalled.addListener(()=>recover([]))
+chrome.permissions.onRemoved.addListener(({origins})=>recover(origins||[]))
+const trusted=['settings.html','popup.html'].map(name=>chrome.runtime.getURL(name))
+chrome.runtime.onMessage.addListener((request,from,respond)=>{
+  if(from.id!==chrome.runtime.id || !trusted.includes(from.url))return
+  locked(async()=>{
+    if(request.op==='repair')return repair()
+    if(request.op==='change')return apply(request.msg)
+    if(request.op==='filter'&&['enable','clear','revoke'].includes(request.action))
+      return FeatherFilter[request.action](...request.args)
+    throw Error('Unsupported setting.')
+  }).then(value=>respond({value}),error=>respond({error:error.message}))
+  return true
+})

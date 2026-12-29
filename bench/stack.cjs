@@ -50,7 +50,7 @@ async function test(mode){
     }
     if(addon){
       await first.goto('chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/settings.html')
-      await first.evaluate(site=>Feather.change('set',{site,render:true,lazy:true}),site)
+      await first.evaluate(site=>Feather.change('set',{site,lazy:true}),site)
     }
     await first.goto(base+'/notes')
     const p=await c.newPage()
@@ -70,7 +70,7 @@ async function test(mode){
       if(document.body.scrollHeight!==height||!document.hasFocus())throw Error('visibility or height changed')
       return document.querySelectorAll('article[style*="content-visibility"]').length
     })
-    assert.equal(blocks>0,addon)
+    assert.equal(blocks,0)
     const cpuMs=duration(before,await counters(cd)).threadCPUms
     const ids=(await bs.send('SystemInfo.getProcessInfo')).processInfo.map(p=>String(p.id))
     const [bytes,n]=exec(tmp+'/meter',ids,{encoding:'utf8'}).trim().split(' ').map(Number)

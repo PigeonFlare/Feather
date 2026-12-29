@@ -1,0 +1,63 @@
+{
+  "browser": "161.0.8219.4",
+  "version": "0.7.0",
+  "source": "ebd35c587003770104d19c99fc388737302a96543c347bb162c0b6e103f72677",
+  "rows": [
+    {
+      "mode": "off",
+      "name": "single",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 315,
+        "scrollY": 0,
+        "loaded": 1
+      }
+    },
+    {
+      "mode": "off",
+      "name": "gallery",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 315,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    },
+    {
+      "mode": "images",
+      "name": "single",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 313,
+        "scrollY": 0,
+        "loaded": 1
+      }
+    },
+    {
+      "mode": "images",
+      "name": "gallery",
+      "initial": {
+        "ready": false,
+        "hints": 8
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 2035,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    }
+  ]
+}

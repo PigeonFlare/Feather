@@ -1,4 +1,4 @@
-// Run with node --test tests/engine.cjs. Every HTTP request is intercepted
+// Run with node --test bench/lab/engine.cjs. Every HTTP request is intercepted
 // by the fixture. Playwright uses a temporary profile and bundled Chromium.
 'use strict';
 const { test } = require('node:test');
@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
-const engine = fs.readFileSync(path.join(__dirname, '../extension/engine.js'), 'utf8');
+const engine = fs.readFileSync(path.join(__dirname, './engine.js'), 'utf8');
 const article = (id, tail = '', attrs = '') => `<article id="${id}" ${attrs}>
   <h2>Field notes</h2><p>First</p><p>Last</p>${tail}</article>`;
 const natural = `<section id="natural" style="color:green"><p>Start</p>

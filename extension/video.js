@@ -42,7 +42,9 @@
     if(!targets.length)return
     session=new AbortController()
     const options={capture:true,passive:true,signal:session.signal}
-    for(const event of ['pagehide','resize','popstate','hashchange','beforeprint','visibilitychange'])
+    // A video's own resize at metadata discovery is not a viewport change.
+    addEventListener('resize',stop,{signal:session.signal,passive:true})
+    for(const event of ['pagehide','popstate','hashchange','beforeprint','visibilitychange'])
       addEventListener(event,stop,options)
     window.navigation?.addEventListener('navigatesuccess',stop,options)
     near=new IntersectionObserver(entries=>{

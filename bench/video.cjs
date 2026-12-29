@@ -57,8 +57,10 @@ async function run(){
         await p.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'})
         await p.waitForTimeout(2400)
         row.limited=await p.locator('video[preload="metadata"]').count()
+        if(installed)assert.equal(row.limited,lighten?6:0)
         row.ready=await p.evaluate(()=>ready.size)
         row.earlyBytes=row.sent
+        assert.equal(row.ready,6)
         const {processInfo}=await bs.send('SystemInfo.getProcessInfo')
         const ids=processInfo.filter(p=>p.type==='renderer').map(p=>String(p.id))
         const [bytes,count]=execFileSync(tmp+'/meter',ids).toString().split(' ').map(Number)

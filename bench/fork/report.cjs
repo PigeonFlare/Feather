@@ -4,26 +4,27 @@ const {median}=require('../field-report.cjs')
 const {round}=require('../field-metrics.cjs')
 function reading(row){
   const w=row.windows
-  if(row.skip||w.length!==4||!w.every((x,i)=>x.foreground&&
+  if(row.skip||w.length!==4||!w.every((x,i)=>(row.headless?x.pageActive:x.foreground)&&
     (x.saver?x.hz>=24&&x.hz<=35:x.hz>=50)&&(!i||x.saver!==w[i-1].saver)))return null
   const delta=k=>[0,2].map(i=>round((w[i][k]-w[i+1][k])*(w[i].saver?-1:1)))
   const cpu=delta('rate'),renderer=delta('renderRate')
   return {site:row.site,cpu,renderer,pass:cpu.every(x=>x>=50)}
 }
-function summarize(data){
-  const rows=data.rows.filter(x=>x.foreground!==false&&x.active!==false)
+function summarize(data,background=false){
+  const rows=data.rows.filter(x=>x.valid!==false&&(background?x.background===true:x.foreground!==false&&x.active!==false))
   const med=(xs,fn)=>median(xs.map(fn))
   if(data.sites){
     const v=rows.map(reading).filter(Boolean)
     return {valid:v.length,qualified:v.filter(x=>x.pass).length,median:med(v.flatMap(x=>x.cpu),x=>x),
       renderer:med(v.flatMap(x=>x.renderer),x=>x),pages:v,excluded:rows.filter(r=>!reading(r)).map(r=>[r.site,r.skip])}
   }
-  if(data.rows[0]?.samples)return rows.map(row=>({index:row.index,loaded:row.checks.filter(x=>x.check).length,
-    phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,
+  if(data.rows[0]?.samples)return data.rows.map(row=>({index:row.index,loaded:row.checks.filter(x=>x.check).length,
+    phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,background:x.background,
       memory:med(x.points,p=>p.MiB),cpu:x.cpu,renderers:x.points.at(-1).groups.renderer.length}))}))
   if(!data.flags){
     return Object.fromEntries(['empty','open','collapse','discard'].map(mode=>{
       const v=rows.filter(x=>x.mode===mode)
+      if(!v.length)return [mode,{valid:0}]
       const m=k=>med(v,x=>med(x.points.slice(-5),k))
       return [mode,{valid:v.length,memory:m(x=>x.MiB),renderers:m(x=>x.groups.renderer.length),
         cpu:med(v,x=>x.cpuRate),frozen:med(v,x=>x.end.frozen),discarded:med(v,x=>x.end.discarded),
@@ -59,6 +60,8 @@ function summarize(data){
   }))
 }
 if(require.main===module)for(const file of process.argv.slice(2)){
-  console.log(file,JSON.stringify(summarize(JSON.parse(fs.readFileSync(file)))))
+  const data=JSON.parse(fs.readFileSync(file))
+  console.log(file,JSON.stringify(summarize(data)))
+  if(data.rows.some(r=>r.background))console.log('Background window',JSON.stringify(summarize(data,true)))
 }
 module.exports={reading,summarize}

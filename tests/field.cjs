@@ -113,3 +113,15 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
   assert.equal(reading({windows:windows.slice(1)}),null)
   console.log('PASS same-visit pairing, focus exclusions and per-pair thresholds')
 }
+
+{
+  const {summarize}=require('../bench/fork/report.cjs')
+  const rows=[{active:false,background:true},{active:true,background:false},{active:false,background:false}]
+    .map((r,i)=>({...r,mode:'empty',cpuRate:1,end:{frozen:0,discarded:0},
+      points:[{MiB:i+1,groups:{renderer:[1]}}]}))
+  assert.equal(summarize({rows}).empty.memory,2)
+  assert.equal(summarize({rows},true).empty.memory,1)
+  assert.equal(summarize({rows},true).empty.valid,1)
+  assert.equal(summarize({rows}).open.valid,0)
+  console.log('PASS separate app states and exclude switched visits')
+}

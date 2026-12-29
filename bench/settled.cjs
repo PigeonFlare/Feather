@@ -7,8 +7,11 @@ const audit=require('./lab/focus.cjs')
 const {hash}=require('./lab/calm-stage.cjs')
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const assert=require('node:assert/strict')
-assert(process.platform==='darwin'&&process.env.FEATHER_PUBLIC==='1'&&process.env.FEATHER_VISIBLE==='1')
+const headless=process.argv.includes('--headless')
+assert(process.platform==='darwin'&&process.env.FEATHER_PUBLIC==='1'&&
+  (headless||process.env.FEATHER_VISIBLE==='1'))
 const blocker=path.resolve(process.argv[2])
+const parked=process.argv.includes('--park')
 const blank=process.argv[3]==='blank'
 const sites={}
 for(const name of ['reading','reading-reserve']){
@@ -22,7 +25,7 @@ const prior=retry?JSON.parse(fs.readFileSync(process.argv[4])).rows:[]
 const targets=blank?{normalFirst:'about:blank',saverFirst:'about:blank'}:
   Object.fromEntries(Object.entries(sites).filter(([s])=>!retry||
     prior.some(r=>r.site===s&&['focus','cadence','measurement error','timeout'].includes(r.skip))))
-const report={sites:targets,rows:[],blocker:manifest(blocker).version,harness:hash(__filename)}
+const report={sites:targets,parked,headless,rows:[],blocker:manifest(blocker).version,harness:hash(__filename)}
 const tmp=fs.mkdtempSync(os.tmpdir()+'/feather-settled-')
 async function cadence(p){
   return p.evaluate(async()=>{
@@ -56,14 +59,14 @@ async function measure(bs){
   let c,monitor
   try{
     c=await chromium.launchPersistentContext('',{channel:'chromium',chromiumSandbox:true,locale:'en-US',
-      headless:false,acceptDownloads:false,viewport:{width:1280,height:800},
+      headless,acceptDownloads:false,viewport:{width:1280,height:800},
       ignoreDefaultArgs:['--disable-backgrounding-occluded-windows','--disable-background-timer-throttling','--disable-renderer-backgrounding'],
       args:['--mute-audio','--disable-sync','--disable-background-networking','--lang=en-US',
         '--disable-extensions-except='+blocker,'--load-extension='+blocker]})
     report.browser=c.browser().version()
     c.setDefaultTimeout(10000)
     const bs=await c.browser().newBrowserCDPSession(),view=c.pages()[0]
-    monitor=await audit.monitor(bs,tmp)
+    if(!headless)monitor=await audit.monitor(bs,tmp)
     await view.goto('chrome://settings/performance')
     const mem=view.getByRole('switch',{name:'Memory Saver'})
     if(!await mem.isChecked())await mem.click()
@@ -83,14 +86,22 @@ async function measure(bs){
         const hz=await cadence(p)
         if(saver?hz>=24&&hz<=35:hz>=50)return hz
         if(!hz||i===2)return 0
+        if(parked)await view.goto('chrome://discards')
         await toggle.evaluate(b=>b.click())
+        if(parked)await view.goto('about:blank')
         await wait(400)
       }
     }
+    if(parked){
+      await view.goto('about:blank')
+      const controller=await c.newCDPSession(view)
+      await controller.send('Emulation.setFocusEmulationEnabled',{enabled:false})
+    }
     const created=c.waitForEvent('page')
-    await bs.send('Target.createTarget',{url:'about:blank',newWindow:true})
+    await bs.send('Target.createTarget',{url:'about:blank',newWindow:!parked})
     const p=await created
     await p.bringToFront()
+    if(parked)assert(await view.evaluate(()=>document.hidden))
     const read=await audit.observe(p)
     for(const saver of [false,true,false]){
       const hz=await mode(p,saver)
@@ -98,9 +109,13 @@ async function measure(bs){
       assert(hz)
     }
     for(const [index,[site,url]] of Object.entries(targets).entries()){
-      const row={site,windows:[]}
+      const row={site,headless,windows:[]}
       report.rows.push(row)
       try{
+        if(!headless&&!monitor.sample().active){
+          // Preserve normal foreground behavior. Never refocus the app mid-visit.
+          if(!report.rows.some(r=>r.skip==='focus'))await wait(1500)
+        }
         await p.goto('about:blank')
         assert(await mode(p,false))
         if(!blank){
@@ -116,12 +131,19 @@ async function measure(bs){
           const saver=((retry?Object.keys(sites).indexOf(site):index)+j)%2===1
           const hz=await mode(p,saver)
           if(!hz){row.skip='cadence';break}
-          await wait(500)
-          const start=await read(),a=monitor.sample()
+          if(parked){
+            assert(await view.evaluate(()=>document.hidden&&location.href==='about:blank'))
+            await wait(1500)
+          }else await wait(500)
+          const start=await read(),a=monitor?.sample()
           const stats=await measure(bs)
-          const foreground=audit.classify(a,monitor.sample(),start,await read())
+          const end=await read()
+          const foreground=headless?
+            {pageActive:!!(start.visible&&end.visible&&start.focus&&end.focus&&
+              start.losses===end.losses&&start.hides===end.hides)}:
+            audit.classify(a,monitor.sample(),start,end)
           row.windows.push({saver,hz,...stats,...foreground})
-          if(!foreground.foreground){row.skip='focus';break}
+          if(!(headless?foreground.pageActive:foreground.foreground)){row.skip='focus';break}
         }
       }catch(e){row.skip=e.name==='TimeoutError'?'timeout':'measurement error'}
       finally{console.error(site,row.skip||'ok',row.windows.map(x=>x.rate))}

@@ -15,7 +15,10 @@ async function monitor(bs,tmp){
     const [active,changes,busy,total]=line.split(' ').map(Number)
     latest={active,changes,busy,total,at:performance.now()}
   })
-  const close=()=>child.kill()
+  const close=()=>{
+    process.off('exit',close)
+    child.kill()
+  }
   process.once('exit',close)
   await once(lines,'line',{signal:AbortSignal.timeout(5000)})
   return {close,sample:()=>{

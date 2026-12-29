@@ -5,16 +5,19 @@ const {hash,root,lab,until,wait}=require('./lab.cjs')
 const {round}=require('../field-metrics.cjs')
 const audit=require('../lab/focus.cjs')
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict')
-assert(process.env.FEATHER_VISIBLE==='1'&&process.argv[2])
+const stress=process.argv.includes('--stress')
+assert((stress||process.env.FEATHER_VISIBLE==='1')&&process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
-const bounded=n=>['--enable-features=ProcessPerSiteUpToMainFrameThreshold:ProcessPerSiteMainFrameThreshold/'+n,
+const bounded=n=>stress?[
+  '--enable-features=MainFrameProcessReuseAllowIPAndLocalhost,ProcessPerSiteUpToMainFrameThreshold:ProcessPerSiteMainFrameThreshold/'+n,
+  '--disable-features=ProcessPerSiteSkipDevtoolsUsers,ProcessPerSiteForDSE'] : ['--enable-features=ProcessPerSiteUpToMainFrameThreshold:ProcessPerSiteMainFrameThreshold/'+n,
   '--disable-features=ProcessPerSiteForDSE']
 const guard='--feather-lab-protect-visible'
 const flags={base:[],two:bounded(2),four:bounded(4),protect2:[...bounded(2),guard],
   protect4:[...bounded(4),guard],repeat:[]}
-const report={flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const report={stress,flags,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const gates=new Map(),ready=new Set(),shows=[],results=new Map()
-function doc(id){
+function doc(id,steps){
   const input=document.querySelector('input')
   input.value='draft'+id
   const chars=document.body.innerText.length
@@ -44,7 +47,7 @@ function doc(id){
         }
       }else{
         // Each hidden page performs the same fixed task count.
-        for(let i=0;i<3400000;i++)sum+=Math.sqrt(i+id)
+        for(let i=0;i<steps;i++)sum+=Math.sqrt(i+id)
       }
       const ok=chars===document.body.innerText.length&&input.value==='draft'+id&&visible!==document.hidden
       await fetch('/done/'+step+'/'+id,{method:'POST',body:JSON.stringify({visible,gap,ok,sum})})
@@ -57,7 +60,7 @@ const server=http.createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store')
   if(name==='article'){
     res.setHeader('Content-Type','text/html')
-    return res.end(`<!doctype html><input><main>${'<article><h2>Story</h2><p>Reading text for this test page.</p></article>'.repeat(400)}</main><script>(${doc.toString()})(${Number(s)})</script>`)
+    return res.end(`<!doctype html><input><main>${'<article><h2>Story</h2><p>Reading text for this test page.</p></article>'.repeat(400)}</main><script>(${doc.toString()})(${Number(s)},${stress?40000000:3400000})</script>`)
   }
   if(name==='gate'){
     // Pending gates must not fill the HTTP/1 connection pool of one site.
@@ -76,7 +79,7 @@ const server=http.createServer((req,res)=>{
 })
 async function trial(roundIndex,arm){
   gates.clear();ready.clear();shows.length=0;results.clear()
-  const b=start(flags[arm],true)
+  const b=start(flags[arm],!stress)
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product
@@ -85,16 +88,17 @@ async function trial(roundIndex,arm){
     const port=server.address().port
     for(let i=0;i<5;i++){
       // Same origin. Four hidden documents plus the selected one.
-      const url='http://pool.test:'+port+'/article/'+i
+      const url=(stress?'http://127.0.0.1:':'http://pool.test:')+port+'/article/'+i
       const {targetId}=await b.send('Target.createTarget',{url,background:i>0})
       ids.push(targetId)
       if(i===0)await b.send('Target.closeTarget',{targetId:blank.targetId})
       await until(()=>ready.has(i))
+      if(stress)await wait(280)
     }
     await b.send('Target.activateTarget',{targetId:ids[0]})
-    watch=await audit.monitor(b,tmp)
+    if(!stress)watch=await audit.monitor(b,tmp)
     await wait(2500)
-    const a=watch.sample(),before=await b.sample(),phases=[]
+    const a=watch?.sample(),before=await b.sample(),phases=[]
     const targets=[0,1,4,0]
     for(let i=0;i<targets.length;i++){
       const id=targets[i],t=performance.now()
@@ -111,8 +115,8 @@ async function trial(roundIndex,arm){
       assert(runs.every((x,n)=>x.ok&&x.visible===(id===n)&&(x.visible||x.sum>0)))
       phases.push({id,switchMs,gap:round(runs[id].gap)})
     }
-    const after=await b.sample(),z=watch.sample()
-    const foreground=!!(a.active&&z.active&&a.changes===z.changes)
+    const after=await b.sample(),z=watch?.sample()
+    const foreground=stress?null:!!(a.active&&z.active&&a.changes===z.changes)
     console.error(roundIndex,arm,foreground,before.groups.renderer?.length,before.MiB,phases.map(x=>x.gap))
     return {round:roundIndex,arm,foreground,before,after,phases}
   }finally{watch?.close();await b.close()}

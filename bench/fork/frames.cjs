@@ -4,10 +4,11 @@ const {hash,root,lab,until,control,rate,wait}=require('./lab.cjs')
 const audit=require('../lab/focus.cjs')
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict')
 const {round}=require('../field-metrics.cjs')
-assert(process.env.FEATHER_VISIBLE==='1'&&process.argv[2])
+const headless=process.argv.includes('--headless')
+assert((headless||process.env.FEATHER_VISIBLE==='1')&&process.argv[2])
 const tmp=root(),start=lab(tmp,process.argv[2])
 const flags={base:[],idle:['--feather-lab-idle'],repeat:[]}
-const report={harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),flags,rows:[]}
+const report={headless,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),flags,rows:[]}
 function fixture(){
   let prev=0,last=0,frames=[]
   const g=document.querySelector('canvas').getContext('2d')
@@ -52,18 +53,20 @@ const server=http.createServer((req,res)=>{
     <p>Local article. Keep its text and controls.</p></main><script>(${fixture.toString()})()</script>`)
 })
 async function trial(r,arm){
-  const b=start(flags[arm],true)
+  const b=start(flags[arm],!headless)
   let watch
   try{
     report.browser=(await b.send('Browser.getVersion')).product
     const target=await until(async()=>(await b.targets()).find(t=>t.url==='about:blank'))
     const p=await b.attach(target.targetId)
-    watch=await audit.monitor(b,tmp)
+    await b.send('Target.activateTarget',{targetId:target.targetId})
+    if(!headless)watch=await audit.monitor(b,tmp)
     const cd=p.cd,read=fn=>control(p,fn)
     await cd('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/feather-lab'})
     await until(()=>read(()=>!!globalThis.stats).catch(()=>false))
     await wait(4000)
-    const a=watch.sample()
+    await read(()=>document.querySelector('input').setSelectionRange(5,5))
+    const a=watch?.sample()
     const before=await read(()=>stats())
     const l=await b.sample()
     await wait(3800)
@@ -87,11 +90,13 @@ async function trial(r,arm){
     const outside=await read(()=>stats())
     const check=await read(()=>({draft:document.querySelector('input').value==='drafta',
       clicked:window.clicked===true}))
-    const z=watch.sample()
+    const z=watch?.sample()
     const row={arm,round:r,before,quiet,active,back,outside,unlock,check,
       rate:rate(l,h),MiB:round((l.MiB+h.MiB)/2),
-      foreground:!!(a.active&&z.active&&a.changes===z.changes&&[before,quiet,active,back,outside].every(s=>s.visible&&s.focus))}
-    console.error(r,arm,quiet.hz,active.hz,back.hz,outside.hz,unlock,row.rate,row.foreground)
+      valid:(headless||!!(a.active&&z.active&&a.changes===z.changes))&&
+        [before,quiet,active,back,outside].every(s=>s.visible&&s.focus)}
+    if(!headless)row.foreground=row.valid
+    console.error(r,arm,quiet.hz,active.hz,back.hz,outside.hz,unlock,row.rate,row.valid)
     return row
   }finally{watch?.close();await b.close()}
 }

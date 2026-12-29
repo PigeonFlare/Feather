@@ -2,7 +2,7 @@
 
 Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Use Auto across HTTPS sites or choose individual sites and sections. There is no desktop app, account, telemetry or remote code.
 
-[Reduced-motion test](docs/calm.md) · [20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
+[Site-specific Calm results](docs/site-calm.md) · [Reduced-motion test](docs/calm.md) · [20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
 
 ## Install
 
@@ -14,7 +14,13 @@ This is an unpacked preview. It has not been published to the Chrome Web Store. 
 
 **Upgrading from before 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
 
-## Auto in 0.9.0
+## Calm in 0.10.0
+
+On the [Cloudflare homepage](https://www.cloudflare.com/), open Feather and choose **Pause background video** while the muted decorative loop is playing. The button appears only when the exact page and player qualify. Reopen Feather to resume. This affects just the current document, uses temporary tab access and never runs through Auto. Navigation, playback changes or changes to Feather's site settings release it. Reload the page if you disable or uninstall Feather during a hold.
+
+In [four live pairs](docs/site-calm.md) CPU fell 16–24% while viewing that video at the top of the page. Four other visits had no playing video to optimize. No general browsing gain has been established.
+
+## Auto
 
 - **For one site or section**, select **Auto** in the toolbar, then choose the site or current section.
 - **For automatic checks across HTTPS sites**, open **Settings → Auto on HTTPS sites**, approve Chrome’s access prompt and reload open tabs. This broader grant is optional. HTTP pages still require individual approval. Existing site and section rules take priority.

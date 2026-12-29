@@ -33,11 +33,13 @@ async function pair({c,view,bs,monitor},roundId){
   report.rows.push(row)
   try{
     const read=await audit.observe(p)
+    await p.addInitScript(()=>{window.featherTrialDownlink=navigator.connection?.downlink})
     const r=await p.goto(url,{waitUntil:'domcontentloaded',timeout:15000})
     await wait(4500)
     if(!r.ok()||p.url()!==url||/captcha|just a moment|access denied|before you continue|verify you are human/i.test(await p.title())){
       row.skip='unavailable';return false
     }
+    row.estimatedMbps=await p.evaluate(()=>window.featherTrialDownlink)
     const state=await p.evaluate(inspect),active=await p.evaluateHandle(()=>document.activeElement)
     const checkpoint=async()=>{
       const {text,controls,...sample}=await p.evaluate(inspect)
@@ -85,6 +87,18 @@ async function pair({c,view,bs,monitor},roundId){
     b.monitor=await audit.monitor(b.bs,tmp)
     await b.view.addScriptTag({url:new URL('calm-action.js',settings).href})
     await wait(40500)
+    if(process.argv.includes('--warm')){
+      // Reproduce the browsing order of the serial study. No network emulation.
+      report.warmup=['https://github.com/','https://www.apple.com/iphone/','https://stripe.com/']
+      for(const site of report.warmup){
+        const tab=await b.c.newPage()
+        try{
+          const r=await tab.goto(site,{waitUntil:'domcontentloaded',timeout:15000})
+          assert(r.ok())
+          await wait(3000)
+        }finally{await tab.close()}
+      }
+    }
     for(let i=0;i<4;i++)if(!await pair(b,i))break
     await b.verify(false)
     report.postflight=true

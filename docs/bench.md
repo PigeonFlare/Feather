@@ -34,6 +34,26 @@ The two strongest early cases, GitHub and Apple, were selected during round one.
 FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/calm-window.cjs "$UBOL" > build/calm-window.json
 ```
 
+### Site-specific Calm and direct pause
+
+Use the same unpacked uBlock Origin Lite directory as above. Run one benchmark at a time on macOS. These checks open a visible disposable browser, pre-grant only the test origins in a temporary extension and check Maximum Memory Saver and uBlock rulesets before and after. They do not write the extension directory.
+
+```sh
+node tests/site-calm.cjs
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/site-calm.cjs "$UBOL" > build/site.json 2> build/site.log
+node bench/site-report.cjs build/site.json
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/pause-screen.cjs "$UBOL" > build/hold.json
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/site-video.cjs "$UBOL" > build/site-video.json
+FEATHER_PUBLIC=1 FEATHER_VISIBLE=1 node bench/site-video.cjs "$UBOL" --warm > build/site-video-warm.json
+node bench/site-report.cjs build/site-video-warm.json --video
+```
+
+- The [serial comparison](site-calm.md) uses one foreground profile. It rotates the first arm and reverses order across rounds. Two controls estimate repeat variability within that profile. All strategies share cookies, cache and site variants. This does not balance every possible order or measure variation across profiles.
+- Chrome's simulated focus is disabled for the test page. An isolated observer counts blur and visibility changes. An external macOS helper compares the foreground app against the test browser via activation notifications and a 100 ms timer. It reports transitions and aggregate system CPU, without identifying any other app. Avoid interacting with the benchmark window. A short switch can be missed. Background work, thermal state, site updates and network timing can still affect the results.
+- The site comparison retries a focus interruption, a timeout or a missing early paint once if the browser is already frontmost. A failed trial remains in the raw data. Only complete foreground triples count. A CPU pass requires three valid triples and the earlier noise and win thresholds. Evaluate both CPU time and CPU per second. Check original counts, scroll, first paint, keyboard focus, pixel changes and restoration separately. Matching counts cannot establish identical content.
+- Direct pause uses an isolated script, a random order and two ten-second periods per page. One invocation scans only. The other also sets eligible playback rates to zero, then restores only rates it still owns. It never calls play. This is a feasibility screen of the action, with no actual toolbar click or user grant prompt. Stop if the local compatibility test exposes a broken indicator. No single pair qualifies a feature for release.
+- The video follow-up measures only Cloudflare’s homepage. The --warm option first visits GitHub, Apple and Stripe. The original cold run used the harness at eee8126. The warm run added initial downlink measurement and the optional warm-up. On each of four fresh documents, let playback settle, then alternate the order of one ten-second scan-only window and one ten-second hold. Require at least 10% and 20 CPU ms/s saved in at least three pairs, with zero foreground, text, focus, control or resume failures. Check that video frame counts stop advancing and then increase after release. Browser screenshots, site text, control labels and other apps’ identities are never saved.
+
 ### Extension implementation probes
 
 The [per-site investigation](calm-probe.md) uses a disposable copy of Feather. The lab files are never included in the shipped extension. The target list is the seven pages that passed the earlier stacked CPU screen. The harness gives the copy access only to those exact origins and registers the active strategy on one origin at a time. The browser-level reference is the only arm emulating reduced motion. The other five arms all receive the normal preference.

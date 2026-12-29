@@ -54,3 +54,11 @@ screen.rows[2].arms.site.skip='timeout'
 assert.equal(serial(screen).example.site.n,0)
 assert.throws(()=>serial({...screen,postflight:false}))
 console.log('PASS serial comparison requires verified foreground controls')
+const {video}=require('../bench/site-report.cjs')
+const warm=require('../bench/runs/site-video-warm-0.9.0.json')
+assert(video(warm).pass)
+assert(!video(require('../bench/runs/site-video-cold-0.9.0.json')).pass)
+const broken=structuredClone(warm)
+broken.rows[3].windows[0].restored.frames=broken.rows[3].windows[0].after.frames
+assert(!video(broken).pass)
+console.log('PASS motionless controls receive no credit and restoration is required in every pair')

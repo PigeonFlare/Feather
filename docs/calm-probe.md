@@ -16,6 +16,8 @@ The ability to register a main-world content script is documented in [Chrome's s
 
 ## Paired results
 
+**Method correction.** This first probe ran two batches per comparison. JS ran with the first control, while CSS and both ran with the second. Both controls always occupied the same profile, so their gap does not capture profile differences. The table retains the original two-control average for reproducibility. Compare the [serial follow-up](site-calm.md) before drawing conclusions about strategy order.
+
 The first four result columns after the control gap show changes in whole-browser CPU relative to the average of two controls. JS RAM is the change in time-weighted whole-browser footprint. Negative favors the experiment. The last two columns show the share of differing pixels in a scrolled crop compared with the browser reference and between controls. These are medians of paired observations. A matching crop does not prove equivalent behavior, including keyboard access, playback, interaction, other viewport sizes or earlier frames.
 
 | Site | CPU control gap | Chrome | JS | CSS | Both | JS RAM | JS vs Chrome pixels | Control pixels |
@@ -31,7 +33,7 @@ The first four result columns after the control gap show changes in whole-browse
 Bold CPU values passed the [same threshold](bench.md#extension-implementation-probes) as before. It requires a median reduction of at least 10% against each control, a reduction greater than the control gap and wins against both controls by at least 10% in two of three rounds. The data screen promising cases. Three repeats on selected pages cannot establish broad savings.
 
 - **GitHub and Apple** passed with JS in all three rounds. The scrolled crops matched Chrome's reference, but GitHub still had six in-view animations at the earlier check and Apple had three. Chrome's reference had zero on both. Apple also used 14.4% more mean memory under JS, compared with a 2.0% gap between controls. The Chrome reference rose 15.7% in the same experiment.
-- **Stripe** passed with JS in all three rounds. Its scrolled crop differed from Chrome's by 2.29%, below the 2.65% control difference. This cannot establish exact visual parity.
+- **Stripe** passed with JS in all three rounds. Its scrolled crop differed from Chrome’s by 2.28–2.31% each round. Motion in the controls makes their 2.65% difference a poor reason to dismiss that repeatable discrepancy.
 - **Cloudflare** benefited from the combined approach. CSS alone saved CPU but left the playing video in view. JS and the combination both matched Chrome's no-playing-video observation.
 - **Notion** used 15.2% more CPU with JS. Adding CSS reduced that penalty but did not clear the threshold. **Steam, Mozilla and Notion** also failed the CPU screen under Chrome's own emulation in this run. These results weaken the earlier seven-site finding. The two runs differed in browser automation, installed extensions, warm caches and site content. The CPU differences cannot all be attributed to implementation quality.
 

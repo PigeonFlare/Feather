@@ -43,9 +43,27 @@ function analyze(data){
   }
   return output
 }
-module.exports={analyze}
+function video(data){
+  assert(data.postflight&&data.rulesets.length)
+  const pairs=data.rows.map(row=>{
+    const {hold,scan}=Object.fromEntries(row.windows.map(x=>[x.mode,x]))
+    if(!hold||!scan)return {round:row.round,valid:false}
+    const safe=[hold,scan].every(x=>x.quality.foreground&&x.release==='released'&&
+      [x.before,x.after,x.restored].every(y=>y.sameFocus&&y.sameText&&y.sameControls&&y.focus&&y.visible&&
+        y.paused===false&&y.height===x.before.height)&&x.restored.speed===1&&x.restored.frames>x.after.frames)
+    const valid=safe&&hold.initial==='held'&&scan.initial==='running'&&scan.after.frames>scan.before.frames&&
+      hold.before.speed===0&&hold.after.speed===0&&hold.after.frames===hold.before.frames
+    if(!valid)return {round:row.round,valid:false}
+    const saved=scan.rate-hold.rate,pct=100*saved/scan.rate
+    return {round:row.round,valid,win:saved>=20&&pct>=10,saved:round(saved),pct:round(pct),ram:round(hold.mean-scan.mean)}
+  })
+  const complete=pairs.length===4&&pairs.every((p,i)=>p.valid&&p.round===i)
+  const pass=complete&&pairs.filter(p=>p.win).length>=3
+  return {pairs,pass,...(complete?{saved:median(pairs.map(p=>p.saved)),pct:median(pairs.map(p=>p.pct)),ram:median(pairs.map(p=>p.ram))}:{})}
+}
+module.exports={analyze,video}
 if(require.main===module){
-  const result=analyze(JSON.parse(require('node:fs').readFileSync(process.argv[2])))
+  const result=(process.argv.includes('--video')?video:analyze)(JSON.parse(require('node:fs').readFileSync(process.argv[2])))
   if(!process.argv.includes('--short'))console.log(JSON.stringify(result,null,2))
   else for(const [site,arms] of Object.entries(result)){
     for(const [arm,x] of Object.entries(arms))console.log(site,arm,x.n,x.cpu?.delta,x.rate?.delta,x.rate?.gap,x.rate?.pass,

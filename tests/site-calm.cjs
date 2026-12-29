@@ -16,9 +16,16 @@ const counterexample=`<!doctype html>
 <script src="${asset}"></script><button>Continue</button>
 <script>document.querySelector('button').id=demo?'quiet':'moving'</script>`
 ;(async()=>{
-  const b=await chromium.launch({channel:'chromium',args:['--host-resolver-rules=MAP * ~NOTFOUND']})
+  const {stage,url}=require('../bench/lab/calm-stage.cjs')
+  const tmp=fs.mkdtempSync(require('node:os').tmpdir()+'/calm-check-')
+  const ext=tmp+'/extension'
+  stage(ext,['https://www.cloudflare.com/*'])
+  let b
   try{
-    const p=await b.newPage({reducedMotion:'no-preference',serviceWorkers:'block'})
+    b=await chromium.launchPersistentContext(tmp+'/profile',{channel:'chromium',headless:true,reducedMotion:'no-preference',
+      args:['--host-resolver-rules=MAP * ~NOTFOUND','--disable-extensions-except='+ext,'--load-extension='+ext]})
+    const popup=b.pages()[0]
+    const p=await b.newPage()
     const read=await observe(p)
     await p.route('**/*',route=>{
       const url=route.request().url()
@@ -171,5 +178,30 @@ const counterexample=`<!doctype html>
     }
     console.log('PASS on-demand video action restores only its own rate and releases listeners')
     for(const name of ['site-start.js','site-cloud.js','hold.js'])assert(!fs.existsSync(__dirname+'/../extension/'+name))
-  }finally{await b.close()}
+    await p.evaluate(()=>insert())
+    await p.waitForFunction(()=>v.readyState>=3&&v.currentTime>0)
+    const open=async()=>popup.goto(new URL('popup.html',url).href)
+    await open()
+    const button=popup.locator('#calm')
+    await button.waitFor({state:'visible',timeout:3000})
+    await button.evaluate(el=>el.click())
+    await p.waitForFunction(()=>v.playbackRate===0,null,{timeout:2000})
+    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='release')
+    await popup.reload()
+    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='release')
+    await button.evaluate(el=>el.click())
+    await p.waitForFunction(()=>v.playbackRate===1,null,{timeout:2000})
+    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='hold')
+    await button.evaluate(el=>el.click())
+    await p.waitForFunction(()=>v.playbackRate===0,null,{timeout:2000})
+    await popup.evaluate(()=>Feather.change('pause',{value:true}))
+    await p.waitForFunction(()=>v.playbackRate===1,null,{timeout:2000})
+    await popup.evaluate(()=>Feather.change('pause',{value:false}))
+    assert.deepEqual(await popup.evaluate(async()=>(await Feather.get()).sites),{})
+    await p.evaluate(()=>history.pushState({},'','/other'))
+    await popup.reload()
+    await popup.waitForFunction(()=>!document.querySelector('#pause').disabled)
+    assert(!await button.isVisible())
+    console.log('PASS staged popup holds and releases video, forgets on pause and ignores other paths')
+  }finally{await b?.close();fs.rmSync(tmp,{recursive:true,force:true})}
 })()

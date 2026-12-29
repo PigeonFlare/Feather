@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Feather",
   "description": "Choose where to defer images, reduce video buffering, pause decorations and limit prerendering. All settings stay local.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAx1cVdI/mcm++IgaGUDoq19oy0b0JJzYGsj9GCRn917CIy8jHTlHkkRato8tdybev9ypoqkoBGNo4TVJg1OLCayLi2ZZZBvGkfFkpFhD28Xzw2Q0R2rD5GKygxWQFz3IuBuc6Eao8Ipay7yoMXaLPGbB7iSi6aOCMRNBt5Cze8SK/QnZsA/hNRIIAhMjBECYKd4aE0qFJrBBQHN/M1tj+CwRWztLhL76RMdi+4yapLQguU5OQZ1jkD5pnVEJggLpg9qtdAZs6ktZ5vC5ivnh1eikTSixNrC4WJ3aIiOqmKf5uiPYSr/qDrCSLyyR/XDrwGKZ2nv0/6tGaUsgrziZ87wIDAQAB",
   "permissions": ["activeTab", "scripting", "storage"],

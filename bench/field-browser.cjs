@@ -46,9 +46,10 @@ async function configure(profile,dirs,addon,blocker,sites,verify=false){
   }finally{await c.close()}
 }
 
-function connect(profile,dirs){
+function connect(profile,dirs,visible=false){
+  if(visible)assert(process.env.FEATHER_VISIBLE==='1')
   const b=spawn(chromium.executablePath(),['--user-data-dir='+profile,'--remote-debugging-pipe',
-    '--headless','--mute-audio','--no-first-run','--no-default-browser-check','--disable-sync',
+    ...(visible?[]:['--headless']),'--mute-audio','--no-first-run','--no-default-browser-check','--disable-sync',
     '--disable-background-networking','--disable-component-update','--window-size=1280,800',
     ...dirs,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe']})
   const pending=new Map(),worlds=new Map()
@@ -119,4 +120,4 @@ async function prepare(profile,addon,blocker,sites){
       verify:async()=>assert.deepEqual(await configure(profile,dirs,addon,blocker,sites,true),state)}
   }catch(e){await b.close();throw e}
 }
-module.exports={prepare,manifest,wait}
+module.exports={prepare,manifest,wait,connect}

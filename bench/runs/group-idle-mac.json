@@ -1,0 +1,564 @@
+{
+  "harness": "6739d11b25cd807deed7914d69aaccb6410d6c1a50eb18b1e7a00534c78ede7d",
+  "browserHarness": "32c482c35b69ef13219c1c0582dbe2bdad7af0b15d94870be59d0ec552892316",
+  "rows": [
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 0,
+      "mode": "open",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 875.37,
+          "n": 32,
+          "ms": 138.01
+        },
+        {
+          "cpuMs": 162.93,
+          "MiB": 850.96,
+          "n": 32,
+          "ms": 2004.89
+        },
+        {
+          "cpuMs": 307.55,
+          "MiB": 847.43,
+          "n": 32,
+          "ms": 4007.79
+        },
+        {
+          "cpuMs": 512.97,
+          "MiB": 817.13,
+          "n": 32,
+          "ms": 6007.66
+        },
+        {
+          "cpuMs": 656.4,
+          "MiB": 818.26,
+          "n": 32,
+          "ms": 8008.98
+        }
+      ],
+      "cpuRate": 83.4,
+      "returnMs": 18.77,
+      "requests": 1
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 0,
+      "mode": "collapse",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 917.32,
+          "n": 33,
+          "ms": 7.86
+        },
+        {
+          "cpuMs": 130.15,
+          "MiB": 756.82,
+          "n": 33,
+          "ms": 2006.77
+        },
+        {
+          "cpuMs": 247.46,
+          "MiB": 756.9,
+          "n": 33,
+          "ms": 4009.88
+        },
+        {
+          "cpuMs": 402.86,
+          "MiB": 721.65,
+          "n": 33,
+          "ms": 6004.94
+        },
+        {
+          "cpuMs": 500.71,
+          "MiB": 719.76,
+          "n": 33,
+          "ms": 8005.42
+        }
+      ],
+      "cpuRate": 62.61,
+      "returnMs": 14.38,
+      "requests": 1
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 0,
+      "mode": "discard",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 1005.69,
+          "n": 32,
+          "ms": 2.99
+        },
+        {
+          "cpuMs": 116.81,
+          "MiB": 748.63,
+          "n": 32,
+          "ms": 2005.59
+        },
+        {
+          "cpuMs": 202.08,
+          "MiB": 748.49,
+          "n": 32,
+          "ms": 4005.8
+        },
+        {
+          "cpuMs": 337.37,
+          "MiB": 712.91,
+          "n": 32,
+          "ms": 6005.97
+        },
+        {
+          "cpuMs": 437.13,
+          "MiB": 712.9,
+          "n": 32,
+          "ms": 8005.75
+        }
+      ],
+      "cpuRate": 54.62,
+      "returnMs": 27.03,
+      "requests": 2
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 1,
+      "mode": "collapse",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 997.49,
+          "n": 32,
+          "ms": 3.91
+        },
+        {
+          "cpuMs": 133.16,
+          "MiB": 740.74,
+          "n": 32,
+          "ms": 2004.66
+        },
+        {
+          "cpuMs": 248.57,
+          "MiB": 740.82,
+          "n": 32,
+          "ms": 4003.9
+        },
+        {
+          "cpuMs": 381.57,
+          "MiB": 707.18,
+          "n": 32,
+          "ms": 6004.87
+        },
+        {
+          "cpuMs": 478.47,
+          "MiB": 705.29,
+          "n": 32,
+          "ms": 8005.15
+        }
+      ],
+      "cpuRate": 59.8,
+      "returnMs": 10,
+      "requests": 1
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 1,
+      "mode": "discard",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 1011.02,
+          "n": 32,
+          "ms": 6.97
+        },
+        {
+          "cpuMs": 174.85,
+          "MiB": 753.51,
+          "n": 32,
+          "ms": 2008.18
+        },
+        {
+          "cpuMs": 303.9,
+          "MiB": 753.35,
+          "n": 32,
+          "ms": 4009.6
+        },
+        {
+          "cpuMs": 468.92,
+          "MiB": 718.38,
+          "n": 32,
+          "ms": 6009.81
+        },
+        {
+          "cpuMs": 599.52,
+          "MiB": 718.24,
+          "n": 32,
+          "ms": 8011.36
+        }
+      ],
+      "cpuRate": 74.9,
+      "returnMs": 37.33,
+      "requests": 2
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 1,
+      "mode": "open",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 987.04,
+          "n": 32,
+          "ms": 5.75
+        },
+        {
+          "cpuMs": 179.55,
+          "MiB": 882.8,
+          "n": 32,
+          "ms": 2012.12
+        },
+        {
+          "cpuMs": 331.43,
+          "MiB": 882.91,
+          "n": 32,
+          "ms": 4011.1
+        },
+        {
+          "cpuMs": 506.37,
+          "MiB": 848.84,
+          "n": 32,
+          "ms": 6010.91
+        },
+        {
+          "cpuMs": 633.03,
+          "MiB": 836.7,
+          "n": 32,
+          "ms": 8007.06
+        }
+      ],
+      "cpuRate": 79.12,
+      "returnMs": 14.51,
+      "requests": 1
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 2,
+      "mode": "discard",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 0,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 20,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 1018.68,
+          "n": 33,
+          "ms": 5.14
+        },
+        {
+          "cpuMs": 160.23,
+          "MiB": 764.98,
+          "n": 33,
+          "ms": 2006.11
+        },
+        {
+          "cpuMs": 280.91,
+          "MiB": 764.87,
+          "n": 33,
+          "ms": 4005.23
+        },
+        {
+          "cpuMs": 396.47,
+          "MiB": 728.6,
+          "n": 33,
+          "ms": 6005.86
+        },
+        {
+          "cpuMs": 472.04,
+          "MiB": 728.59,
+          "n": 33,
+          "ms": 8004.85
+        }
+      ],
+      "cpuRate": 59.01,
+      "returnMs": 47.1,
+      "requests": 2
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 2,
+      "mode": "open",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 904.24,
+          "n": 32,
+          "ms": 3.34
+        },
+        {
+          "cpuMs": 131.24,
+          "MiB": 861.98,
+          "n": 32,
+          "ms": 2002.67
+        },
+        {
+          "cpuMs": 238.5,
+          "MiB": 860.79,
+          "n": 32,
+          "ms": 4004.48
+        },
+        {
+          "cpuMs": 367.23,
+          "MiB": 824.9,
+          "n": 32,
+          "ms": 6002.96
+        },
+        {
+          "cpuMs": 460.8,
+          "MiB": 825.15,
+          "n": 32,
+          "ms": 8002.73
+        }
+      ],
+      "cpuRate": 57.6,
+      "returnMs": 12.41,
+      "requests": 1
+    },
+    {
+      "browser": "Chrome/161.0.8219.4",
+      "round": 2,
+      "mode": "collapse",
+      "before": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 0,
+        "discarded": 0,
+        "collapsed": false
+      },
+      "start": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "end": {
+        "loaded": 20,
+        "active": 0,
+        "frozen": 20,
+        "discarded": 0,
+        "collapsed": true
+      },
+      "foreground": true,
+      "samples": [
+        {
+          "cpuMs": 0,
+          "MiB": 797.57,
+          "n": 33,
+          "ms": 7.21
+        },
+        {
+          "cpuMs": 142.26,
+          "MiB": 749.9,
+          "n": 33,
+          "ms": 2008.08
+        },
+        {
+          "cpuMs": 260.11,
+          "MiB": 750.06,
+          "n": 33,
+          "ms": 4007.8
+        },
+        {
+          "cpuMs": 435.41,
+          "MiB": 714.65,
+          "n": 33,
+          "ms": 6011.92
+        },
+        {
+          "cpuMs": 553.05,
+          "MiB": 711.99,
+          "n": 33,
+          "ms": 8011.08
+        }
+      ],
+      "cpuRate": 69.1,
+      "returnMs": 18.28,
+      "requests": 1
+    }
+  ]
+}

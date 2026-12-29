@@ -1,0 +1,67 @@
+{
+  "sites": {
+    "normalFirst": "about:blank",
+    "saverFirst": "about:blank"
+  },
+  "parked": true,
+  "headless": false,
+  "rows": [
+    {
+      "site": "normalFirst",
+      "headless": false,
+      "windows": [
+        {
+          "saver": false,
+          "hz": 116.6,
+          "ms": 4003.11,
+          "rate": 1.43,
+          "renderRate": 0.11,
+          "foreground": false,
+          "changes": 0,
+          "blurs": 0,
+          "hides": 0,
+          "systemBusyPct": 7.9
+        }
+      ],
+      "check": {
+        "chars": 0,
+        "challenge": false
+      },
+      "skip": "focus"
+    },
+    {
+      "site": "saverFirst",
+      "headless": false,
+      "windows": [
+        {
+          "saver": true,
+          "hz": 30,
+          "ms": 4002.98,
+          "rate": 4.86,
+          "renderRate": 0.13,
+          "foreground": false,
+          "changes": 0,
+          "blurs": 0,
+          "hides": 0,
+          "systemBusyPct": 11.47
+        }
+      ],
+      "check": {
+        "chars": 0,
+        "challenge": false
+      },
+      "skip": "focus"
+    }
+  ],
+  "blocker": "2026.1228.1533",
+  "harness": "abde7ac85d2b9253f61ea703f584db9bc0524de04f4ba3a9a25e7527eef173de",
+  "browser": "161.0.8219.4",
+  "rulesets": [
+    "ublock-filters",
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "urlhaus-full"
+  ]
+}

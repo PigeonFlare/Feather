@@ -10,6 +10,18 @@ function reading(row){
   const cpu=delta('rate'),renderer=delta('renderRate')
   return {site:row.site,cpu,renderer,pass:cpu.every(x=>x>=50)}
 }
+// Replace only a failed visit and only with a complete visit to that same URL.
+function merge(first,retry){
+  for(const k of ['browser','blocker','headless','parked'])assert.equal(first[k]??false,retry[k]??false)
+  assert.deepEqual(first.rulesets,retry.rulesets)
+  const rows=first.rows.map(x=>{
+    const y=retry.rows.find(r=>r.site===x.site)
+    if(reading(x)||!y||!reading(y))return x
+    assert.equal(first.sites[x.site],retry.sites[x.site])
+    return y
+  })
+  return {...first,rows}
+}
 function summarize(data,background=false){
   const rows=data.rows.filter(x=>x.valid!==false&&(background?x.background===true:x.foreground!==false&&x.active!==false))
   const med=(xs,fn)=>median(xs.map(fn))
@@ -24,15 +36,16 @@ function summarize(data,background=false){
     phases:row.samples.map(x=>({mode:x.mode,...x.last,activeWindow:x.foreground,background:x.background,
       memory:med(x.points,p=>p.MiB),cpu:x.cpu,renderers:x.points.at(-1).groups.renderer.length}))}))
   if(!data.flags){
-    const modes=data.releaseStudy?['discard','release','repeat','noReserve']:
+    const modes=data.graceStudy?['discard','grace','repeat']:data.releaseStudy?['discard','release','repeat','noReserve']:
       data.discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
     return Object.fromEntries(modes.map(mode=>{
       const v=rows.filter(x=>x.mode===mode)
       if(!v.length)return [mode,{valid:0}]
       const m=k=>med(v,x=>med(x.points.slice(-5),k))
-      const recovery=v.flatMap(x=>x.returns||[])
+      const recovery=v.flatMap(x=>x.returns?.map((y,i)=>({...y,expected:x.fast&&i===0?3:2}))||[])
       const extra=recovery.length?{
-        reads:recovery.length,passes:recovery.filter(y=>y.check==='11111'&&y.requests===2).length,
+        fast:data.graceStudy?med(v,x=>x.fast.ms):undefined,
+        reads:recovery.length,passes:recovery.filter(y=>y.check==='11111'&&y.requests===y.expected).length,
         reloadMs:med(recovery,x=>x.ms),p95Reload:recovery.map(x=>x.ms).sort((a,b)=>a-b)[Math.ceil(recovery.length*.95)-1],
         reloadCPU:med(v,x=>x.afterReturn.cpuMs-x.points.at(-1).cpuMs)
       }:{}
@@ -70,9 +83,13 @@ function summarize(data,background=false){
     return [arm,r]
   }))
 }
-if(require.main===module)for(const file of process.argv.slice(2)){
+if(require.main===module&&process.argv[2]==='--merge'){
+  assert.equal(process.argv.length,5)
+  const [first,retry]=process.argv.slice(3).map(file=>JSON.parse(fs.readFileSync(file)))
+  console.log(JSON.stringify(summarize(merge(first,retry))))
+}else if(require.main===module)for(const file of process.argv.slice(2)){
   const data=JSON.parse(fs.readFileSync(file))
   console.log(file,JSON.stringify(summarize(data)))
   if(data.rows.some(r=>r.background))console.log('Background window',JSON.stringify(summarize(data,true)))
 }
-module.exports={reading,summarize}
+module.exports={reading,summarize,merge}

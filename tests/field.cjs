@@ -125,3 +125,34 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
   assert.equal(summarize({rows}).open.valid,0)
   console.log('PASS separate app states and exclude switched visits')
 }
+
+{
+  const {reading,summarize}=require('../bench/fork/report.cjs')
+  const windows=[false,true,false,true].map(saver=>({saver,hz:saver?30:60,pageActive:true,
+    rate:saver?50:105,renderRate:saver?5:55}))
+  assert.equal(reading({windows}),null)
+  assert(reading({headless:true,windows}).pass)
+  windows[2].pageActive=false
+  assert.equal(reading({headless:true,windows}),null)
+  const arm={mode:'grace',active:true,background:false,cpuRate:8,end:{frozen:0,discarded:20},
+    points:[{MiB:360,cpuMs:40,groups:{renderer:[1,2]}}],fast:{ms:85},returnMs:105,
+    afterReturn:{cpuMs:75},returns:[{check:'11111',requests:3,ms:105},
+      {check:'11111',requests:2,ms:145},{check:'10111',requests:2,ms:98}]}
+  const r=summarize({releaseStudy:true,graceStudy:true,rows:[arm]}).grace
+  assert.deepEqual([r.passes,r.reads,r.fast,r.p95Reload,r.reloadCPU],[2,3,85,145,35])
+  console.log('PASS headless focus and restoration checks including early re-discard')
+}
+
+{
+  const {merge}=require('../bench/fork/report.cjs')
+  const windows=[true,false,true,false].map(saver=>({saver,foreground:true,
+    hz:saver?30:120,rate:saver?1:64,renderRate:saver?1:60}))
+  const visit={site:'one',windows}
+  const retry={sites:{one:'https://example.test/'},rows:[visit]}
+  const first={...retry,rows:[{site:'one',skip:'focus'}]}
+  assert.equal(merge(first,retry).rows[0],visit)
+  assert.equal(merge(retry,{...retry,rows:[{...visit,x:1}]}).rows[0],visit)
+  assert.throws(()=>merge(first,{...retry,headless:true}))
+  assert.throws(()=>merge(first,{...retry,sites:{one:'https://different.test/'}}))
+  console.log('PASS retain valid originals and match retries across launch modes and sites')
+}

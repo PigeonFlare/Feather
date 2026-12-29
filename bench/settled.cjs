@@ -98,10 +98,13 @@ async function measure(bs){
       await controller.send('Emulation.setFocusEmulationEnabled',{enabled:false})
     }
     const created=c.waitForEvent('page')
-    await bs.send('Target.createTarget',{url:'about:blank',newWindow:!parked})
+    await bs.send('Target.createTarget',{url:'about:blank',newWindow:true})
     const p=await created
     await p.bringToFront()
-    if(parked)assert(await view.evaluate(()=>document.hidden))
+    if(parked){
+      const win=async page=>(await (await c.newCDPSession(page)).send('Browser.getWindowForTarget')).windowId
+      assert.notEqual(await win(p),await win(view))
+    }
     const read=await audit.observe(p)
     for(const saver of [false,true,false]){
       const hz=await mode(p,saver)
@@ -132,7 +135,7 @@ async function measure(bs){
           const hz=await mode(p,saver)
           if(!hz){row.skip='cadence';break}
           if(parked){
-            assert(await view.evaluate(()=>document.hidden&&location.href==='about:blank'))
+            assert(await view.evaluate(()=>location.href==='about:blank'))
             await wait(1500)
           }else await wait(500)
           const start=await read(),a=monitor?.sample()

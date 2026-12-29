@@ -7,11 +7,12 @@ const fs=require('node:fs'),http=require('node:http'),assert=require('node:asser
 assert(process.env.FEATHER_VISIBLE==='1'&&process.argv[2])
 const exe=process.argv[2],tmp=root(),ext=tmp+'/panel',seed=tmp+'/seed'
 const start=lab(tmp,exe)
-const releaseStudy=process.argv.includes('--release-study')
+const graceStudy=process.argv.includes('--grace-study')
+const releaseStudy=graceStudy||process.argv.includes('--release-study')
 const discardStudy=releaseStudy||process.argv.includes('--discard-study')
-const order=releaseStudy?['discard','release','repeat','noReserve']:
+const order=graceStudy?['discard','grace','repeat']:releaseStudy?['discard','release','repeat','noReserve']:
   discardStudy?['discard','inPlace','close']:['empty','open','collapse','discard']
-const report={releaseStudy,discardStudy,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const report={graceStudy,releaseStudy,discardStudy,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const loads=new Map(),signals=new Map(),checks=new Map()
 function restoreProbe(id){
   const key='row'+id
@@ -68,7 +69,8 @@ async function memorySaver(verify){
 }
 async function trial(round,mode){
   loads.clear();signals.clear()
-  const flags=mode==='release'?['--feather-lab-release-on-discard']:
+  const flags=mode==='grace'?['--feather-lab-discard-grace']:
+    mode==='release'?['--feather-lab-release-on-discard']:
     mode==='noReserve'?['--disable-features=TransientKeepAlivePolicy']:
     mode==='inPlace'?['--enable-features=WebContentsDiscard']:[]
   const b=start([...flags,'--disable-extensions-except='+ext,'--load-extension='+ext],true,seed)
@@ -120,17 +122,33 @@ async function trial(round,mode){
         await chrome.tabs.remove(ids)
         globalThis.ids=[]
       }
-      if(['discard','inPlace','noReserve','release','repeat'].includes(m))for(const id of ids)await chrome.tabs.discard(id)
+      if(['discard','inPlace','noReserve','release','repeat','grace'].includes(m))for(const id of ids)await chrome.tabs.discard(id)
     },mode)
-    const a=watch.sample(),t=performance.now()
-    const times=releaseStudy?[4,10,20,25,30,35,40]:[4,10,20,30,40,45,50,55,60]
+    const a=watch.sample()
+    let fast
+    if(graceStudy){
+      // A separate immediate return. Discard the test tab again after
+      // reloading it. An old timer must not apply to the new navigation.
+      signals.clear()
+      checks.clear()
+      await wait(800)
+      const begin=performance.now()
+      await read(()=>chrome.tabs.update(ids[0],{active:true}))
+      fast={ms:Math.round((await until(()=>signals.get(0)))-begin),
+        check:checks.get(0),requests:loads.get(0)}
+      await read(()=>chrome.tabs.update(panel,{active:true}))
+      await wait(300)
+      await read(()=>chrome.tabs.discard(ids[0]))
+    }
+    const t=performance.now()
+    const times=graceStudy?[2,7,10,15,20,25,30]:releaseStudy?[4,10,20,25,30,35,40]:[4,10,20,30,40,45,50,55,60]
     for(const s of times){
       await wait(Math.max(0,t+s*1000-performance.now()))
       await mark(s)
     }
     const z=watch.sample(),end=await counts()
     const background=!a.active&&!z.active&&a.changes===z.changes
-    const row={round,mode,points,before,end,background,active:!!(a.active&&z.active&&a.changes===z.changes),
+    const row={round,mode,fast,points,before,end,background,active:!!(a.active&&z.active&&a.changes===z.changes),
       cpuRate:rate(points.at(-5),points.at(-1))}
     if(discardStudy){
       row.flags=flags
@@ -170,7 +188,7 @@ async function trial(round,mode){
     await memorySaver(false)
     await memorySaver(true)
     await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
-    for(let r=0;r<(releaseStudy?4:3);r++)for(let i=0;i<order.length;i++){
+    for(let r=0;r<(releaseStudy&&!graceStudy?4:3);r++)for(let i=0;i<order.length;i++){
       const x=await trial(r,order[(i+r)%order.length])
       report.rows.push(x)
     }

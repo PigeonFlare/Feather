@@ -3,7 +3,8 @@
 const {hash,root,lab,until,control,wait}=require('./lab.cjs')
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict')
 const tmp=root(),ext=tmp+'/controller',start=lab(tmp,process.argv[2])
-const report={harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
+const grace=process.argv.includes('--grace-study')
+const report={grace,harness:hash(__filename),common:hash(__dirname+'/lab.cjs'),rows:[]}
 const events=[],requests=new Map()
 async function page(kind){
   const state=document.querySelector('input')
@@ -56,7 +57,7 @@ const server=http.createServer((req,res)=>{
 async function trial(kind,enabled){
   events.length=0
   requests.clear()
-  const flags=enabled?['--feather-lab-release-on-discard']:[]
+  const flags=enabled?[grace?'--feather-lab-discard-grace':'--feather-lab-release-on-discard']:[]
   if(kind==='shared')flags.push('--process-per-site')
   if(kind==='noPolicy')flags.push('--disable-features=TransientKeepAlivePolicy')
   if(kind==='legacy')flags.push('--disable-features=WebContentsDiscard')
@@ -68,22 +69,25 @@ async function trial(kind,enabled){
     const create=k=>read(async url=>(await chrome.tabs.create({url,active:true})).id,
       'http://tab.test:'+server.address().port+'/'+k)
     const seen=k=>until(()=>events.find(x=>x.kind===k))
-    const tab=await create(kind)
+    let tab=await create(kind)
     const first=await seen(kind)
     assert(first.first&&!first.discarded&&first.session&&first.history&&first.child)
     const peer=await create('peer')
     await seen('peer')
     const returns=[]
-    for(const pause of [1600,0,850]){
+    for(const pause of (grace?[0,850,6500]:[1600,0,850])){
       events.length=0
-      assert(await read(async id=>(await chrome.tabs.discard(id)).discarded,tab))
+      const result=await read(id=>chrome.tabs.discard(id),tab)
+      assert(result.discarded&&Number.isInteger(result.id))
+      const replaced=tab!==result.id
+      tab=result.id
       if(pause)await wait(pause)
       await read(id=>chrome.tabs.update(id,{active:true}),tab)
       const state=await seen(kind)
       events.length=0
       await read(id=>chrome.tabs.update(id,{active:true}),peer)
       const other=await seen('peer')
-      returns.push({pause,state,peerUnchanged:other.first&&!other.discarded&&other.input&&
+      returns.push({pause,replaced,state,peerUnchanged:other.first&&!other.discarded&&other.input&&
         other.session&&other.history&&requests.get('peer')===1})
     }
     const passed=returns.every(({state:x,peerUnchanged})=>peerUnchanged&&!x.first&&

@@ -1,0 +1,653 @@
+{
+  "grace": false,
+  "harness": "49114626058eb39cd72abdd301ab711ef7652c27e546e1c0f3dbce2ae2e000d6",
+  "common": "031d024670d4207ecfeeefa40373f563fce94ee06de447421f89657309e3d675",
+  "rows": [
+    {
+      "kind": "plain",
+      "enabled": false,
+      "flags": [],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "plain",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "plain",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "shared",
+      "enabled": false,
+      "flags": [
+        "--process-per-site"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "shared",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard",
+        "--process-per-site"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "shared",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "child",
+      "enabled": false,
+      "flags": [],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "child",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "child",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "worker",
+      "enabled": false,
+      "flags": [],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "worker",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "worker",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "noPolicy",
+      "enabled": false,
+      "flags": [
+        "--disable-features=TransientKeepAlivePolicy"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "noPolicy",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard",
+        "--disable-features=TransientKeepAlivePolicy"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": false,
+          "state": {
+            "kind": "noPolicy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "legacy",
+      "enabled": false,
+      "flags": [
+        "--disable-features=WebContentsDiscard"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    },
+    {
+      "kind": "legacy",
+      "enabled": true,
+      "flags": [
+        "--feather-lab-release-on-discard",
+        "--disable-features=WebContentsDiscard"
+      ],
+      "returns": [
+        {
+          "pause": 1600,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 0,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        },
+        {
+          "pause": 850,
+          "replaced": true,
+          "state": {
+            "kind": "legacy",
+            "first": false,
+            "discarded": true,
+            "session": true,
+            "history": true,
+            "input": true,
+            "child": true
+          },
+          "peerUnchanged": true
+        }
+      ],
+      "passed": true,
+      "loads": 4,
+      "peerLoads": 1
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113"
+}

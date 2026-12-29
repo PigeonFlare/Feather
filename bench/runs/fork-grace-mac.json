@@ -1,0 +1,5620 @@
+{
+  "graceStudy": true,
+  "releaseStudy": true,
+  "discardStudy": true,
+  "harness": "419d785df3c92f5a40b2e9e48246c38701389c489a30f256e47eeef3453aa09a",
+  "common": "031d024670d4207ecfeeefa40373f563fce94ee06de447421f89657309e3d675",
+  "rows": [
+    {
+      "round": 0,
+      "mode": "discard",
+      "fast": {
+        "ms": 103,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 7948,
+          "cpuMs": 0,
+          "MiB": 369.44,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 14959.3,
+          "cpuMs": 10855.99,
+          "MiB": 1568.65,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 18218.39,
+          "cpuMs": 11956.84,
+          "MiB": 1371.24,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 23226.19,
+          "cpuMs": 12390.62,
+          "MiB": 1292.43,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 26220.91,
+          "cpuMs": 12551.73,
+          "MiB": 1291.12,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 31220.57,
+          "cpuMs": 12877.99,
+          "MiB": 1224.46,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 36223.07,
+          "cpuMs": 13450.2,
+          "MiB": 958.74,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 41223.62,
+          "cpuMs": 13619.82,
+          "MiB": 958.77,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 46223.15,
+          "cpuMs": 13735.81,
+          "MiB": 958.45,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 59.2,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 93,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 93,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 48056.46,
+        "cpuMs": 17862.17,
+        "MiB": 1326.09,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 0,
+      "mode": "grace",
+      "fast": {
+        "ms": 100,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 52239.51,
+          "cpuMs": 0,
+          "MiB": 362.84,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 59256.17,
+          "cpuMs": 10843.56,
+          "MiB": 1476.12,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 62522.02,
+          "cpuMs": 12197.63,
+          "MiB": 1292.91,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 67521.11,
+          "cpuMs": 12891.7,
+          "MiB": 611.09,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 70521.11,
+          "cpuMs": 12990.25,
+          "MiB": 609.21,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 75522.25,
+          "cpuMs": 13159.17,
+          "MiB": 605.17,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 80521.88,
+          "cpuMs": 13615.02,
+          "MiB": 336.62,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 85520.83,
+          "cpuMs": 13635.09,
+          "MiB": 336.64,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 90520.29,
+          "cpuMs": 13647.4,
+          "MiB": 336.26,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 32.86,
+      "flags": [
+        "--feather-lab-discard-grace"
+      ],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 2044,
+          "count": 285,
+          "buckets": [
+            {
+              "low": 0,
+              "high": 1,
+              "count": 20
+            },
+            {
+              "low": 7,
+              "high": 8,
+              "count": 244
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 148,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 148,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 139,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 142,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 139,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 142,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 146,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 142,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 156,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 150,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 151,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 93834.95,
+        "cpuMs": 20021.53,
+        "MiB": 1363.12,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            3,
+            62,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 0,
+      "mode": "repeat",
+      "fast": {
+        "ms": 96,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 98015.65,
+          "cpuMs": 0,
+          "MiB": 364.62,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 105033.28,
+          "cpuMs": 10927.46,
+          "MiB": 1494.91,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 108294.4,
+          "cpuMs": 12224.57,
+          "MiB": 1316.98,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 113297.48,
+          "cpuMs": 12836.09,
+          "MiB": 1234.01,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 116296.1,
+          "cpuMs": 12996.47,
+          "MiB": 1232.95,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 121297.02,
+          "cpuMs": 13208.92,
+          "MiB": 1225.35,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 126298.42,
+          "cpuMs": 13682.45,
+          "MiB": 956.79,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 131297.45,
+          "cpuMs": 13730.38,
+          "MiB": 956.82,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 136297.18,
+          "cpuMs": 13777.12,
+          "MiB": 956.45,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 39.03,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 93,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 93,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 88,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 138130.78,
+        "cpuMs": 17895.52,
+        "MiB": 1401.07,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "mode": "grace",
+      "fast": {
+        "ms": 106,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 142313.66,
+          "cpuMs": 0,
+          "MiB": 364.06,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 149326.01,
+          "cpuMs": 10801.14,
+          "MiB": 1510.55,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 152602.54,
+          "cpuMs": 12185.17,
+          "MiB": 1298.04,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 157604.98,
+          "cpuMs": 13010.83,
+          "MiB": 617,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 160606.14,
+          "cpuMs": 13121.49,
+          "MiB": 616.62,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 165606.63,
+          "cpuMs": 13315.04,
+          "MiB": 608.92,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 170603.61,
+          "cpuMs": 13743.69,
+          "MiB": 336.31,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 175604.88,
+          "cpuMs": 13764.32,
+          "MiB": 336.28,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 180606.69,
+          "cpuMs": 13779.32,
+          "MiB": 335.9,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 32.89,
+      "flags": [
+        "--feather-lab-discard-grace"
+      ],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 2051,
+          "count": 286,
+          "buckets": [
+            {
+              "low": 0,
+              "high": 1,
+              "count": 20
+            },
+            {
+              "low": 7,
+              "high": 8,
+              "count": 245
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 150,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 150,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 151,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 149,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 146,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 151,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 150,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 147,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 183951.67,
+        "cpuMs": 20180.43,
+        "MiB": 1360.24,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            3,
+            62,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "mode": "repeat",
+      "fast": {
+        "ms": 105,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 188123.84,
+          "cpuMs": 0,
+          "MiB": 359.06,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 195139.65,
+          "cpuMs": 10950.15,
+          "MiB": 1565.46,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 198405.37,
+          "cpuMs": 12342.24,
+          "MiB": 1367.59,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 203404.38,
+          "cpuMs": 12982.21,
+          "MiB": 1292.71,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 206406.56,
+          "cpuMs": 13182.9,
+          "MiB": 1290.87,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 211405.75,
+          "cpuMs": 13460.67,
+          "MiB": 1283.29,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 216405.57,
+          "cpuMs": 13974.21,
+          "MiB": 1016.57,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 221405.08,
+          "cpuMs": 14077.92,
+          "MiB": 1016.59,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 226406.27,
+          "cpuMs": 14178.54,
+          "MiB": 1016.21,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 49.78,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 92,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 92,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 88,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 91,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 74,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 228248.66,
+        "cpuMs": 18327.8,
+        "MiB": 1396.27,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "mode": "discard",
+      "fast": {
+        "ms": 99,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 232456.98,
+          "cpuMs": 0,
+          "MiB": 365,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 239470.87,
+          "cpuMs": 11049.65,
+          "MiB": 1566.9,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 242738.38,
+          "cpuMs": 12443.06,
+          "MiB": 1382.29,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 247738.83,
+          "cpuMs": 13149.46,
+          "MiB": 1293.49,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 250738.61,
+          "cpuMs": 13367.19,
+          "MiB": 1292.57,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 255736.86,
+          "cpuMs": 13691.13,
+          "MiB": 1285.02,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 260737.26,
+          "cpuMs": 14241.65,
+          "MiB": 1019.84,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 265737.03,
+          "cpuMs": 14411.75,
+          "MiB": 1019.85,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 270735.16,
+          "cpuMs": 14480.16,
+          "MiB": 1019.48,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 55.66,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 89,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 89,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 88,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 272545.97,
+        "cpuMs": 18589.14,
+        "MiB": 1402.95,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "mode": "repeat",
+      "fast": {
+        "ms": 102,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 276694.32,
+          "cpuMs": 0,
+          "MiB": 360.58,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 283708.07,
+          "cpuMs": 10879.26,
+          "MiB": 1563.7,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 286973.81,
+          "cpuMs": 12323.03,
+          "MiB": 1374.57,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 291974.25,
+          "cpuMs": 12967.31,
+          "MiB": 1289.49,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 294977.64,
+          "cpuMs": 13151.43,
+          "MiB": 1287.93,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 299972.7,
+          "cpuMs": 13426.59,
+          "MiB": 1282.09,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 304971.3,
+          "cpuMs": 13964.56,
+          "MiB": 1015.46,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 309974.8,
+          "cpuMs": 14079.63,
+          "MiB": 1015.49,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 314974.09,
+          "cpuMs": 14191.61,
+          "MiB": 1015.13,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 52.02,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 90,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 90,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 76,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 91,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 73,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 89,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 87,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 75,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 82,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 316814.5,
+        "cpuMs": 18331.61,
+        "MiB": 1397.6,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "mode": "discard",
+      "fast": {
+        "ms": 101,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 321053.01,
+          "cpuMs": 0,
+          "MiB": 363.61,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 328070.89,
+          "cpuMs": 11012.91,
+          "MiB": 1563.77,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 331341.31,
+          "cpuMs": 12418.85,
+          "MiB": 1371.4,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 336339.25,
+          "cpuMs": 13123.77,
+          "MiB": 1289.56,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 339338.46,
+          "cpuMs": 13353.1,
+          "MiB": 1288.45,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 344339.32,
+          "cpuMs": 13685.75,
+          "MiB": 1282.62,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 349337.3,
+          "cpuMs": 14236.14,
+          "MiB": 1015.52,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 354338.45,
+          "cpuMs": 14329.42,
+          "MiB": 1015.54,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 359337.96,
+          "cpuMs": 14419.09,
+          "MiB": 1015.18,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              3,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 53.3,
+      "flags": [],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 9310,
+          "count": 1303,
+          "buckets": [
+            {
+              "low": 7,
+              "high": 8,
+              "count": 1282
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 93,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 93,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 77,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 86,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 78,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 88,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 80,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 84,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 79,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 85,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 81,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 73,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 83,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 361175.47,
+        "cpuMs": 18579.77,
+        "MiB": 1396.82,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            3,
+            6,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "mode": "grace",
+      "fast": {
+        "ms": 102,
+        "check": "11111",
+        "requests": 2
+      },
+      "points": [
+        {
+          "stage": "controller",
+          "at": 365361.6,
+          "cpuMs": 0,
+          "MiB": 361.37,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": "loaded",
+          "at": 372369.87,
+          "cpuMs": 11051.9,
+          "MiB": 1570.02,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "at": 375637.33,
+          "cpuMs": 12513.77,
+          "MiB": 1380.29,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              3,
+              4,
+              5,
+              6,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 7,
+          "at": 380639.02,
+          "cpuMs": 13395.07,
+          "MiB": 617.62,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 10,
+          "at": 383636.07,
+          "cpuMs": 13569.58,
+          "MiB": 617.26,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 15,
+          "at": 388634.03,
+          "cpuMs": 13855.21,
+          "MiB": 609.64,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              41,
+              3,
+              4,
+              5,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 20,
+          "at": 393634.94,
+          "cpuMs": 14419.48,
+          "MiB": 339.23,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 25,
+          "at": 398638.59,
+          "cpuMs": 14559.24,
+          "MiB": 339.25,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 30,
+          "at": 403634.25,
+          "cpuMs": 14595.98,
+          "MiB": 338.87,
+          "groups": {
+            "browser": [
+              1
+            ],
+            "renderer": [
+              12,
+              3,
+              42,
+              8
+            ],
+            "GPU": [
+              9
+            ],
+            "network.mojom.NetworkService": [
+              10
+            ],
+            "storage.mojom.StorageService": [
+              11
+            ]
+          }
+        }
+      ],
+      "before": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "end": {
+        "tabs": 21,
+        "active": 0,
+        "loaded": 0,
+        "frozen": 0,
+        "discarded": 20
+      },
+      "background": true,
+      "active": false,
+      "cpuRate": 51.32,
+      "flags": [
+        "--feather-lab-discard-grace"
+      ],
+      "shutdown": [
+        {
+          "name": "BrowserRenderProcessHost.FastShutdownIfPossible.DelayReason",
+          "sum": 2044,
+          "count": 285,
+          "buckets": [
+            {
+              "low": 0,
+              "high": 1,
+              "count": 20
+            },
+            {
+              "low": 7,
+              "high": 8,
+              "count": 244
+            },
+            {
+              "low": 16,
+              "high": 17,
+              "count": 21
+            }
+          ]
+        }
+      ],
+      "returnMs": 150,
+      "requests": 3,
+      "returns": [
+        {
+          "ms": 150,
+          "check": "11111",
+          "requests": 3
+        },
+        {
+          "ms": 144,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 149,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 143,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 140,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 146,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 150,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 152,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 146,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 145,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 147,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 141,
+          "check": "11111",
+          "requests": 2
+        },
+        {
+          "ms": 148,
+          "check": "11111",
+          "requests": 2
+        }
+      ],
+      "recovered": {
+        "tabs": 21,
+        "active": 1,
+        "loaded": 20,
+        "frozen": 0,
+        "discarded": 0
+      },
+      "afterReturn": {
+        "at": 406970.35,
+        "cpuMs": 21042.46,
+        "MiB": 1369.73,
+        "groups": {
+          "browser": [
+            1
+          ],
+          "renderer": [
+            12,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            3,
+            62,
+            42,
+            8
+          ],
+          "GPU": [
+            9
+          ],
+          "network.mojom.NetworkService": [
+            10
+          ],
+          "storage.mojom.StorageService": [
+            11
+          ]
+        }
+      }
+    }
+  ],
+  "browser": "Chrome/159.0.8154.113"
+}

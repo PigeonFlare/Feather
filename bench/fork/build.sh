@@ -3,10 +3,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 : "${1:?Specify an empty scratch directory outside the Feather checkout}"
-case "${2:-discard}" in
+case "${2:-grace}" in
+  grace) patch="$here/grace.patch" ;;
   discard) patch="$here/discard.patch" ;;
   initial) patch="$here/experiment.patch" ;;
-  *) echo "Use discard or initial" >&2; exit 2 ;;
+  *) echo "Use grace, discard or initial" >&2; exit 2 ;;
 esac
 [[ "$(uname -sm)" == "Darwin arm64" ]]
 xcodebuild -version

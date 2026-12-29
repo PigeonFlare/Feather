@@ -21,7 +21,7 @@ This is an unpacked preview. No Chrome Web Store approval is implied. For an exi
 | Galleries with reserved slots populated later | **Load media later** lets Chrome defer eligible distant images. Existing downloads cannot be undone. |
 | Repeating, offscreen CSS decoration | **Pause distant decorations** is experimental and off by default. It can alter animation events. |
 | Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |
-| Editors, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
+| Editors, interactive grids, video sites, quiet pages, ordinary scrolling | Leave off. On a mixed site, use **Always skip** to exclude a section such as `/mail`. |
 
 **Where Chrome takes over**
 

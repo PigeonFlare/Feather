@@ -73,9 +73,40 @@ async function run(mode,verify){
     const record={...await p.evaluate(()=>({loaders:window.ads?.length||0,similarScript:!!window.other})),heapMiB:end.JSHeapUsedSize/1048576,threadMs:end.ThreadTime*1000,footprintMiB:memory}
     if(verify && mode==='on'){
       await control.goto(settings)
-      const other=await c.newPage()
-      await check(other,base,2)
-      await other.close()
+      // Separators other than a query must not turn a different URL into a match.
+      const allowed=await p.evaluate(async url=>{
+        const loaded=[]
+        for(const suffix of ['/helper.js',';v=2',':extra','-extra.js']){
+          const script=document.createElement('script')
+          script.src=url+suffix
+          await new Promise(resolve=>{
+            script.onload=()=>{loaded.push(suffix);resolve()}
+            script.onerror=resolve
+            document.body.append(script)
+          })
+        }
+        return loaded
+      },loaders[1])
+      assert.deepEqual(allowed,['/helper.js',';v=2',':extra','-extra.js'])
+      const count=()=>control.evaluate(async()=>(await FeatherFilter.rules()).length)
+      for(const via of ['repair','enable']){
+        const other=await c.newPage()
+        await check(other,base,2)
+        await other.bringToFront()
+        await control.evaluate(async site=>{
+          const [tab]=await chrome.tabs.query({active:true,currentWindow:true})
+          await Feather.filter('enable',site,tab.id)
+        },site)
+        assert.equal(await count(),4)
+        await other.close()
+        await p.bringToFront()
+        if(via==='repair'){
+          await control.reload()
+          await control.evaluate(()=>Feather.ready)
+        }else await control.evaluate(([site,id])=>Feather.filter('enable',site,id),[site,tabId])
+        assert.equal(await count(),2)
+        await check(p,base,0)
+      }
       await check(p,base.replace('127.0.0.1','localhost'),2)
       await check(p,base,0)
       await control.evaluate(()=>Feather.change('pause',{value:true}))

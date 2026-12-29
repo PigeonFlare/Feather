@@ -8,6 +8,10 @@ const site='http://127.0.0.1'
 const settings='chrome-extension://alkjknbhelnfomokompjbddfhbhiljdb/settings.html'
 const server=http.createServer((req,res)=>{
   res.writeHead(200,{'Content-Type':'text/html'})
+  if(req.url==='/motion')return res.end(fixture('reader').replace('</main>',
+    '</main><style>i{display:block;height:20px;animation:test 1s infinite}@keyframes test{to{color:red}}</style><i aria-hidden="true"></i>'))
+  if(req.url==='/grid')return res.end('<!doctype html><main role="grid"><div aria-hidden="true"></div></main>')
+  if(req.url==='/icon')return res.end('<!doctype html><main><i aria-hidden="true">★</i></main>')
   res.end(fixture('reader'))
 })
 async function main(){
@@ -50,6 +54,34 @@ async function main(){
       try{return !!await chrome.tabs.sendMessage(id,{command:'status'},{frameId:0})}
       catch{return false}
     },await tabId())
+    for(const path of ['/grid','/icon']){
+      await page.goto(base+path)
+      assert.equal(await hasController(),false)
+    }
+    await control.evaluate(site=>Feather.change('set',{site,motion:true}),site)
+    const files=await control.evaluate(async()=>
+      (await chrome.scripting.getRegisteredContentScripts()).find(s=>s.id==='feather_motion_only').js)
+    assert.deepEqual(files,['gate.js','common.js','motion.js','page.js'])
+    await page.goto(base+'/motion')
+    const paused=()=>page.waitForFunction(()=>document.getAnimations().some(a=>a.playState==='paused'))
+    await paused()
+    await trigger()
+    assert.equal(await blocks().count(),0)
+    const toggleRender=async render=>control.evaluate(([site,tabId,render])=>
+      Feather.change('set',{site,tabId,motion:true,render}),[site,await tabId(),render])
+    await toggleRender(true)
+    await trigger()
+    await blocks().waitFor({state:'attached'})
+    await toggleRender(false)
+    await paused()
+    await blocks().waitFor({state:'detached'})
+    await control.evaluate(()=>Feather.change('pause',{value:true}))
+    await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState==='running'))
+    await control.evaluate(async site=>{
+      await Feather.change('set',{site,render:true})
+      await Feather.change('pause',{value:false})
+    },site)
+    console.log('PASS grid and icon early exits, motion-only group, live upgrades and rollback')
     await page.goto(base+'/edit/account-key?draft=keep#fragment')
     await trigger()
     await blocks().waitFor({state:'attached'})

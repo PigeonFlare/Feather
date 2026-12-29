@@ -1,4 +1,64 @@
-# Feather 0.5 performance report
+# Feather 0.5.1 performance report
+
+## What changed
+
+This build keeps motion-only registration, batched animation reads and writes, simpler media and application checks, closed-tab cleanup and an early exit for grid applications. It preserves per-effect keyframe checks, computed styles, the bounded DOM walk, JSON validation and exact ad URL matching. One shorter distance applies to rendering only. See the [test instructions](docs/bench.md).
+
+The [installed comparison](bench/runs/selected-0.5.1.json) ran three rotations of 16 focused cases on Apple silicon with Chrome for Testing 161.0.8219.4. Each cell opened a fresh browser. Both extensions ran Balanced with all three page options on. Filtering was off. CPU is the median renderer main-thread time in ms and RAM is the median sum of renderer footprints in MiB. Positive deltas indicate extra work or memory. Small samples cannot establish universal gains.
+
+| Case | Stock CPU | 0.5 CPU | 0.5.1 CPU | CPU vs 0.5 | RAM vs 0.5 |
+|---|---:|---:|---:|---:|---:|
+| resize | 653.5 | 188.4 | 179.5 | -4.7% | -0.7 |
+| spreadsheet | 116.5 | 108.5 | 111.3 | +2.5% | -0.1 |
+| grid | 121.0 | 127.1 | 132.8 | +4.5% | +0.5 |
+| read | 62.8 | 68.0 | 65.3 | -3.9% | +0.9 |
+| column | 661.5 | 183.2 | 181.0 | -1.2% | -1.1 |
+| forms | 23.1 | 25.0 | 25.7 | +3.0% | -2.3 |
+| transform | 26.2 | 32.0 | 31.3 | -2.3% | -0.1 |
+| loops | 132.8 | 54.4 | 53.9 | -0.9% | +0.0 |
+| motion | 105.0 | 36.6 | 38.1 | +4.3% | +2.0 |
+| late | 51.4 | 38.9 | 40.1 | +3.0% | +0.0 |
+| gallery | 51.6 | 39.8 | 37.9 | -4.9% | +0.3 |
+| heading | 48.9 | 38.9 | 38.4 | -1.4% | +1.3 |
+| loaded | 54.0 | 52.7 | 52.8 | +0.3% | -0.8 |
+| pair | 88.9 | 93.7 | 96.1 | +2.5% | +0.3 |
+| triple | 112.2 | 123.2 | 125.7 | +2.0% | +0.2 |
+| burst | 149.8 | 132.7 | 131.7 | -0.7% | -0.2 |
+
+Compared with 0.5, the clearest CPU improvement was repeated resizing at 4.7% less main-thread time, faster in all three rounds. The renderer footprint showed no consistent general improvement. The grid took 5.7 ms longer than 0.5 and 11.8 ms longer than stock in this small comparison. Grid protection keeps the application untouched. It does not establish a speedup. The original spreadsheet case did not reproduce its earlier 8.7 ms gap against stock.
+
+## Where the changes help
+
+A [separate eight-pair test](bench/runs/activation-0.5.1.json) used the raw engine to scan blocks containing a button at the end. Structural rejection before style checks took 1.81 ms compared with 5.68 ms, faster in eight of eight pairs. Restoring 160 animations took 0.62 ms down from 1.34 ms. Restoring 360 took 1.06 ms down from 3.26 ms. Both improved in eight of eight pairs. Activation itself was slightly slower at 360 loops, 13.12 ms against 12.76 ms. We kept batching for the lower cost of restoring animations when Feather steps aside.
+
+The regression suite covers fixed and sticky descendants in scoped CSS, live regions, logical overflow, traversal depth, animations sharing a name with different keyframes, malformed and escaped profile events, exact URL scope and cleanup of closed tabs. These protections matter even when removing them would reduce measured CPU.
+
+## Cost before a page opts out
+
+The spreadsheet already declares an application role. The new grid has a grid role and an empty decorative icon. In a [separate eight-pair comparison](bench/runs/overhead-0.5.1.json) both cases exited before installing page listeners. Chrome created an isolated world on every enabled page and none on paused pages. The table shows the median of enabled minus paused within each pair. These are measurements for this setup, not fixed V8 costs.
+
+| Workload | Startup CPU Δ ms | 32 edits CPU Δ ms | Used JS heap Δ KiB |
+|---|---:|---:|---:|
+| spreadsheet | +1.49 | -2.37 | +350 |
+| grid | +1.97 | -1.71 | +357 |
+
+Neither page used an active optimization during editing. Negative edit deltas can reflect ordinary timing variation. Section exclusions avoid injecting scripts at navigation. A runtime check can only stop further work. Use an exclusion for a frequent app section or leave the host off.
+
+## Rendering distance
+
+The [initial paired test](bench/runs/distance-0.5.1.json) changed only the rendering margin. The mixed sequence varied, so the [follow-up](bench/runs/mixed-0.5.1.json) added 12 pairs to its original six. Each row measures raw engine activation plus 32 foreground frames. The engine verified geometry and screenshots matched after undo. The live extension waits for repeated width changes before rendering in Balanced.
+
+| Sequence | Previous margin CPU ms | Shorter margin CPU ms | Shorter margin wins |
+|---|---:|---:|---:|
+| resize | 83.0 | 73.5 | 6/6 |
+| scroll | 45.9 | 36.2 | 5/6 |
+| combined | 51.1 | 53.4 | 8/18 |
+
+With an 800 px viewport, the first eligible text block can now start at 1,600 px from the top instead of 2,400 px. This targets sustained reflows. The mixed sequence cost an additional 2.3 ms at the median. The media threshold stayed at 2,400 px. The test uses synthetic content and does not measure real-world battery life.
+
+---
+
+## Historical Feather 0.5 report
 
 **Use Feather selectively.** The clearest savings come from repeated reflows, eligible delayed image requests and offscreen paint loops. Some workloads pay a small setup cost with no benefit. There is no way to predict every site or the end of a burst of layout changes in advance.
 

@@ -23,6 +23,21 @@ globalThis.FeatherFilter=(()=>{
       return opts.skip?.length && (host===domain || host.endsWith('.'+domain))
     })
   }
+  // Session rules survive tab closure. Clean them only during a user action.
+  async function obsolete(current,replaceId){
+    if(!current.length)return []
+    const open=new Set((await chrome.tabs.query({})).map(t=>t.id))
+    return current.filter(r=>{
+      const ids=r.condition.tabIds
+      return ids?.length && (ids.includes(replaceId) || !ids.some(id=>open.has(id)))
+    }).map(r=>r.id)
+  }
+  async function prune(){
+    const current=await rules()
+    if(!current.length)return
+    const removeRuleIds=await obsolete(current)
+    if(removeRuleIds.length)await chrome.declarativeNetRequest.updateSessionRules({removeRuleIds})
+  }
   async function enable(site,tabId){
     const api=chrome.declarativeNetRequest
     if(!api?.RuleConditionKeys?.TOP_DOMAINS)throw Error('This feature requires Chrome 145 or newer.')
@@ -33,7 +48,7 @@ globalThis.FeatherFilter=(()=>{
     const host=new URL(site).hostname
     const current=await rules()
     const used=new Set(current.map(r=>r.id))
-    const removeRuleIds=current.filter(r=>matches(r,tabId)).map(r=>r.id)
+    const removeRuleIds=await obsolete(current,tabId)
     let id=0
     const addRules=loaders.map(url=>{
       do { id++ } while(used.has(id))
@@ -51,5 +66,5 @@ globalThis.FeatherFilter=(()=>{
     const origins=access.origins.filter(origin=>!state.sites[origin.slice(0,-2)])
     await chrome.permissions.remove({permissions:access.permissions,origins})
   }
-  return {access,overlaps,active,clear,enable,revoke,rules}
+  return {access,overlaps,active,clear,prune,enable,revoke,rules}
 })()

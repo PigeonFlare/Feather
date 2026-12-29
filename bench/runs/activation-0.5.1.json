@@ -1,0 +1,279 @@
+{
+  "browser": "161.0.8219.4",
+  "digest": {
+    "prior": {
+      "engine": "34da5437cd5edef6a5bdbbfde27c28f3365c9d92c22a1ce6c59e0307a33fa380",
+      "motion": "633a5154b697f02d8f54ba32fdfc68ac64bb186d9b5974ed06f0cf3667551122"
+    },
+    "current": {
+      "engine": "037c2043caf7a76c8bd0218f1eb5c7ce3cc0bdc66aa20fb586f4892e2f633f2f",
+      "motion": "a2eaa1dcc64c7c64981360146794128a2585dbd9efb595fe142e4558b3214c18"
+    }
+  },
+  "rows": [
+    {
+      "task": "interactive",
+      "prior": {
+        "activate": 7.337,
+        "stop": 0.507
+      },
+      "current": {
+        "activate": 2.81,
+        "stop": 0.246
+      }
+    },
+    {
+      "task": "motion160",
+      "prior": {
+        "activate": 11.625,
+        "stop": 1.502
+      },
+      "current": {
+        "activate": 7.444,
+        "stop": 0.769
+      }
+    },
+    {
+      "task": "motion360",
+      "prior": {
+        "activate": 14.035,
+        "stop": 3.489
+      },
+      "current": {
+        "activate": 14.986,
+        "stop": 1.109
+      }
+    },
+    {
+      "task": "interactive",
+      "current": {
+        "activate": 1.953,
+        "stop": 0.221
+      },
+      "prior": {
+        "activate": 5.689,
+        "stop": 0.211
+      }
+    },
+    {
+      "task": "motion160",
+      "current": {
+        "activate": 6.796,
+        "stop": 0.626
+      },
+      "prior": {
+        "activate": 6.997,
+        "stop": 1.343
+      }
+    },
+    {
+      "task": "motion360",
+      "current": {
+        "activate": 14.149,
+        "stop": 1.138
+      },
+      "prior": {
+        "activate": 13.335,
+        "stop": 3.298
+      }
+    },
+    {
+      "task": "interactive",
+      "prior": {
+        "activate": 5.71,
+        "stop": 0.192
+      },
+      "current": {
+        "activate": 1.778,
+        "stop": 0.221
+      }
+    },
+    {
+      "task": "motion160",
+      "prior": {
+        "activate": 6.676,
+        "stop": 1.303
+      },
+      "current": {
+        "activate": 6.936,
+        "stop": 0.609
+      }
+    },
+    {
+      "task": "motion360",
+      "prior": {
+        "activate": 12.284,
+        "stop": 3.23
+      },
+      "current": {
+        "activate": 13.166,
+        "stop": 1.022
+      }
+    },
+    {
+      "task": "interactive",
+      "current": {
+        "activate": 1.797,
+        "stop": 0.189
+      },
+      "prior": {
+        "activate": 5.562,
+        "stop": 0.198
+      }
+    },
+    {
+      "task": "motion160",
+      "current": {
+        "activate": 7.096,
+        "stop": 0.645
+      },
+      "prior": {
+        "activate": 7.485,
+        "stop": 1.498
+      }
+    },
+    {
+      "task": "motion360",
+      "current": {
+        "activate": 13.054,
+        "stop": 0.898
+      },
+      "prior": {
+        "activate": 12.709,
+        "stop": 3.217
+      }
+    },
+    {
+      "task": "interactive",
+      "prior": {
+        "activate": 5.585,
+        "stop": 0.198
+      },
+      "current": {
+        "activate": 1.798,
+        "stop": 0.201
+      }
+    },
+    {
+      "task": "motion160",
+      "prior": {
+        "activate": 6.84,
+        "stop": 1.301
+      },
+      "current": {
+        "activate": 6.475,
+        "stop": 0.584
+      }
+    },
+    {
+      "task": "motion360",
+      "prior": {
+        "activate": 12.573,
+        "stop": 3.16
+      },
+      "current": {
+        "activate": 13.067,
+        "stop": 1.089
+      }
+    },
+    {
+      "task": "interactive",
+      "current": {
+        "activate": 1.81,
+        "stop": 0.253
+      },
+      "prior": {
+        "activate": 5.679,
+        "stop": 0.173
+      }
+    },
+    {
+      "task": "motion160",
+      "current": {
+        "activate": 7.024,
+        "stop": 0.56
+      },
+      "prior": {
+        "activate": 6.767,
+        "stop": 1.204
+      }
+    },
+    {
+      "task": "motion360",
+      "current": {
+        "activate": 12.315,
+        "stop": 0.921
+      },
+      "prior": {
+        "activate": 12.816,
+        "stop": 3.129
+      }
+    },
+    {
+      "task": "interactive",
+      "prior": {
+        "activate": 5.748,
+        "stop": 0.216
+      },
+      "current": {
+        "activate": 1.808,
+        "stop": 0.184
+      }
+    },
+    {
+      "task": "motion160",
+      "prior": {
+        "activate": 6.992,
+        "stop": 1.361
+      },
+      "current": {
+        "activate": 7.307,
+        "stop": 0.679
+      }
+    },
+    {
+      "task": "motion360",
+      "prior": {
+        "activate": 13.173,
+        "stop": 3.359
+      },
+      "current": {
+        "activate": 14.663,
+        "stop": 1.121
+      }
+    },
+    {
+      "task": "interactive",
+      "current": {
+        "activate": 1.864,
+        "stop": 0.19
+      },
+      "prior": {
+        "activate": 5.62,
+        "stop": 0.185
+      }
+    },
+    {
+      "task": "motion160",
+      "current": {
+        "activate": 6.522,
+        "stop": 0.582
+      },
+      "prior": {
+        "activate": 6.182,
+        "stop": 1.34
+      }
+    },
+    {
+      "task": "motion360",
+      "current": {
+        "activate": 12.334,
+        "stop": 0.953
+      },
+      "prior": {
+        "activate": 12.26,
+        "stop": 3.335
+      }
+    }
+  ]
+}

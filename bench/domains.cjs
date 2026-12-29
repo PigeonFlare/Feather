@@ -3,6 +3,8 @@ const pages={
   short:'<main><article><h1>Today</h1><p>One short paragraph</p></article></main>',
   editor:'<main><div contenteditable="true">Draft</div></main>',
   spreadsheet:'<main role="application"><table>'+('<tr>'+'<td>12</td>'.repeat(24)+'</tr>').repeat(100)+'</table></main>',
+  grid:'<main><table role="grid"><tr><th><button>Sort<i aria-hidden="true"></i></button></th></tr>'+
+    ('<tr>'+'<td tabindex="-1">12</td>'.repeat(24)+'</tr>').repeat(100)+'</table></main>',
   canvas:'<canvas width="800" height="600"></canvas>',
   player:'<video muted autoplay></video><canvas width="320" height="240"></canvas>',
   feed:'<main><ol aria-live="polite"><li>Welcome</li></ol></main>',
@@ -35,6 +37,11 @@ async function exercise(name){
     await new Promise(requestAnimationFrame)
     const t=performance.now()
     if(ctx){ctx.fillStyle='rgb('+i+',30,50)';ctx.fillRect(0,0,320,240)}
+    if(name==='grid'){
+      const cell=$('table').rows[i+1].cells[0]
+      cell.focus({preventScroll:true})
+      cell.textContent=i
+    }
     if(name==='spreadsheet')$('table').rows[i].cells[0].textContent=i
     if(name==='editor')$('[contenteditable]').append('x')
     if(name==='feed')$('ol').append(document.createElement('li'))
@@ -50,6 +57,7 @@ async function exercise(name){
   const checks={
     player:$('video')?.paused===false,editor:$('[contenteditable]')?.innerText==='Draft'+'x'.repeat(32),
     chat:$('textarea')?.value.length===32,spreadsheet:$('table')?.rows[31].cells[0].textContent==='31',
+    grid:name!=='grid'||(document.activeElement===$('table').rows[32].cells[0]&&document.activeElement.textContent==='31'),
     feed:document.querySelectorAll('li').length===33,heap:window.retained?.[31][0]===31,cpu:result>0,
     shadow:$('test-app')?.shadowRoot.querySelector('input').value.length===32,
     frame:$('iframe')?.contentDocument.querySelector('p').textContent==='31',

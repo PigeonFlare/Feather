@@ -2,15 +2,18 @@
 // without starting a background renderer on install, startup or each edit.
 (() => {
 const {siteOf,get,pattern} = Feather
-const scriptFiles=motion=>['gate.js','common.js','engine.js','policy.js',...(motion?['motion.js']:[]),'page.js']
+const scriptFiles=id=>id==='feather_motion_only'
+  ? ['gate.js','common.js','motion.js','page.js']
+  : ['gate.js','common.js','engine.js','policy.js',...(id==='feather_motion'?['motion.js']:[]),'page.js']
+const groupFor=opts=>opts.motion?(opts.render||opts.lazy?'feather_motion':'feather_motion_only'):'feather_main'
 async function allowed(site) {
   return chrome.permissions.contains({ origins:[pattern(site)] })
 }
 async function reconcile(state) {
   // Let Chrome match hosts directly, without waking a worker on each navigation.
-  const groups={feather_main:[],feather_motion:[]}
+  const groups={feather_main:[],feather_motion:[],feather_motion_only:[]}
   if(!state.paused)for(const [site,opts] of Object.entries(state.sites)){
-    groups[opts.motion?'feather_motion':'feather_main'].push(pattern(site))
+    groups[groupFor(opts)].push(pattern(site))
   }
   const prior=await chrome.scripting.getRegisteredContentScripts({ids:Object.keys(groups)})
   for(const [id,matches] of Object.entries(groups)){
@@ -27,7 +30,7 @@ async function reconcile(state) {
         excludeMatches.push(prefix,prefix+'?*',prefix+'/*')
       }
     }
-    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id==='feather_motion'),runAt:'document_end',persistAcrossSessions:true}
+    const script={id,excludeMatches:excludeMatches.sort(),matches:matches.sort(),js:scriptFiles(id),runAt:'document_end',persistAcrossSessions:true}
     if(!prev)await chrome.scripting.registerContentScripts([script])
     else if(JSON.stringify((prev.excludeMatches||[]).sort())!==JSON.stringify(script.excludeMatches) ||
       prev.runAt!==script.runAt || JSON.stringify(prev.matches.slice().sort())!==JSON.stringify(script.matches) ||
@@ -52,6 +55,8 @@ async function repair() {
   if (changed) await chrome.storage.local.set({config:state})
   if(desktopEnabled!==undefined || desktopPolicy!==undefined)
     await chrome.storage.local.remove(['desktopEnabled','desktopPolicy'])
+  // Housekeeping must not prevent pause, removal or registration repair.
+  try { await FeatherFilter.prune() } catch { console.warn('Could not prune closed tab rules.') }
   await reconcile(state)
 }
 async function apply(msg) {
@@ -95,7 +100,7 @@ async function apply(msg) {
   if (command === 'remove') await chrome.permissions.remove({origins:[pattern(site)]})
   if (command === 'set' && !state.paused && Number.isInteger(tabId)) {
     try {
-      await chrome.scripting.executeScript({target:{tabId},files:scriptFiles(msg.motion)})
+      await chrome.scripting.executeScript({target:{tabId},files:scriptFiles(groupFor(msg))})
     } catch { return {reload:true} }
   }
   return {}

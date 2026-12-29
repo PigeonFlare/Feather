@@ -52,6 +52,63 @@ test('Feather engine in Chromium', async t => {
     assert.equal(await stopped.locator('#natural').getAttribute('style'), 'color:green');
   });
 
+  await t.test('scoped fixed panel, sticky content, logical overflow and live roots', async t => {
+    const markup = pageBody(natural + article('float', '<p class="floating">Floating panel</p>') +
+      article('sticky', '<p class="sticky">Pinned</p>') + article('overflow', '<p class="clip">Clipped</p>'),
+      '@scope (article){:scope > .floating{position:fixed;top:12px;left:5px;margin:0}' +
+      ':scope > .sticky{position:sticky;top:0}} .clip{overflow-inline:hidden}');
+    const p = await fixture(t, markup);
+    const panel = () => p.evaluate(() => {
+      const el = document.querySelector('.floating');
+      return [el.getBoundingClientRect().top, document.elementFromPoint(8,19) === el];
+    });
+    assert.deepEqual(await panel(), [12,true]);
+    assert.equal((await p.evaluate(opt => FeatherEngine.start(opt),on)).rendered, 1);
+    assert.equal(await p.locator('article[style]').count(), 0);
+    assert.deepEqual(await panel(), [12,true]);
+    await p.evaluate(() => FeatherEngine.stop());
+    assert.deepEqual(await panel(), [12,true]);
+    for (const tag of ['html','body']) {
+      const count = await p.evaluate(tag => {
+        const root = document.querySelector(tag);
+        root.setAttribute('aria-live','polite');
+        const state = FeatherEngine.start({render:true});
+        FeatherEngine.stop();
+        root.removeAttribute('aria-live');
+        return state.rendered;
+      },tag);
+      assert.equal(count,0);
+    }
+  });
+
+  await t.test('closer text margin does not move the media boundary', async t => {
+    const p = await fixture(t, '<!doctype html><style>body{margin:0;padding-top:1650px}article{height:200px}</style>' +
+      article('eligible') + photo);
+    await p.setViewportSize({width:1280,height:800});
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    // The default h2 margin collapses through the parent. The geometry guard
+    // must roll back even when this article is far enough away to qualify.
+    assert.equal(await p.evaluate(opt => FeatherEngine.start(opt).reason,on),'layout');
+    assert.equal(await p.locator('#eligible').getAttribute('style'),null);
+    await p.addStyleTag({content:'h2,p{margin:0}'});
+    const result = await p.evaluate(opt => FeatherEngine.start(opt),on);
+    assert.equal(result.rendered,1);
+    assert.equal(result.lazy,0);
+    await p.evaluate(() => FeatherEngine.stop());
+    assert.equal(await p.locator('#eligible').getAttribute('style'),null);
+    assert.equal(await p.locator('#photo').getAttribute('loading'),null);
+  });
+
+  await t.test('depth is path-specific and long feeds remain bounded', async t => {
+    const deep = '<div>'.repeat(11)+article('deep')+'</div>'.repeat(11);
+    const p = await fixture(t,pageBody('<div>'+deep+article('shallow')+'</div>' +
+      '<span></span>'.repeat(12001)+article('tooLate')));
+    assert.equal((await p.evaluate(opt => FeatherEngine.start(opt),on)).rendered,1);
+    assert.equal(await p.locator('article[style]').first().getAttribute('id'),'shallow');
+    await p.evaluate(() => FeatherEngine.stop());
+    assert.equal(await p.locator('article[style]').count(),0);
+  });
+
   await t.test('reject controls, forms, embeds, sticky UI, site containment and explicit media policy', async t => {
     const p = await fixture(t, pageBody(natural + [
       '<input>', '<form></form>', '<video></video>', '<canvas></canvas>',

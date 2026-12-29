@@ -109,12 +109,14 @@
   }
 
   function safeParents(el, safe) {
-    if (el.closest(SENSITIVE) || el.isContentEditable) return false;
+    if (el.matches(SENSITIVE) || el.isContentEditable) return false;
     for (let p = el.parentElement, depth = 0; p && p !== document.body; p = p.parentElement) {
-      if (++depth > 12 || p.localName.includes('-') || p.shadowRoot) return false;
+      // Depth belongs to this path, even when an ancestor was checked before.
+      if (++depth > 12) return false;
       if (safe.has(p)) continue;
+      if (p.localName.includes('-') || p.shadowRoot) return false;
       const style = getComputedStyle(p);
-      if (!stable(style) || !['block', 'flow-root', 'list-item'].includes(style.display)) return false;
+      if (p.matches(SENSITIVE) || !stable(style) || !['block', 'flow-root', 'list-item'].includes(style.display)) return false;
       safe.add(p);
     }
     return true;
@@ -131,39 +133,44 @@
     try { return new URL(el.src).origin === location.origin; } catch { return false; }
   }
 
-  function measure(el, box) {
-    const style = getComputedStyle(el);
-    if (box.height < 180 || box.width < 220 || !stable(style) ||
-        !['block', 'flow-root'].includes(style.display) || style.contain !== 'none' ||
-        style.containIntrinsicBlockSize !== 'none' || style.containIntrinsicHeight !== 'none' ||
+  // Reject unsuitable structures before querying computed styles. Reuse one
+  // bounded buffer per scan and never infer computed styles from stylesheets.
+  function measure(el, box, nodes) {
+    if (box.height < 180 || box.width < 220 || el.shadowRoot ||
         el.style.contentVisibility || el.style.containIntrinsicBlockSize || el.style.containIntrinsicHeight ||
-        el.matches(':focus-within,:target') || el.shadowRoot) return;
-    const descendants = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT);
+        el.matches(':focus-within,:target')) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT);
     let count = 0, images = 0, paragraphs = 0;
-    for (let node; (node = descendants.nextNode());) {
-      if (++count > 240) return;
-      if (node.localName === 'img') images++;
+    for (let node; (node = walker.nextNode());) {
+      if (count >= 240 || !TEXT.has(node.localName) || node.shadowRoot ||
+          (node.hasAttributes() && node.matches(SENSITIVE))) return;
+      if (node.localName === 'img') {
+        if (!node.hasAttribute('width') || !node.hasAttribute('height')) return;
+        images++;
+      }
       if (node.localName === 'p') paragraphs++;
-      // All sensitive tags are absent from TEXT. Only nodes with attributes
-      // can match the remaining selectors.
-      if (!TEXT.has(node.localName) || (node.hasAttributes() && node.matches(SENSITIVE)) || node.shadowRoot ||
-          (node.localName === 'img' && (!node.hasAttribute('width') || !node.hasAttribute('height'))) ||
-          !stable(getComputedStyle(node), node.localName === 'img')) return;
+      nodes[count++] = node;
     }
-    // Simple photo cards have little layout work to skip. They still qualify
-    // independently for native lazy loading when that option is selected.
-    if (images && (count < 8 || paragraphs < 2 * images)) return;
+    if (count < 3 || (images && (count < 8 || paragraphs < 2 * images))) return;
+    const style = getComputedStyle(el);
+    if (!stable(style) || (style.display !== 'block' && style.display !== 'flow-root') ||
+        style.contain !== 'none' || style.containIntrinsicBlockSize !== 'none' ||
+        style.containIntrinsicHeight !== 'none') return;
+    for (let i = 0; i < count; i++) {
+      if (!stable(getComputedStyle(nodes[i]), nodes[i].localName === 'img')) return;
+    }
     const size = box.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth)
       - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    if (count >= 3 && size > 0) return { el, box, size: 'auto ' + size + 'px', before: el.getAttribute('style') };
+    if (size > 0) return { el, box, size: 'auto ' + size + 'px', before: el.getAttribute('style') };
   }
 
   function scan() {
-    if (!document.body || interactive()) return clear('interactive');
+    if (!document.body || document.body.closest(SENSITIVE) || interactive()) return clear('interactive');
     reason = 'active';
     edits = 0;
-    const floor = innerHeight + Math.max(innerHeight * 2, 1200);
-    const candidates = [], resources = [], safe = new Set();
+    const mediaFloor = innerHeight + Math.max(innerHeight * 2, 1200);
+    const renderFloor = innerHeight + Math.max(innerHeight, 800);
+    const candidates = [], resources = [], nodes = [], safe = new Set();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
     const target = document.querySelector(':target');
     let examined = 0;
@@ -175,12 +182,12 @@
       if ((!block && !resource) || !(el instanceof HTMLElement)) continue;
       if (++examined > 512) break;
       const box = el.getBoundingClientRect();
-      if (box.top < floor || box.left < -1 || box.right > innerWidth + 1 ||
+      if (box.top < (block ? renderFloor : mediaFloor) || box.left < -1 || box.right > innerWidth + 1 ||
           !safeParents(el, safe) || (target && el.contains(target))) continue;
-      if (resource && box.width >= 160 && box.height >= 90 && stable(getComputedStyle(el), true))
+      if (resource && box.top >= mediaFloor && box.width >= 160 && box.height >= 90 && stable(getComputedStyle(el), true))
         resources.push({ el, box });
       if (block) {
-        const candidate = measure(el, box);
+        const candidate = measure(el, box, nodes);
         if (candidate) candidates.push(candidate);
       }
     }

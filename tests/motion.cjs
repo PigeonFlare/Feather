@@ -33,6 +33,24 @@ async function main(){
     await p.evaluate(()=>document.getElementById('ok').style.animationPlayState='paused')
     await p.evaluate(()=>FeatherMotion.stop())
     assert.equal((await state()).ok,'paused')
+    await p.evaluate(async()=>{
+      FeatherMotion.stop()
+      const paint=document.getElementById('visible').cloneNode()
+      paint.id='paint'
+      const copy=paint.cloneNode()
+      copy.id='sameName'
+      document.body.append(paint,copy)
+      const [animation]=copy.getAnimations()
+      animation.effect.setKeyframes([{transform:'translateX(0)'},{transform:'translateX(20px)'}])
+      await Promise.all([animation.ready,paint.getAnimations()[0].ready])
+      FeatherMotion.set(true)
+    })
+    await p.waitForFunction(()=>FeatherMotion.count()===1)
+    assert.equal((await state()).sameName,'running')
+    assert.equal((await state()).paint,'paused')
+    await p.evaluate(()=>FeatherMotion.stop())
+    assert.equal((await state()).paint,'running')
+    assert.equal((await state()).sameName,'running')
     console.log('PASS movement, controls, finite loops, visible and site-owned animations preserved')
   }finally{await b.close()}
 }

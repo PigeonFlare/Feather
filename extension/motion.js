@@ -5,17 +5,18 @@
   // A detached offscreen decoration may never intersect again. Never retain its
   // subtree through a strong target or animation reference.
   const records=new WeakMap(), held=new Set()
+  const UNSAFE='button,form,a,[tabindex],[contenteditable],[role],dialog,[inert],label'
   let token, observer
-  function release(el) {
-    const saved=records.get(el)
-    if (!saved) return
-    records.delete(el)
-    held.delete(saved.ref)
+  function canRelease(el,saved){
+    if(!saved)return false
     const a=saved.animation
-    if (a.playState!=='paused' || a.effect?.target!==el || !el.isConnected ||
-        getComputedStyle(el).animationPlayState!=='running' || (!a.pending && a.currentTime!==saved.time)) return
+    return a.playState==='paused' && a.effect?.target===el && el.isConnected &&
+      getComputedStyle(el).animationPlayState==='running' && (a.pending || a.currentTime===saved.time)
+  }
+  function applyRelease(saved){
+    const a=saved.animation
     // Keep the original phase when our pause is still intact.
-    if (typeof saved.origin==='number' && a.timeline?.currentTime!=null)
+    if(typeof saved.origin==='number' && a.timeline?.currentTime!=null)
       a.startTime=saved.origin
     else a.play()
   }
@@ -24,13 +25,27 @@
     token=null
     observer?.disconnect()
     observer=null
-    for(const ref of held)release(ref.deref())
+    // Batch style reads before mutating animation state to limit forced style recalculations.
+    const toResume=[]
+    for(const ref of held){
+      const el=ref.deref()
+      if(!el)continue
+      const saved=records.get(el)
+      if(!saved)continue
+      records.delete(el)
+      if(canRelease(el,saved))toResume.push(saved)
+    }
     held.clear()
+    for(const saved of toResume)applyRelease(saved)
+  }
+  function safeStructure(el){
+    const tag=el.localName
+    return el.isConnected && el.childNodes.length===0 &&
+      (tag==='i'||tag==='span'||tag==='div') && el.getAttribute('aria-hidden')==='true' &&
+      !el.closest(UNSAFE)
   }
   function safe(el){
-    return el.isConnected && el.childNodes.length===0 && el.matches('i[aria-hidden=true],span[aria-hidden=true],div[aria-hidden=true]') &&
-      !el.closest('button,form,a,[tabindex],[contenteditable],[role],dialog,[inert],label') &&
-      getComputedStyle(el).position==='static'
+    return safeStructure(el) && getComputedStyle(el).position==='static'
   }
   function arm(){
     if(!document.body || document.designMode==='on'|| document.querySelector('[role="application"],[contenteditable],dialog[open]'))return
@@ -49,29 +64,48 @@
     const els=[]
     for(const a of animations) {
       if(!(a instanceof CSSAnimation) || a.playState!=='running'||a.playbackRate!==1 ||
-         !(a.timeline instanceof DocumentTimeline) || a.effect?.getTiming().iterations!==Infinity)continue
-      const e=a.effect.target
-      if(!e || !safe(e)|| a.effect.pseudoElement || multiplicity.get(e)!==1)continue
-      const keys=a.effect.getKeyframes()
+         !(a.timeline instanceof DocumentTimeline))continue
+      const eff=a.effect
+      const e=eff?.target
+      if(!e || eff.pseudoElement || multiplicity.get(e)!==1 || eff.getTiming().iterations!==Infinity)continue
+      if(!safeStructure(e))continue
+      // A page may replace one effect's keyframes without renaming the animation.
+      const keys=eff.getKeyframes()
       if(keys.length>16 || !keys.every(k=>Object.keys(k).every(x=>paint.has(x))))continue
+      if(getComputedStyle(e).position!=='static')continue
       candidates.set(e,a)
       els.push(e)
     }
     if(!els.length)return
     const own=observer=new IntersectionObserver(entries=>{
       if(observer!==own)return
+      // Two-pass read-then-write to avoid interleaving getComputedStyle with pause/play.
+      const toResume=[], toPause=[]
       for(const {target:e,isIntersecting} of entries){
-        if(!token || !e.isConnected){release(e);own.unobserve(e);continue}
+        if(!token || !e.isConnected){
+          const saved=records.get(e)
+          if(saved){records.delete(e);held.delete(saved.ref)}
+          own.unobserve(e)
+          continue
+        }
         const a=candidates.get(e)
         if(!a)continue
-        if(isIntersecting){release(e);continue}
-        if(!records.has(e) && a.playState==='running' && a.startTime!=null && a.effect?.target===e && safe(e)){
-          const record={ref:new WeakRef(e),animation:a,origin:a.startTime,time:a.currentTime}
-          held.add(record.ref)
-          records.set(e,record)
-          a.pause()
-          a.ready.then(()=>{record.time=a.currentTime}).catch(()=>{if(records.get(e)===record){records.delete(e);held.delete(record.ref)}})
+        if(isIntersecting){
+          const saved=records.get(e)
+          if(saved){records.delete(e);held.delete(saved.ref);if(canRelease(e,saved))toResume.push(saved)}
+          continue
         }
+        if(!records.has(e) && a.playState==='running' && a.startTime!=null && a.effect?.target===e && safe(e)){
+          toPause.push([e,a,a.startTime,a.currentTime])
+        }
+      }
+      for(const saved of toResume)applyRelease(saved)
+      for(const [e,a,origin,time] of toPause){
+        const record={ref:new WeakRef(e),animation:a,origin,time}
+        held.add(record.ref)
+        records.set(e,record)
+        a.pause()
+        a.ready.then(()=>{record.time=a.currentTime}).catch(()=>{if(records.get(e)===record){records.delete(e);held.delete(record.ref)}})
       }
     },{rootMargin:'800px'})
     for(const el of els)observer.observe(el)
@@ -90,7 +124,11 @@
     for(const ref of held){
       const el=ref.deref()
       if(!el)held.delete(ref)
-      else if(!el.isConnected){release(el);observer?.unobserve(el)}
+      else if(!el.isConnected){
+        records.delete(el)
+        held.delete(ref)
+        observer?.unobserve(el)
+      }
     }
     return held.size
   }

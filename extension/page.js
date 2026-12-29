@@ -7,7 +7,7 @@
   function stop(){
     guard?.abort()
     guard=null
-    FeatherPolicy.stop()
+    globalThis.FeatherPolicy?.stop()
     globalThis.FeatherMotion?.stop()
   }
   function protect(reason){
@@ -16,9 +16,15 @@
     stop()
   }
   const editing=el=>el?.isContentEditable || el?.matches?.('input,textarea,select,[role="textbox"],[role="combobox"]')
+  function playing(){
+    for(const tag of ['video','audio']){
+      const list=document.getElementsByTagName(tag)
+      for(let i=0;i<list.length;i++)if(!list[i].paused&&!list[i].ended)return true
+    }
+    return false
+  }
   function sensitive(){
-    return document.fullscreenElement || document.pictureInPictureElement || editing(document.activeElement) ||
-      Array.from(document.querySelectorAll('video,audio')).some(m=>!m.paused&&!m.ended)
+    return document.fullscreenElement || document.pictureInPictureElement || editing(document.activeElement) || playing()
   }
   // Stay off for this document after sensitive activity. No timer or background polling.
   function listen(){
@@ -43,8 +49,8 @@
       if(!opts||opts.skip?.includes(Feather.section(location.href))||hidden||config.paused||(desktopEnabled&&desktopPolicy==='paused')||hold)return stop()
       if(sensitive())return protect('protected')
       listen()
-      FeatherPolicy.setBoost(independentBoost===true)
-      FeatherPolicy.start(opts)
+      globalThis.FeatherPolicy?.setBoost(independentBoost===true)
+      globalThis.FeatherPolicy?.start(opts)
       globalThis.FeatherMotion?.set(opts.motion===true)
     }catch{if(seq===version)stop()}
   }
@@ -59,7 +65,7 @@
   chrome.runtime.onMessage.addListener((msg,from,respond)=>{
     if(from.id!==chrome.runtime.id || !from.url?.startsWith(chrome.runtime.getURL('')))return
     if(msg.command==='status')respond(hold?{reason:hold}:
-      {...FeatherPolicy.status(),motion:globalThis.FeatherMotion?.count()||0})
+      {...(globalThis.FeatherPolicy?.status()||{active:false,rendered:0,lazy:0,reason:'off'}),motion:globalThis.FeatherMotion?.count()||0})
     if(msg.command==='pagePause' && msg.site===site && typeof msg.value==='boolean'){
       if(msg.value){protect('manual');respond(true);return}
       hold=null

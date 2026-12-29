@@ -1,0 +1,246 @@
+{
+  "browser": "161.0.8219.4",
+  "source": "b32f01b405f0e231f5ec93f5054198330104dcf0718907652db27b90f928d128",
+  "rows": [
+    {
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 21.099,
+          "editsMs": 80.939,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.695,
+          "editsMs": 101.558,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      },
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.228,
+          "editsMs": 86.189,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.268,
+          "editsMs": 86.226,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      }
+    },
+    {
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.437,
+          "editsMs": 68.543,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.98,
+          "editsMs": 99.427,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      },
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 20.919,
+          "editsMs": 93.733,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.565,
+          "editsMs": 103.701,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      }
+    },
+    {
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 20.232,
+          "editsMs": 90.86,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.607,
+          "editsMs": 90.406,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      },
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.748,
+          "editsMs": 88.508,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 25.008,
+          "editsMs": 99.145,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      }
+    },
+    {
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.19,
+          "editsMs": 98.235,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.679,
+          "editsMs": 93.949,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      },
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 20.736,
+          "editsMs": 95.382,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.888,
+          "editsMs": 95.461,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      }
+    },
+    {
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 21.502,
+          "editsMs": 95.828,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.11,
+          "editsMs": 92.753,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      },
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.784,
+          "editsMs": 95.011,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.348,
+          "editsMs": 96.066,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      }
+    },
+    {
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 23.284,
+          "editsMs": 93.383,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.385,
+          "editsMs": 94.25,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      },
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 21.164,
+          "editsMs": 98.246,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 23.341,
+          "editsMs": 91.352,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      }
+    },
+    {
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 21.047,
+          "editsMs": 91.908,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.553,
+          "editsMs": 97.333,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      },
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.274,
+          "editsMs": 89.513,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.696,
+          "editsMs": 91.221,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      }
+    },
+    {
+      "enabled": {
+        "spreadsheet": {
+          "paintMs": 22.868,
+          "editsMs": 86.252,
+          "heapKiB": 1531,
+          "injected": true
+        },
+        "grid": {
+          "paintMs": 24.398,
+          "editsMs": 94.235,
+          "heapKiB": 1538,
+          "injected": true
+        }
+      },
+      "paused": {
+        "spreadsheet": {
+          "paintMs": 21.022,
+          "editsMs": 90.382,
+          "heapKiB": 1181,
+          "injected": false
+        },
+        "grid": {
+          "paintMs": 22.92,
+          "editsMs": 96.135,
+          "heapKiB": 1181,
+          "injected": false
+        }
+      }
+    }
+  ]
+}

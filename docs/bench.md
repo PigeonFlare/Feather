@@ -2,6 +2,26 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Reproducing the 0.5.1 comparison
+
+Run these commands from the checkout with the external test dependencies installed. The git archive command needs Git history. An extracted 0.5 extension also works as the reference folder.
+
+```sh
+mkdir -p build/prior
+git archive dc0b321 extension | tar xf - -C build/prior
+FEATHER_CASES=resize,spreadsheet,grid,read,column,forms,transform,loops,motion,late,gallery,heading,loaded,pair,triple,burst FEATHER_ISOLATE=1 node bench/product.cjs 3 build/prior/extension > build/selected.json
+node bench/activation.cjs build/prior/extension 8 > build/activation.json
+node bench/overhead.cjs 8 > build/overhead.json
+node bench/distance.cjs 6 > build/distance.json
+node bench/distance.cjs 12 combined > build/combined.json
+```
+
+The installed comparison rotates Chrome, 0.5 Balanced and 0.5.1 Balanced with fresh profiles. The original spreadsheet keeps its application role. The extra grid fixture uses a grid role, a sort control and repeated cell focus and edits. The separate overhead test alternates site registration and global pause within a single installed profile. It discards one warm-up round, checks for an extension context and verifies that no page controller responds on either table. It measures renderer main-thread time through two animation frames and the following 32 updates separately. JS heap is different from physical footprint. Neither metric establishes a universal minimum cost.
+
+The activation test compares raw scripts on blocks with a trailing control and on distant paint loops. It measures activation and cleanup separately, verifies zero containment on the interactive blocks, and checks all animations resume.
+
+The distance test injects the raw engine with only the offscreen rendering threshold changed. It runs 32 reflows, 32 scrolls, or eight reflows followed by 24 scrolls. It checks page height, scroll position and screenshot equality before and after undo. These costs include initial activation. On ordinary scrolling the shipped policy does not proactively activate rendering. The scroll case stresses a page where rendering was already engaged.
+
 ## Fresh browser comparison for 0.5
 
 ```sh
@@ -13,7 +33,7 @@ node bench/filter.cjs 4 /path/to/verified/unpacked/uBOL > build/filter.json
 node bench/tune.cjs 5 > build/thresholds.json
 ```
 
-The first command runs 27 cases on stock and Balanced. Pass an unpacked 0.4 extension as a second argument for a third arm. Every cell starts a new Chrome profile, closes the initial tab after setup and measures one fresh foreground page. The order rotates each round. The same loopback host is enabled with all three DOM options for all Feather cases to expose costs even on nonspecialized pages. The separate filter stays off. There is no preload of an earlier gallery. The browser and renderer sums include any spare processes. ThreadTime includes startup of that renderer. JS heap includes page data and test code. The driver samples memory before the full-gallery scroll and decode checks. On other platforms the product run omits macOS process counters. Range and paired results matter more than tiny median differences. Synthetic cases cannot cover arbitrary sites.
+The 0.5 version of the first command ran 27 cases. The current full suite adds a grid for 28 cases on stock and Balanced. Pass an unpacked 0.4 extension as a second argument for a third arm. Every cell starts a new Chrome profile, closes the initial tab after setup and measures one fresh foreground page. The order rotates each round. The same loopback host is enabled with all three DOM options for all Feather cases to expose costs even on nonspecialized pages. The separate filter stays off. There is no preload of an earlier gallery. The browser and renderer sums include any spare processes. ThreadTime includes startup of that renderer. JS heap includes page data and test code. The driver samples memory before the full-gallery scroll and decode checks. On other platforms the product run omits macOS process counters. Range and paired results matter more than tiny median differences. Synthetic cases cannot cover arbitrary sites.
 
 The tabs test requires macOS and counts isolated script contexts by extension origin in ten application tabs. Verify both the untouched drafts and the no-injection cases. The filter test uses Playwright stubs with external DNS disabled. It pregrants the listed permissions only in a temporary test copy. Two loaders create 200,000 records each. An unrelated same-host script with a similar path and a first-party button test scope. There is no actual ad code or remote traffic. Omit the optional uBOL directory to run without a competitor. The benchmark verifies behavior after site changes, pause, manual clearing and a second tab. Timing covers a fresh load and button action. The competitor may still have its service worker running.
 

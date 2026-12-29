@@ -40,9 +40,17 @@
       if(signal.aborted)return
       if(document.contentType!=='text/html'||document.compatMode!=='CSS1Compat'||!document.body)
         return reset('unsupported')
-      if(document.designMode==='on'||document.body.isContentEditable ||
-          document.querySelector('body[role="application"],main[role="application"],main[contenteditable],dialog[open]'))
-        return reset('interactive')
+      function interactive(){
+        if(document.designMode==='on'||document.body.isContentEditable||document.body.getAttribute('role')==='application')return true
+        const dialogs=document.getElementsByTagName('dialog')
+        for(let i=0;i<dialogs.length;i++)if(dialogs[i].open)return true
+        const mains=document.getElementsByTagName('main')
+        for(let i=0;i<mains.length;i++){
+          if(mains[i].getAttribute('role')==='application'||mains[i].hasAttribute('contenteditable'))return true
+        }
+        return false
+      }
+      if(interactive())return reset('interactive')
       // Skip the media pass when every image has finished loading.
       function pending(){
         for(let i=0;i<Math.min(document.images.length,512);i++){

@@ -24,7 +24,7 @@ async function main(){
     await page.waitForSelector('#recording')
     const addon='ab'.repeat(16)
     const upload=async input=>page.locator('#recording').setInputFiles({
-      name:'cpu.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(input))})
+      name:'cpu.json',mimeType:'application/json',buffer:Buffer.from(typeof input==='string'?input:JSON.stringify(input))})
     const nodes=[{id:1,callFrame:{url:'chrome-extension://'+addon+'/sensitive'}},
       {id:2,callFrame:{url:'https://sensitive.invalid'}}]
     await upload({nodes,samples:[1,2,2,1]})
@@ -34,6 +34,14 @@ async function main(){
     await upload({traceEvents:[part(1,'x',{nodes}),part(1,'x',{samples:[1]}),
       part(2,'x',{samples:[1]}),part(1,'y',{samples:[1]})]})
     await page.getByText('33.3%').waitFor()
+    const event=part(1,'x',{nodes,samples:[1,2]})
+    await upload(JSON.stringify({traceEvents:[event]}).slice(0,-2))
+    await page.getByText(/No usable CPU samples/).waitFor()
+    await upload({traceEvents:[event,{name:'other',args:{nested:part(1,'x',{nodes,samples:[1]})}}]})
+    await page.getByText('50.0%').waitFor()
+    const escaped=JSON.stringify([part(1,'x',{nodes,samples:[1]}),event]).replace('ProfileChunk','Profile\\u0043hunk')
+    await upload(escaped)
+    await page.getByText('66.7%').waitFor()
     await upload({sensitive:'invalid'})
     await page.getByText(/No usable CPU samples/).waitFor()
     await page.click('#clear')

@@ -12,6 +12,7 @@ node tests/auto.cjs
 node tests/field.cjs
 node tests/calm.cjs
 node tests/calm-lab.cjs
+node tests/site-calm.cjs
 node bench/readiness.cjs >/dev/null
 node tests/extension.cjs
 node tests/sections.cjs

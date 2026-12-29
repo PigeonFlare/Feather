@@ -1,0 +1,673 @@
+{
+  "blocker": "2026.1228.1533",
+  "harness": "01cf322b1621d563e5e517e92c44ae5386fd5afe1c691d1c29228deed8a0a5c3",
+  "visible": "4184e35e21a2397bdfe1ba365a259cc8e1ccbdfffc979ac7f8b279c3aa8eaa3e",
+  "scripts": {
+    "calm-js.js": "814237ee6e894f10478aab4db446fd06469a98690ee13e27c3e9a46943b73509",
+    "calm-css.js": "5a63adbe2aedf31fb28016320163a5b0aea9810746c5752df21c80a361bbb9b8",
+    "manifest.json": "63d66fe01b26b33e27d71a955ac20577b53e344eeff96a2bbe32eef5c14eaa7f",
+    "hold": "34ff4dd4c736a89f5bad8a379099973b6497b25adfe3102c2d53f1ebbe9aeed6"
+  },
+  "rows": [
+    {
+      "site": "github",
+      "url": "https://github.com/",
+      "windows": [
+        {
+          "mode": "hold",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 28.07
+          },
+          "stats": {
+            "animations": 18,
+            "changed": 0,
+            "failed": 0,
+            "held": 18,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 7
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 1
+          },
+          "cpuMs": 4041.81,
+          "ms": 10000.69,
+          "rate": 404.15,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 18
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 19
+          }
+        },
+        {
+          "mode": "scan",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 28.54
+          },
+          "stats": {
+            "animations": 18,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 19
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 19
+          },
+          "cpuMs": 3753.94,
+          "ms": 10002.1,
+          "rate": 375.32,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 3690,
+            "height": 8409,
+            "controls": 172,
+            "playing": 0,
+            "running": 19
+          }
+        }
+      ],
+      "initial": {
+        "visible": true,
+        "focus": true,
+        "sameFocus": true,
+        "chars": 3690,
+        "height": 8409,
+        "controls": 172,
+        "playing": 0,
+        "running": 25
+      }
+    },
+    {
+      "site": "apple",
+      "url": "https://www.apple.com/iphone/",
+      "windows": [
+        {
+          "mode": "scan",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.35
+          },
+          "stats": {
+            "animations": 0,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          },
+          "cpuMs": 239.47,
+          "ms": 10001.61,
+          "rate": 23.94,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          }
+        },
+        {
+          "mode": "hold",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 14.83
+          },
+          "stats": {
+            "animations": 0,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          },
+          "cpuMs": 215.02,
+          "ms": 10001.13,
+          "rate": 21.5,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 88693,
+            "height": 16877,
+            "controls": 437,
+            "playing": 0,
+            "running": 0
+          }
+        }
+      ],
+      "initial": {
+        "visible": true,
+        "focus": true,
+        "sameFocus": true,
+        "chars": 88693,
+        "height": 16877,
+        "controls": 437,
+        "playing": 0,
+        "running": 0
+      }
+    },
+    {
+      "site": "stripe",
+      "url": "https://stripe.com/",
+      "windows": [
+        {
+          "mode": "hold",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 21.05
+          },
+          "stats": {
+            "animations": 0,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 5
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 5
+          },
+          "cpuMs": 5104.46,
+          "ms": 10002.02,
+          "rate": 510.34,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 3
+          }
+        },
+        {
+          "mode": "scan",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 20.89
+          },
+          "stats": {
+            "animations": 0,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 3
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 3
+          },
+          "cpuMs": 4689.44,
+          "ms": 10001.02,
+          "rate": 468.9,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 12581,
+            "height": 14874,
+            "controls": 206,
+            "playing": 0,
+            "running": 5
+          }
+        }
+      ],
+      "initial": {
+        "visible": true,
+        "focus": true,
+        "sameFocus": true,
+        "chars": 12581,
+        "height": 14874,
+        "controls": 206,
+        "playing": 0,
+        "running": 3
+      }
+    },
+    {
+      "site": "cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "windows": [
+        {
+          "mode": "hold",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 36.67
+          },
+          "stats": {
+            "animations": 223,
+            "changed": 0,
+            "failed": 0,
+            "held": 224,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 1
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 0,
+            "running": 5
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 0,
+            "running": 5
+          },
+          "cpuMs": 2392.93,
+          "ms": 10001.43,
+          "rate": 239.26,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 224
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 1,
+            "running": 228
+          }
+        },
+        {
+          "mode": "scan",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 23.48
+          },
+          "stats": {
+            "animations": 223,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 1
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 1,
+            "running": 228
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 1,
+            "running": 228
+          },
+          "cpuMs": 4890.13,
+          "ms": 10001.97,
+          "rate": 488.92,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": false,
+            "chars": 10025,
+            "height": 6912,
+            "controls": 126,
+            "playing": 1,
+            "running": 228
+          }
+        }
+      ],
+      "initial": {
+        "visible": true,
+        "focus": true,
+        "sameFocus": false,
+        "chars": 10025,
+        "height": 6912,
+        "controls": 126,
+        "playing": 1,
+        "running": 228
+      }
+    },
+    {
+      "site": "mozilla",
+      "url": "https://www.mozilla.org/en-US/",
+      "windows": [
+        {
+          "mode": "hold",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.51
+          },
+          "stats": {
+            "animations": 12,
+            "changed": 0,
+            "failed": 0,
+            "held": 12,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 0
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 0
+          },
+          "cpuMs": 26.42,
+          "ms": 10001.06,
+          "rate": 2.64,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 12
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 12
+          }
+        },
+        {
+          "mode": "scan",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.87
+          },
+          "stats": {
+            "animations": 12,
+            "changed": 0,
+            "failed": 0,
+            "held": 0,
+            "rejected": 0,
+            "restored": 0,
+            "videos": 0
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 12
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 12
+          },
+          "cpuMs": 260.73,
+          "ms": 10000.88,
+          "rate": 26.07,
+          "reset": {
+            "changed": 0,
+            "failed": 0,
+            "restored": 0
+          },
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "sameFocus": true,
+            "chars": 5388,
+            "height": 7467,
+            "controls": 68,
+            "playing": 0,
+            "running": 12
+          }
+        }
+      ],
+      "initial": {
+        "visible": true,
+        "focus": true,
+        "sameFocus": true,
+        "chars": 5388,
+        "height": 7467,
+        "controls": 68,
+        "playing": 0,
+        "running": 12
+      }
+    }
+  ],
+  "rulesets": [
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "ublock-filters",
+    "urlhaus-full"
+  ],
+  "browser": "161.0.8219.4",
+  "postflight": true
+}

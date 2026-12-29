@@ -1,0 +1,468 @@
+{
+  "url": "https://www.cloudflare.com/",
+  "blocker": "2026.1228.1533",
+  "harness": "d2825b53eb3165951505bed3f74ce44e9e83d9db630fb3347bc6dce2b32c3f96",
+  "visible": "4184e35e21a2397bdfe1ba365a259cc8e1ccbdfffc979ac7f8b279c3aa8eaa3e",
+  "scripts": {
+    "calm-js.js": "814237ee6e894f10478aab4db446fd06469a98690ee13e27c3e9a46943b73509",
+    "calm-css.js": "5a63adbe2aedf31fb28016320163a5b0aea9810746c5752df21c80a361bbb9b8",
+    "manifest.json": "86e81f644e636b2055198d53d08a9d3012bc121204f96327367a0c101d648e8a",
+    "action": "e493e8447b43a552c21661bba9097babab5c6d985ef6d68ceef1830f29951a07"
+  },
+  "rows": [
+    {
+      "round": 0,
+      "windows": [
+        {
+          "mode": "scan",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.84
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3783.13,
+          "ms": 10004.44,
+          "rate": 378.15,
+          "mean": 724.35,
+          "peak": 963.43,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        },
+        {
+          "mode": "hold",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.55
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3584.56,
+          "ms": 10005.42,
+          "rate": 358.26,
+          "mean": 685.96,
+          "peak": 704.56,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "windows": [
+        {
+          "mode": "hold",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.99
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3499.49,
+          "ms": 10005.91,
+          "rate": 349.74,
+          "mean": 718.5,
+          "peak": 971.29,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        },
+        {
+          "mode": "scan",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.37
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3616.82,
+          "ms": 10004.79,
+          "rate": 361.51,
+          "mean": 691.66,
+          "peak": 696.64,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "windows": [
+        {
+          "mode": "scan",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.71
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3746.34,
+          "ms": 10005.76,
+          "rate": 374.42,
+          "mean": 721.71,
+          "peak": 973.39,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        },
+        {
+          "mode": "hold",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.33
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3759.92,
+          "ms": 10004.82,
+          "rate": 375.81,
+          "mean": 698.9,
+          "peak": 699.7,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "windows": [
+        {
+          "mode": "hold",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.6
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3771.07,
+          "ms": 10004.62,
+          "rate": 376.93,
+          "mean": 714.72,
+          "peak": 953.12,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        },
+        {
+          "mode": "scan",
+          "initial": "unavailable",
+          "quality": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.18
+          },
+          "before": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "after": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          },
+          "cpuMs": 3427.61,
+          "ms": 10003.14,
+          "rate": 342.65,
+          "mean": 696.65,
+          "peak": 697.57,
+          "release": "released",
+          "restored": {
+            "visible": true,
+            "focus": true,
+            "height": 6912,
+            "chars": 10025,
+            "frames": 0,
+            "speed": 1,
+            "paused": true,
+            "sameText": true,
+            "sameControls": true,
+            "sameFocus": true
+          }
+        }
+      ]
+    }
+  ],
+  "rulesets": [
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "ublock-filters",
+    "urlhaus-full"
+  ],
+  "browser": "161.0.8219.4",
+  "postflight": true
+}

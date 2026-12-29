@@ -40,3 +40,17 @@ assert.equal(partial.complete,2)
 assert(!partial.js.cpu.pass)
 assert.throws(()=>probeResults({...data,postflight:false}))
 console.log('PASS complete six-way trials, exclusion of missing arms and postflight guard')
+const {analyze:serial}=require('../bench/site-report.cjs')
+const serialArm=cpuMs=>({...fake(0,false),quality:{foreground:true},before:{...fake(0,false).before,focus:true},
+  after:{...fake(0,false).after,focus:true},idleRate:50,pixelBase:2,keyboard:true,cpuMs})
+const screen={sites:{example:'https://example.invalid/'},rulesets:['test'],postflight:true,
+  rows:[0,1,2].map(round=>({site:'example',round,arms:{base:serialArm(100),repeat:serialArm(102),site:serialArm(65)}}))}
+assert(serial(screen).example.site.rate.pass)
+screen.rows[0].arms.repeat.quality.foreground=false
+assert.equal(serial(screen).example.site.n,2)
+assert(!serial(screen).example.site.rate.pass)
+delete screen.rows[1].arms.base.quality
+screen.rows[2].arms.site.skip='timeout'
+assert.equal(serial(screen).example.site.n,0)
+assert.throws(()=>serial({...screen,postflight:false}))
+console.log('PASS serial comparison requires verified foreground controls')

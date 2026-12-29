@@ -21,16 +21,11 @@ function lock(value){
   busy=value
   el('skip').disabled=value
   el('filter').disabled=value
-  el('calm').disabled=value
   el('pause').disabled=value
   el('pagePause').disabled=value
   el('toggle').disabled=value || !site || paused || (!enabled&&!selected())
   el('only').disabled=el('toggle').disabled
   for(const k of switches) el(k).disabled=value || paused || !site
-}
-async function calm(action){
-  const [result]=await chrome.scripting.executeScript({target:{tabId},func:FeatherCalm,args:[action]})
-  return result?.result
 }
 async function update(){
   const config=await Feather.get()
@@ -99,24 +94,6 @@ async function update(){
   el('filter').textContent=filtering?'Stop blocking in this tab':'Block ad loaders in this tab'
   el('filter').dataset.active=String(filtering)
   el('filterNote').textContent=filtering?'On for this tab’s selected domain and subdomains until restart. Reload to apply or restore.':'Optional · blocks two Google ad scripts on this domain and subdomains. Requires access to their hosts. Can break sites. Reload to apply.'
-  el('calmBox').hidden=true
-  if(!paused&&site==='https://www.cloudflare.com'&&title!=='Paused'&&!skipped){
-    const tab=await chrome.tabs.get(tabId)
-    if(tab.url==='https://www.cloudflare.com/'){
-      const status=await calm('scan').catch(()=>null)
-      if(status==='running'||status==='held'){
-        const frozen=status==='held'
-        el('calmBox').hidden=false
-        el('calm').textContent=frozen?'Resume background video':'Pause background video'
-        el('calm').dataset.action=frozen?'release':'hold'
-        el('calmNote').textContent='Calm · This page only. Resets on navigation or settings changes.'
-        if(frozen){
-          title='Calm'
-          note='The decorative video is paused in this tab. '+(enabled?'Other site settings are unchanged.':'No site setting was saved.')
-        }
-      }
-    }
-  }
   el('reason').textContent=note
   el('state').textContent=title
   lock(false)
@@ -167,10 +144,6 @@ el('pagePause').onclick=()=>commit(async()=>{
   if(!changed)throw new Error('Finish editing or playback and exit fullscreen before resuming.')
 })
 el('pause').onclick=()=>commit(()=>Feather.change('pause',{value:!paused}))
-el('calm').onclick=()=>commit(async()=>{
-  const action=el('calm').dataset.action
-  if(await calm(action)!==(action==='hold'?'held':'released'))throw Error('The video changed. No action taken.')
-})
 el('manage').onclick=()=>chrome.runtime.openOptionsPage()
 async function init(){
   await Feather.ready

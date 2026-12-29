@@ -1,8 +1,16 @@
-# Site-specific Calm in Feather 0.10.0
+# Site-specific Calm experiment and withdrawal
 
-**One action qualified.** Open Feather on the exact [Cloudflare homepage](https://www.cloudflare.com/) while the decorative background video is playing. Choose **Pause background video**. Reopen the popup to resume. The button is absent if the video is already stopped, ineligible or missing. It needs no saved site preference. Auto never activates it.
+**Feather 0.10.1 removes the Cloudflare action introduced in 0.10.0.** Reload a tab after upgrading if the old action was active. The measured CPU savings apply to a lab experiment. No Calm strategy is enabled in the current extension.
 
-The GitHub, Apple and Stripe experiments remain in the lab. They reduced CPU by giving selected scripts a different motion preference from CSS. A fixture demonstrated how this can remove a required control. No browser-wide override, CSS rewrite, debugger permission or generic pause action ships.
+## Why we withdrew the button
+
+We reproduced the following failures in a disposable Chrome profile using the 0.10.0 popup and a local page with a real looping video. These are controlled counterexamples. We did not observe a live Cloudflare user encounter them.
+
+- With Auto active, focusing a text field put the page controller into its protected state. The popup hid Resume while the video remained held. Resume page also failed while the field had focus. Manual decoration mode could suppress the button whenever the background video played.
+- When the page independently set the rate to zero, Chrome emitted no new rate-change event. Feather could not tell that the page also wanted zero. Releasing the hold restored speed one and frames began advancing again. A normal pause or an explicit *different* nonzero rate remained respected. Keeping Resume visible would have fixed only the first problem.
+- Any site configuration change could release the hold, including changes unrelated to the current page. The benefit was limited to one URL with a playing video. The timings excluded opening the popup and using its controls.
+
+The [archived action](../bench/lab/calm-action.js) and the original [0.10.0 file](https://github.com/PigeonFlare/Feather/blob/6c248195af9e3ba305657177468c1e4621a71146/extension/calm-action.js) have the same SHA-256 recorded in both video runs, `e493e8447b43a552c21661bba9097babab5c6d985ef6d68ceef1830f29951a07`. [Reproduction instructions](bench.md#site-specific-calm-and-direct-pause) cover the legacy popup and the current package.
 
 ## What the button saved
 
@@ -15,9 +23,9 @@ In [four fresh documents after warm-up](../bench/runs/site-video-warm-0.9.0.json
 | Scan | 443.36 | 335.16 | 24.40% | 0 | 23 |
 | Hold | 447.83 | 343.85 | 23.22% | 0 | 25 |
 
-The controls produced 300–301 frames per window. All four pairs cleared 10% and 20 ms/s, with unchanged text, control signatures, page height and active element at the checks. Mean browser footprint was lower by a median 217 MiB during holds, but peak footprint was higher in two of four. The test does not isolate video buffers, allocator behavior or other page state. We do not claim a lasting RAM reduction.
+The controls produced 300–301 frames per window. In pairs one and three those control windows directly show playback before the hold. Pairs two and four started with the hold. Their prior playback is inferred from the player's state and frame count. In pair four system load was about 4.5 percentage points lower during the hold. Pair one had nearly equal load and still saved 17.9%. All four pairs cleared 10% and 20 ms/s, with unchanged text, control signatures, page height and active element at the checks. Mean browser footprint was lower by a median 217 MiB during holds, but peak footprint was higher in one of four holds (pair two, +12.69 MiB). The test does not isolate video buffers, allocator behavior or other page state. We do not claim a lasting RAM reduction.
 
-**Eligibility matters.** In [four earlier documents](../bench/runs/site-video-cold-0.9.0.json) where Cloudflare was the first public site visited in a fresh profile, its video stayed paused with zero frames. The action declined every time. In a separate diagnostic, the site checked estimated downlink at startup and skipped video below 3 Mbps. Chrome reported 1.6 Mbps at startup and 10 Mbps later. We did not record startup downlink in the first four documents, so the exact cause there is uncertain. The warm run opened GitHub, Apple and Stripe first, as in the serial study. Chrome reported 10 Mbps at startup on each Cloudflare visit. We did not force the player to load or spoof the network.
+**Eligibility matters.** In [four earlier documents](../bench/runs/site-video-cold-0.9.0.json) where Cloudflare was the first public site visited in a fresh profile, its video stayed paused with zero frames. The action declined every time. Paired CPU differences still ranged from −34 to +20 ms/s, showing how much timing can vary without an intervention. These are separate visits, so they cannot replace a second control with the video playing. In a separate diagnostic, the site checked estimated downlink at startup and skipped video below 3 Mbps. Chrome reported 1.6 Mbps at startup and 10 Mbps later. We did not record startup downlink in the first four documents, so the exact cause there is uncertain. The warm run opened GitHub, Apple and Stripe first, as in the serial study. Chrome reported 10 Mbps at startup on each Cloudflare visit. We did not force the player to load or spoof the network.
 
 The live test invoked the same isolated action from a staged copy of 0.9.0 with temporary access. The code was moved unchanged into 0.10.0. A separate local test exercised the actual popup with pre-granted access. The live benchmark excluded popup startup and did not test Chrome's temporary permission grant UI, every page variant, scrolling during the hold or a redesign. The effect applies only while this video would otherwise play. There is no demonstrated gain across typical browsing.
 
@@ -25,7 +33,7 @@ The live test invoked the same isolated action from a staged copy of 0.9.0 with 
 
 We tested signed-out public pages in one visible Chrome for Testing window on Apple silicon. The disposable profile had uBlock Origin Lite and Maximum Memory Saver enabled. Chrome's own reduced-motion emulation was the reference. It was never available to Feather. Controls had an inactive copy of Feather. All extension prototypes used only existing permission types. The lab pre-granted the selected origins and did not exercise a real permission prompt.
 
-A previous run stopped at the user's request after 132 attempts. Its focus checks covered only two instants. We set those timings aside, changed GitHub's candidate after the first one failed to stop the canvas and narrowed Cloudflare's experiment to one video. The [fresh run](../bench/runs/site-calm-0.9.0.json) is independent of those earlier numbers.
+An earlier run stopped after 132 attempts. Its focus checks covered only two instants. We set those timings aside, changed GitHub's candidate after the first one failed to stop the canvas and narrowed Cloudflare's experiment to one video. The [fresh run](../bench/runs/site-calm-0.9.0.json) is independent of those earlier numbers.
 
 - The [method](bench.md#site-specific-calm-and-direct-pause) puts all strategies and both controls in the same profile, one visit at a time, varying order over three rounds. This removes the earlier split between batches and fixed profile assignments. It cannot eliminate cache or order effects.
 - The CPU window covers navigation, about 2.1 seconds at the top and a short scroll ending about 3.54 seconds after response. Whole-browser CPU per elapsed second accounts for different durations. It does not predict an hour's battery use. Mean memory includes the entire browser and carries over state from previous visits.
@@ -38,7 +46,9 @@ The GitHub, Apple and Stripe candidates intercept only known motion queries from
 
 ## Four site-specific prototypes
 
-Chrome for Testing 161.0.8219.4, uBlock Origin Lite 2026.1228.1533 with six active rulesets. There were 156 scheduled trials across 11 pages and nine retries. All 147 non-BBC trials passed the foreground checks. Each of the nine scheduled BBC trials and its retry registered a blur. A page or frame can move focus without an app switch. No attribution is possible from this record.
+Chrome for Testing 161.0.8219.4, uBlock Origin Lite 2026.1228.1533 with six active rulesets. There were 156 scheduled trials across 11 pages and nine retries. All 147 non-BBC trials passed the foreground checks. All 18 BBC attempts recorded exactly one blur, zero app transitions and zero tab hides, with focus present at both timed checks. No app switch was detected across the 165 attempts, eight cold windows, eight warm windows or ten direct-pause windows. The monitor combines app notifications and 100 ms sampling. It cannot exclude every very short transition.
+
+The original harness counted blurs through a Tab press after the CPU window ended. In a local fixture, Tab moved focus into an iframe and reproduced one blur. The old data cannot establish when BBC lost focus, so its trials remain excluded. As a sensitivity check, including the three retained BBC triples would give −3.24%, +1.37% and −6.92% CPU per second. None reaches 10%. The updated harness records capture and keyboard checks separately after timing.
 
 Each column below is the median of three paired differences from the mean of the two controls, except the control gap itself. Negative means lower. CPU rate is whole-browser CPU time per elapsed second. “RAM” is time-weighted macOS footprint. Paint is first contentful paint and includes server latency.
 
@@ -83,6 +93,6 @@ In a [separate screen](../bench/runs/pause-screen-0.9.0.json), the disposable ex
 | Cloudflare | 224 | 488.92 | 239.26 | −249.66 |
 | Mozilla | 12 | 26.07 | 2.64 | −23.43 |
 
-Only Cloudflare and Mozilla cleared both 10% and 20 ms/s. The two pages with no targets show how much timings can vary even without intervention. All 254 modified rates were restored. Rate restoration alone cannot verify playback or interaction.
+Only Cloudflare and Mozilla cleared both 10% and 20 ms/s. The Cloudflare hold ran at 36.7% system load against 23.5% for the scan, another reason to avoid extrapolation. The two pages with no targets show how much timings can vary even without intervention. All 254 modified rates were restored. Rate restoration alone cannot verify playback or interaction.
 
 **The local compatibility test rules out the generic action.** A simulated page showed an animated status indicator next to “Still processing”. The script left a marked progress bar alone but froze the unmarked indicator. It respected a later pause by the page and relinquished control on same-document navigation. This was a test fixture, with no evidence of a frozen indicator on the public pages. We stopped at the feasibility screen instead of running 15 pairs per site. These one-pair measurements do not establish stable effects.

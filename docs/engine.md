@@ -53,9 +53,3 @@ The observer inspects only plain inline `script[type=speculationrules]` elements
 ## Optional filter
 
 The popup requests `declarativeNetRequestWithHostAccess` and two explicit HTTPS host grants on demand. [Chrome session rules](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) combine a tab ID, top-level domain, initiator domain, third-party constraint, script type, GET method and case-sensitive anchored URL. Query parameters are allowed. Both domain fields include subdomains and do not select a scheme or port. The topDomains capability is required. The rule match does not require the document controller. The next toolbar or Settings repair or new activation prunes rules for closed tabs. The extension never listens for requests. Blocking can affect page behavior. Stop and reload to restore. A page activity hold applies to DOM changes only.
-
-## Calm for the Cloudflare homepage
-
-Opening the popup on the exact HTTPS homepage lets Feather inspect the current top frame using activeTab. The isolated scan checks a single muted, looping decorative player, the expected poster and layout markers, playback state, controls and fullscreen status. It saves no URLs. Only a separate user click sets the rate from one to zero. A second click restores it. The script never calls play or pause. It won't overwrite a later nonzero playback rate or restart a player that the site paused.
-
-This action has no persistent registration. It releases on navigation, page hiding via pagehide, changes to site configuration, player controls, seeking, volume changes, fullscreen and picture-in-picture. An update or uninstall can invalidate the extension context. Refreshing the tab clears any remaining document-scoped change. The [experiment](site-calm.md) describes its limits.

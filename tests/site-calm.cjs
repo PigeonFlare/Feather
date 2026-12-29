@@ -20,8 +20,17 @@ const counterexample=`<!doctype html>
   const tmp=fs.mkdtempSync(require('node:os').tmpdir()+'/calm-check-')
   const ext=tmp+'/extension'
   stage(ext,['https://www.cloudflare.com/*'])
+  const legacy=process.argv.includes('--legacy')
   let b
   try{
+    // Optional historical regression probe in a full checkout only.
+    if(legacy){
+      const {execFileSync}=require('node:child_process')
+      for(const file of ['popup.html','popup.js','calm-action.js']){
+        const ref='6c248195af9e3ba305657177468c1e4621a71146:extension/'+file
+        fs.writeFileSync(ext+'/'+file,execFileSync('git',['show',ref],{cwd:__dirname}))
+      }
+    }
     b=await chromium.launchPersistentContext(tmp+'/profile',{channel:'chromium',headless:true,reducedMotion:'no-preference',
       args:['--host-resolver-rules=MAP * ~NOTFOUND','--disable-extensions-except='+ext,'--load-extension='+ext]})
     const popup=b.pages()[0]
@@ -54,7 +63,20 @@ const counterexample=`<!doctype html>
     assert(!classify(a,{...z,changes:2},ok,ok).foreground)
     assert(!classify(a,z,ok,{...ok,hides:1}).foreground)
     assert(!classify(a,{...z,active:0},ok,ok).foreground)
-    console.log('PASS interrupted windows and app switches excluded')
+    // Tab can move focus into a child frame after the last CPU sample.
+    await p.evaluate(()=>new Promise(resolve=>{
+      document.body.innerHTML='<button id="first">First</button><iframe srcdoc="<button>Next</button>"></iframe>'
+      document.querySelector('iframe').onload=()=>resolve()
+    }))
+    await p.focus('#first')
+    const preTab=await read()
+    const timing=classify(a,z,preTab,preTab)
+    await p.keyboard.press('Tab')
+    const postTab=await read()
+    assert(await p.evaluate(()=>document.activeElement.tagName==='IFRAME'))
+    assert(timing.foreground)
+    assert.equal(classify(a,z,preTab,postTab).blurs,1)
+    console.log('PASS focus interruptions and a separate post-timing Tab blur')
     await p.goto(apple+'other')
     await p.setContent(`<!doctype html><style>@keyframes turn{to{transform:rotate(1turn)}}i{display:inline-block;animation:turn 1s infinite linear}</style>
       <i id="decoration">*</i><div role="progressbar"><i>•</i></div><p>Still processing <i id="indicator">↻</i></p>`)
@@ -139,8 +161,7 @@ const counterexample=`<!doctype html>
       if(reason==='pause')assert(await p.evaluate(()=>v.paused))
     }
     console.log('PASS guarded video eligibility, route exit, site pause, controls, unmute and site rate changes')
-    const candidate=fs.existsSync(__dirname+'/../extension/calm-action.js')?__dirname+'/../extension/calm-action.js':root+'calm-action.js'
-    await p.addScriptTag({path:candidate})
+    await p.addScriptTag({path:root+'calm-action.js'})
     // Mock only the config listeners. The media element and navigation are real.
     await p.evaluate(()=>{
       const hooks=new Set()
@@ -176,32 +197,67 @@ const counterexample=`<!doctype html>
         await p.evaluate(()=>history.replaceState({},'','/'))
       }
     }
-    console.log('PASS on-demand video action restores only its own rate and releases listeners')
-    for(const name of ['site-start.js','site-cloud.js','hold.js'])assert(!fs.existsSync(__dirname+'/../extension/'+name))
+    console.log('PASS lab action respects a later pause and a different nonzero rate')
+    // The same value can have a new owner. Repeating zero generates no
+    // ratechange. A passing counterexample must not be taken as a safety pass.
     await p.evaluate(()=>insert())
     await p.waitForFunction(()=>v.readyState>=3&&v.currentTime>0)
-    const open=async()=>popup.goto(new URL('popup.html',url).href)
-    await open()
+    assert.equal(await action('hold'),'held')
+    await p.waitForTimeout(120)
+    await p.evaluate(()=>{
+      window.rateEvents=0
+      v.addEventListener('ratechange',()=>rateEvents++)
+      v.playbackRate=0
+    })
+    await p.waitForTimeout(150)
+    assert.equal(await p.evaluate(()=>rateEvents),0)
+    const frames=await p.evaluate(()=>v.getVideoPlaybackQuality().totalVideoFrames)
+    assert.equal(await action('release'),'released')
+    await p.waitForFunction(n=>v.getVideoPlaybackQuality().totalVideoFrames>n,frames,{timeout:2000})
+    console.log('REJECT release restarted a video after the page independently set speed zero')
+    await p.evaluate(()=>{
+      document.querySelector('main').insertAdjacentHTML('beforeend','<style>@keyframes decorative{from{opacity:.3}to{opacity:.7}}i{display:inline-block;width:1px;height:1px;animation:decorative 2s infinite}</style><input id="edit">'+'<i aria-hidden="true"></i>'.repeat(36))
+    })
+    await popup.goto(new URL('popup.html',url).href)
     const button=popup.locator('#calm')
-    await button.waitFor({state:'visible',timeout:3000})
-    await button.evaluate(el=>el.click())
-    await p.waitForFunction(()=>v.playbackRate===0,null,{timeout:2000})
-    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='release')
-    await popup.reload()
-    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='release')
-    await button.evaluate(el=>el.click())
-    await p.waitForFunction(()=>v.playbackRate===1,null,{timeout:2000})
-    await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='hold')
-    await button.evaluate(el=>el.click())
-    await p.waitForFunction(()=>v.playbackRate===0,null,{timeout:2000})
-    await popup.evaluate(()=>Feather.change('pause',{value:true}))
-    await p.waitForFunction(()=>v.playbackRate===1,null,{timeout:2000})
-    await popup.evaluate(()=>Feather.change('pause',{value:false}))
-    assert.deepEqual(await popup.evaluate(async()=>(await Feather.get()).sites),{})
-    await p.evaluate(()=>history.pushState({},'','/other'))
-    await popup.reload()
-    await popup.waitForFunction(()=>!document.querySelector('#pause').disabled)
+    const reopen=async()=>{
+      await popup.reload()
+      await popup.waitForFunction(()=>!document.querySelector('#pause').disabled,null,{timeout:3000})
+    }
+    const configure=async key=>{
+      await popup.evaluate(async key=>{
+        const [tab]=await chrome.tabs.query({active:true,currentWindow:true})
+        await Feather.change('set',{site:'https://www.cloudflare.com',tabId:tab.id,[key]:true})
+      },key)
+      await p.waitForTimeout(180)
+      await reopen()
+    }
+    await configure('auto')
+    assert.equal(await popup.locator('#state').textContent(),'Auto')
+    if(legacy){
+      await button.evaluate(el=>el.click())
+      await p.waitForFunction(()=>v.playbackRate===0,null,{timeout:2000})
+      await popup.waitForFunction(()=>document.querySelector('#calm').dataset.action==='release')
+    }else{
+      assert.equal(await button.count(),0)
+      assert.equal(await speed(),1)
+      await p.evaluate(()=>{v.playbackRate=0})
+    }
+    await p.focus('#edit')
+    await reopen()
+    assert.equal(await popup.locator('#state').textContent(),'Paused')
     assert(!await button.isVisible())
-    console.log('PASS staged popup holds and releases video, forgets on pause and ignores other paths')
+    await popup.locator('#pagePause').evaluate(el=>el.click())
+    await popup.locator('#error').waitFor({state:'visible',timeout:2000})
+    assert.equal(await speed(),0)
+    await p.evaluate(()=>document.activeElement.blur())
+    await popup.locator('#pagePause').evaluate(el=>el.click())
+    await popup.waitForFunction(()=>!document.querySelector('#pause').disabled)
+    await configure('motion')
+    assert.equal(await popup.locator('#state').textContent(),'Paused')
+    assert(!await button.isVisible())
+    assert.equal(await speed(),legacy?1:0)
+    console.log(legacy?'REJECT 0.10.0 hid Resume while editing and hid Calm under manual motion protection':
+      'PASS popup and site-option changes leave a page-owned zero playback rate intact')
   }finally{await b?.close();fs.rmSync(tmp,{recursive:true,force:true})}
 })()

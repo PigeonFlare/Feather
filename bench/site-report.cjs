@@ -55,11 +55,11 @@ function video(data){
       hold.before.speed===0&&hold.after.speed===0&&hold.after.frames===hold.before.frames
     if(!valid)return {round:row.round,valid:false}
     const saved=scan.rate-hold.rate,pct=100*saved/scan.rate
-    return {round:row.round,valid,win:saved>=20&&pct>=10,saved:round(saved),pct:round(pct),ram:round(hold.mean-scan.mean)}
+    return {round:row.round,valid,win:saved>=20&&pct>=10,saved:round(saved),pct:round(pct),ram:round(hold.mean-scan.mean),peak:round(hold.peak-scan.peak)}
   })
   const complete=pairs.length===4&&pairs.every((p,i)=>p.valid&&p.round===i)
   const pass=complete&&pairs.filter(p=>p.win).length>=3
-  return {pairs,pass,...(complete?{saved:median(pairs.map(p=>p.saved)),pct:median(pairs.map(p=>p.pct)),ram:median(pairs.map(p=>p.ram))}:{})}
+  return {pairs,pass,...(complete?{saved:median(pairs.map(p=>p.saved)),pct:median(pairs.map(p=>p.pct)),ram:median(pairs.map(p=>p.ram)),higherPeak:pairs.filter(p=>p.peak>0).length}:{})}
 }
 module.exports={analyze,video}
 if(require.main===module){

@@ -57,6 +57,8 @@ console.log('PASS serial comparison requires verified foreground controls')
 const {video}=require('../bench/site-report.cjs')
 const warm=require('../bench/runs/site-video-warm-0.9.0.json')
 assert(video(warm).pass)
+assert.equal(video(warm).higherPeak,1)
+assert.equal(require('../bench/lab/calm-stage.cjs').hash(__dirname+'/../bench/lab/calm-action.js'),warm.scripts.action)
 assert(!video(require('../bench/runs/site-video-cold-0.9.0.json')).pass)
 const broken=structuredClone(warm)
 broken.rows[3].windows[0].restored.frames=broken.rows[3].windows[0].after.frames

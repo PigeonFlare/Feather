@@ -7,6 +7,8 @@ assert.deepEqual(m.optional_permissions,["declarativeNetRequestWithHostAccess"])
 assert.deepEqual(m.optional_host_permissions.sort(),['http://*/*','https://*/*'])
 assert.deepEqual(m.background,{service_worker:'worker.js'})
 assert(!fs.existsSync(ext+'/engine.js'))
+for(const file of ['site-start.js','site-cloud.js','hold.js','calm-action.js'])assert(!fs.existsSync(ext+'/'+file))
+assert(!/FeatherCalm|calm-action|id="calm"/.test(read('popup.html')+read('popup.js')))
 for(const field of ['host_permissions','content_scripts','externally_connectable','web_accessible_resources'])
   assert(!m[field],field)
 const required=[m.background.service_worker,m.action.default_popup,m.options_ui.page,...Object.values(m.icons)]

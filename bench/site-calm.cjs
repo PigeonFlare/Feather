@@ -111,6 +111,9 @@ async function trial({bs,c,lane,view,monitor},arm,url){
     }
     await at(3140)
     await at(3540)
+    // Finish timing before any screenshot or synthetic keyboard interaction.
+    const end=await read(),last=monitor.sample()
+    row.quality=audit.classify(first,last,{losses:0,hides:0,focus:true,visible:true},end)
     row.after=await p.evaluate(inspect)
     Object.assign(row,footprint(samples),{cpuMs:samples.at(-1).cpuMs,ms:samples.at(-1).ms})
     const js=['js','both','reference'].includes(arm)
@@ -124,10 +127,12 @@ async function trial({bs,c,lane,view,monitor},arm,url){
     await wait(450)
     const z=await snap()
     row.moving=difference(a,z)
+    const preTab=await read(),beforeTab=monitor.sample()
+    row.captureQuality=audit.classify(last,beforeTab,end,preTab)
     await p.keyboard.press('Tab')
     row.keyboard=await p.evaluate(()=>!!document.activeElement&&document.activeElement!==document.body&&document.activeElement.getClientRects().length>0)
-    const end=await read()
-    row.quality=audit.classify(first,monitor.sample(),{losses:0,hides:0,focus:true,visible:true},end)
+    const postTab=await read()
+    row.keyboardQuality=audit.classify(beforeTab,monitor.sample(),preTab,postTab)
     if(!row.before.chars||!row.before.fcp)row.skip='late first paint'
     else if(!row.quality.foreground||!row.before.focus||!row.after.focus)row.skip='interrupted'
     if(url===sites.cloudflare&&arm==='site'){

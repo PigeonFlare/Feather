@@ -14,11 +14,9 @@ This is an unpacked preview. It has not been published to the Chrome Web Store. 
 
 **Upgrading from before 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
 
-## Calm in 0.10.0
+## Updating from 0.10.0
 
-On the [Cloudflare homepage](https://www.cloudflare.com/), open Feather and choose **Pause background video** while the muted decorative loop is playing. The button appears only when the exact page and player qualify. Reopen Feather to resume. This affects just the current document, uses temporary tab access and never runs through Auto. Navigation, playback changes or changes to Feather's site settings release it. Reload the page if you disable or uninstall Feather during a hold.
-
-In [four live pairs](docs/site-calm.md) CPU fell 16–24% while viewing that video at the top of the page. Four other visits had no playing video to optimize. No general browsing gain has been established.
+**0.10.1 removes the experimental Cloudflare Calm button.** Its Resume control could disappear during editing. It could also override a playback rate the site had set to zero. Reload any tab that was held by 0.10.0 after upgrading. No site settings need to be reset. The [experiment and regression tests](docs/site-calm.md) remain available. The existing options for distant decorations and video preloading are unchanged.
 
 ## Auto
 

@@ -61,3 +61,25 @@ cross.rows[0].visits.docs={skip:'timeout'}
 assert.equal(summarize(cross).docs.complete,0)
 assert.throws(()=>summarize({...cross,rows:cross.rows.slice(1)}))
 console.log('PASS cross-browser controls, missing visits and group completeness')
+
+{
+  const {analyze,groups}=require('../bench/energy-report.cjs')
+  const arms=['base','saver','repeat']
+  const rows=[0,1,2].map(round=>({site:'lab',round,attempts:arms.map((arm,i)=>{
+    const rate=[200,90,100][i]
+    return {arm,hz:arm==='saver'?30:120,pageHz:arm==='saver'?30:120,
+      audit:{foreground:true},before:{top:0},after:{top:10},idle:{rate},scroll:{rate},total:{rate}}
+  })}))
+  const result=()=>analyze({arms,rows,sites:{lab:true}}).lab
+  assert.equal(result().total.saver.saved,10)
+  assert(result().pass)
+  rows[0].attempts[1].total.rate=97
+  rows[1].attempts[1].total.rate=97
+  assert(!result().pass)
+  rows[0].attempts[1].pageHz=120
+  assert.equal(result().n,2)
+  rows[1].attempts[0].audit.foreground=false
+  assert.equal(result().n,1)
+  assert.throws(()=>groups([]),/incomplete/)
+  console.log('PASS energy cadence, focus, both controls and missing rounds')
+}

@@ -1,0 +1,2098 @@
+{
+  "sites": {
+    "github": "https://github.com/",
+    "stripe": "https://stripe.com/",
+    "apple": "https://www.apple.com/iphone/",
+    "cloudflare": "https://www.cloudflare.com/",
+    "mozilla": "https://www.mozilla.org/en-US/"
+  },
+  "arms": [
+    "base",
+    "saver",
+    "repeat"
+  ],
+  "blocker": "2026.1228.1533",
+  "harness": "6b195f2f894c50aa4ddd351090dea5562d9453f6e6b1a01abb8829efaab91567",
+  "rows": [
+    {
+      "round": 0,
+      "site": "github",
+      "attempts": [
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 3708,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.85
+          },
+          "after": {
+            "chars": 3710,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2400.56,
+            "cpuMs": 841.5,
+            "rate": 350.54
+          },
+          "scroll": {
+            "ms": 1501.4,
+            "cpuMs": 993.92,
+            "rate": 662
+          },
+          "total": {
+            "ms": 3901.96,
+            "cpuMs": 1835.42,
+            "rate": 470.38
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 3708,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.23
+          },
+          "after": {
+            "chars": 3710,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.93,
+            "cpuMs": 329.11,
+            "rate": 136.96
+          },
+          "scroll": {
+            "ms": 1500.23,
+            "cpuMs": 538.75,
+            "rate": 359.11
+          },
+          "total": {
+            "ms": 3903.16,
+            "cpuMs": 867.86,
+            "rate": 222.35
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 119.9,
+          "before": {
+            "chars": 3760,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.23
+          },
+          "after": {
+            "chars": 3762,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.85,
+            "cpuMs": 1576.83,
+            "rate": 656.23
+          },
+          "scroll": {
+            "ms": 1502.9,
+            "cpuMs": 1263.27,
+            "rate": 840.56
+          },
+          "total": {
+            "ms": 3905.74,
+            "cpuMs": 2840.1,
+            "rate": 727.16
+          }
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "site": "stripe",
+      "attempts": [
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.87
+          },
+          "after": {
+            "chars": 13886,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.15,
+            "cpuMs": 802.04,
+            "rate": 333.75
+          },
+          "scroll": {
+            "ms": 1502.54,
+            "cpuMs": 967.86,
+            "rate": 644.15
+          },
+          "total": {
+            "ms": 3905.68,
+            "cpuMs": 1769.9,
+            "rate": 453.16
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.35
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.8,
+            "cpuMs": 1967.64,
+            "rate": 818.89
+          },
+          "scroll": {
+            "ms": 1500.97,
+            "cpuMs": 1775.07,
+            "rate": 1182.61
+          },
+          "total": {
+            "ms": 3903.77,
+            "cpuMs": 3742.71,
+            "rate": 958.74
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 119.9,
+          "status": 200,
+          "pageHz": 119.9,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 21.53
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.54,
+            "cpuMs": 1942.25,
+            "rate": 808.41
+          },
+          "scroll": {
+            "ms": 1502.24,
+            "cpuMs": 1740.33,
+            "rate": 1158.49
+          },
+          "total": {
+            "ms": 3904.79,
+            "cpuMs": 3682.58,
+            "rate": 943.09
+          }
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "site": "apple",
+      "attempts": [
+        {
+          "arm": "repeat",
+          "hz": 119.4,
+          "status": 200,
+          "pageHz": 119.9,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.61
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.78,
+            "cpuMs": 627.36,
+            "rate": 260.99
+          },
+          "scroll": {
+            "ms": 1500.51,
+            "cpuMs": 1091.56,
+            "rate": 727.46
+          },
+          "total": {
+            "ms": 3904.3,
+            "cpuMs": 1718.92,
+            "rate": 440.26
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120.1,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 14.76
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.82,
+            "cpuMs": 553.56,
+            "rate": 230.38
+          },
+          "scroll": {
+            "ms": 1501.92,
+            "cpuMs": 1082.87,
+            "rate": 720.99
+          },
+          "total": {
+            "ms": 3904.74,
+            "cpuMs": 1636.43,
+            "rate": 419.09
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.72
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.62,
+            "cpuMs": 257.44,
+            "rate": 107.15
+          },
+          "scroll": {
+            "ms": 1501.29,
+            "cpuMs": 394.92,
+            "rate": 263.05
+          },
+          "total": {
+            "ms": 3903.91,
+            "cpuMs": 652.36,
+            "rate": 167.1
+          }
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "site": "cloudflare",
+      "attempts": [
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 24.38
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.45,
+            "cpuMs": 1295.55,
+            "rate": 539.26
+          },
+          "scroll": {
+            "ms": 1502.04,
+            "cpuMs": 1920.32,
+            "rate": 1278.48
+          },
+          "total": {
+            "ms": 3904.49,
+            "cpuMs": 3215.87,
+            "rate": 823.63
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.22
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.39,
+            "cpuMs": 570.72,
+            "rate": 237.56
+          },
+          "scroll": {
+            "ms": 1501.98,
+            "cpuMs": 883.43,
+            "rate": 588.18
+          },
+          "total": {
+            "ms": 3904.37,
+            "cpuMs": 1454.15,
+            "rate": 372.44
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.31
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2401.87,
+            "cpuMs": 1317.55,
+            "rate": 548.55
+          },
+          "scroll": {
+            "ms": 1502.55,
+            "cpuMs": 1881.96,
+            "rate": 1252.51
+          },
+          "total": {
+            "ms": 3904.42,
+            "cpuMs": 3199.51,
+            "rate": 819.46
+          }
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "site": "mozilla",
+      "attempts": [
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 23.75
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.76,
+            "cpuMs": 126.6,
+            "rate": 52.69
+          },
+          "scroll": {
+            "ms": 1501.79,
+            "cpuMs": 284.47,
+            "rate": 189.42
+          },
+          "total": {
+            "ms": 3904.54,
+            "cpuMs": 411.07,
+            "rate": 105.28
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.09
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.36,
+            "cpuMs": 228.21,
+            "rate": 94.95
+          },
+          "scroll": {
+            "ms": 1502.56,
+            "cpuMs": 511.7,
+            "rate": 340.55
+          },
+          "total": {
+            "ms": 3905.92,
+            "cpuMs": 739.91,
+            "rate": 189.43
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.83
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.09,
+            "cpuMs": 229.47,
+            "rate": 95.53
+          },
+          "scroll": {
+            "ms": 1502.76,
+            "cpuMs": 473.46,
+            "rate": 315.06
+          },
+          "total": {
+            "ms": 3904.85,
+            "cpuMs": 702.93,
+            "rate": 180.01
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "site": "mozilla",
+      "attempts": [
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.07
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.53,
+            "cpuMs": 243.45,
+            "rate": 101.33
+          },
+          "scroll": {
+            "ms": 1502.03,
+            "cpuMs": 472.08,
+            "rate": 314.3
+          },
+          "total": {
+            "ms": 3904.56,
+            "cpuMs": 715.53,
+            "rate": 183.25
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 119.4,
+          "status": 200,
+          "pageHz": 120.3,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.86
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.28,
+            "cpuMs": 230,
+            "rate": 95.74
+          },
+          "scroll": {
+            "ms": 1501.89,
+            "cpuMs": 499.54,
+            "rate": 332.61
+          },
+          "total": {
+            "ms": 3904.17,
+            "cpuMs": 729.54,
+            "rate": 186.86
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 12.26
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.14,
+            "cpuMs": 124.26,
+            "rate": 51.73
+          },
+          "scroll": {
+            "ms": 1503.21,
+            "cpuMs": 409.32,
+            "rate": 272.3
+          },
+          "total": {
+            "ms": 3905.36,
+            "cpuMs": 533.58,
+            "rate": 136.63
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "site": "cloudflare",
+      "attempts": [
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 15.42
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.65,
+            "cpuMs": 797.71,
+            "rate": 332.01
+          },
+          "scroll": {
+            "ms": 1503.85,
+            "cpuMs": 936.77,
+            "rate": 622.91
+          },
+          "total": {
+            "ms": 3906.51,
+            "cpuMs": 1734.48,
+            "rate": 444
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 119.9,
+          "status": 200,
+          "pageHz": 120.7,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 18.74
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.44,
+            "cpuMs": 1502.91,
+            "rate": 625.32
+          },
+          "scroll": {
+            "ms": 1500.27,
+            "cpuMs": 1844.91,
+            "rate": 1229.72
+          },
+          "total": {
+            "ms": 3903.7,
+            "cpuMs": 3347.82,
+            "rate": 857.6
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.12
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.63,
+            "cpuMs": 1605.92,
+            "rate": 668.4
+          },
+          "scroll": {
+            "ms": 1502.75,
+            "cpuMs": 2014.46,
+            "rate": 1340.52
+          },
+          "total": {
+            "ms": 3905.38,
+            "cpuMs": 3620.38,
+            "rate": 927.02
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "site": "apple",
+      "attempts": [
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 15.2
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.35,
+            "cpuMs": 569.88,
+            "rate": 237.22
+          },
+          "scroll": {
+            "ms": 1501.49,
+            "cpuMs": 1214.59,
+            "rate": 808.92
+          },
+          "total": {
+            "ms": 3903.84,
+            "cpuMs": 1784.47,
+            "rate": 457.11
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 29.9,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 15.13
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.51,
+            "cpuMs": 277.79,
+            "rate": 115.58
+          },
+          "scroll": {
+            "ms": 1502.17,
+            "cpuMs": 541.19,
+            "rate": 360.27
+          },
+          "total": {
+            "ms": 3905.67,
+            "cpuMs": 818.98,
+            "rate": 209.69
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120.5,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 14.76
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2404.77,
+            "cpuMs": 608.62,
+            "rate": 253.09
+          },
+          "scroll": {
+            "ms": 1501.85,
+            "cpuMs": 1153.78,
+            "rate": 768.24
+          },
+          "total": {
+            "ms": 3906.62,
+            "cpuMs": 1762.4,
+            "rate": 451.13
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "site": "stripe",
+      "attempts": [
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 23.82
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2400.41,
+            "cpuMs": 1280.97,
+            "rate": 533.65
+          },
+          "scroll": {
+            "ms": 1500.8,
+            "cpuMs": 1770.28,
+            "rate": 1179.56
+          },
+          "total": {
+            "ms": 3901.21,
+            "cpuMs": 3051.25,
+            "rate": 782.13
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 24.67
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.61,
+            "cpuMs": 1018.58,
+            "rate": 423.95
+          },
+          "scroll": {
+            "ms": 1502.6,
+            "cpuMs": 1724.16,
+            "rate": 1147.45
+          },
+          "total": {
+            "ms": 3905.2,
+            "cpuMs": 2742.74,
+            "rate": 702.33
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 21.08
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.84,
+            "cpuMs": 406.83,
+            "rate": 169.31
+          },
+          "scroll": {
+            "ms": 1502.57,
+            "cpuMs": 902.43,
+            "rate": 600.59
+          },
+          "total": {
+            "ms": 3905.41,
+            "cpuMs": 1309.26,
+            "rate": 335.24
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "site": "github",
+      "attempts": [
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 3660,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.34
+          },
+          "after": {
+            "chars": 3662,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.76,
+            "cpuMs": 433.63,
+            "rate": 180.47
+          },
+          "scroll": {
+            "ms": 1502.76,
+            "cpuMs": 439.39,
+            "rate": 292.39
+          },
+          "total": {
+            "ms": 3905.52,
+            "cpuMs": 873.02,
+            "rate": 223.54
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 119.8,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 3751,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 22.76
+          },
+          "after": {
+            "chars": 3753,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2400.66,
+            "cpuMs": 871.38,
+            "rate": 362.98
+          },
+          "scroll": {
+            "ms": 1501.4,
+            "cpuMs": 1041.13,
+            "rate": 693.44
+          },
+          "total": {
+            "ms": 3902.06,
+            "cpuMs": 1912.51,
+            "rate": 490.13
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 3751,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 20.82
+          },
+          "after": {
+            "chars": 3753,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.11,
+            "cpuMs": 916.98,
+            "rate": 381.58
+          },
+          "scroll": {
+            "ms": 1502.39,
+            "cpuMs": 945.92,
+            "rate": 629.61
+          },
+          "total": {
+            "ms": 3905.5,
+            "cpuMs": 1862.9,
+            "rate": 476.99
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "site": "github",
+      "attempts": [
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120.1,
+          "before": {
+            "chars": 3756,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 16.73
+          },
+          "after": {
+            "chars": 3758,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.28,
+            "cpuMs": 890.66,
+            "rate": 370.76
+          },
+          "scroll": {
+            "ms": 1502.48,
+            "cpuMs": 1000.92,
+            "rate": 666.18
+          },
+          "total": {
+            "ms": 3904.76,
+            "cpuMs": 1891.58,
+            "rate": 484.43
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 3700,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.83
+          },
+          "after": {
+            "chars": 3702,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.78,
+            "cpuMs": 891.8,
+            "rate": 371.15
+          },
+          "scroll": {
+            "ms": 1502.77,
+            "cpuMs": 1003.55,
+            "rate": 667.8
+          },
+          "total": {
+            "ms": 3905.55,
+            "cpuMs": 1895.35,
+            "rate": 485.3
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 3700,
+            "controls": 189,
+            "top": 0,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.13
+          },
+          "after": {
+            "chars": 3702,
+            "controls": 189,
+            "top": 1260,
+            "height": 8409,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.75,
+            "cpuMs": 347.05,
+            "rate": 144.44
+          },
+          "scroll": {
+            "ms": 1502.81,
+            "cpuMs": 621.28,
+            "rate": 413.41
+          },
+          "total": {
+            "ms": 3905.57,
+            "cpuMs": 968.33,
+            "rate": 247.94
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "site": "stripe",
+      "attempts": [
+        {
+          "arm": "base",
+          "hz": 119.8,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 20.5
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.93,
+            "cpuMs": 1869.63,
+            "rate": 777.74
+          },
+          "scroll": {
+            "ms": 1501.99,
+            "cpuMs": 1825.85,
+            "rate": 1215.62
+          },
+          "total": {
+            "ms": 3905.91,
+            "cpuMs": 3695.48,
+            "rate": 946.12
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 17.18
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.39,
+            "cpuMs": 847.92,
+            "rate": 352.8
+          },
+          "scroll": {
+            "ms": 1502.96,
+            "cpuMs": 992.86,
+            "rate": 660.6
+          },
+          "total": {
+            "ms": 3906.35,
+            "cpuMs": 1840.78,
+            "rate": 471.23
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 119.4,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 12581,
+            "controls": 225,
+            "top": 0,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 21.26
+          },
+          "after": {
+            "chars": 13887,
+            "controls": 225,
+            "top": 1260,
+            "height": 14874,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.18,
+            "cpuMs": 964.78,
+            "rate": 401.63
+          },
+          "scroll": {
+            "ms": 1501.97,
+            "cpuMs": 1743.28,
+            "rate": 1160.66
+          },
+          "total": {
+            "ms": 3904.15,
+            "cpuMs": 2708.06,
+            "rate": 693.64
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "site": "apple",
+      "attempts": [
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 13.24
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.92,
+            "cpuMs": 328.83,
+            "rate": 136.79
+          },
+          "scroll": {
+            "ms": 1499.86,
+            "cpuMs": 611.11,
+            "rate": 407.45
+          },
+          "total": {
+            "ms": 3903.77,
+            "cpuMs": 939.94,
+            "rate": 240.78
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120.5,
+          "status": 200,
+          "pageHz": 119.9,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 32.97
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.76,
+            "cpuMs": 744.8,
+            "rate": 309.85
+          },
+          "scroll": {
+            "ms": 1501.67,
+            "cpuMs": 1219.88,
+            "rate": 812.35
+          },
+          "total": {
+            "ms": 3905.43,
+            "cpuMs": 1964.68,
+            "rate": 503.06
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120.1,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 0,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 34.44
+          },
+          "after": {
+            "chars": 88693,
+            "controls": 494,
+            "top": 1260,
+            "height": 16877,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2401.65,
+            "cpuMs": 664.45,
+            "rate": 276.66
+          },
+          "scroll": {
+            "ms": 1501.87,
+            "cpuMs": 1140.42,
+            "rate": 759.33
+          },
+          "total": {
+            "ms": 3903.52,
+            "cpuMs": 1804.87,
+            "rate": 462.37
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "site": "cloudflare",
+      "attempts": [
+        {
+          "arm": "repeat",
+          "hz": 120.2,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 37.38
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.99,
+            "cpuMs": 1305.24,
+            "rate": 543.17
+          },
+          "scroll": {
+            "ms": 1501.25,
+            "cpuMs": 1945.26,
+            "rate": 1295.76
+          },
+          "total": {
+            "ms": 3904.24,
+            "cpuMs": 3250.5,
+            "rate": 832.56
+          }
+        },
+        {
+          "arm": "base",
+          "hz": 120.1,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 43.79
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.34,
+            "cpuMs": 1375.32,
+            "rate": 572.49
+          },
+          "scroll": {
+            "ms": 1501.75,
+            "cpuMs": 1974.58,
+            "rate": 1314.85
+          },
+          "total": {
+            "ms": 3904.09,
+            "cpuMs": 3349.9,
+            "rate": 858.05
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 0,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 30.74
+          },
+          "after": {
+            "chars": 10025,
+            "controls": 157,
+            "top": 1260,
+            "height": 6912,
+            "playing": 1,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2402.56,
+            "cpuMs": 599.51,
+            "rate": 249.53
+          },
+          "scroll": {
+            "ms": 1500.88,
+            "cpuMs": 767.23,
+            "rate": 511.19
+          },
+          "total": {
+            "ms": 3903.44,
+            "cpuMs": 1366.74,
+            "rate": 350.14
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "site": "mozilla",
+      "attempts": [
+        {
+          "arm": "base",
+          "hz": 120.1,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 33.52
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.18,
+            "cpuMs": 229.95,
+            "rate": 95.69
+          },
+          "scroll": {
+            "ms": 1501.98,
+            "cpuMs": 651.59,
+            "rate": 433.82
+          },
+          "total": {
+            "ms": 3905.17,
+            "cpuMs": 881.54,
+            "rate": 225.74
+          }
+        },
+        {
+          "arm": "saver",
+          "hz": 30.1,
+          "status": 200,
+          "pageHz": 30,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 19.51
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2401.39,
+            "cpuMs": 194.97,
+            "rate": 81.19
+          },
+          "scroll": {
+            "ms": 1500.56,
+            "cpuMs": 270.66,
+            "rate": 180.37
+          },
+          "total": {
+            "ms": 3901.95,
+            "cpuMs": 465.63,
+            "rate": 119.33
+          }
+        },
+        {
+          "arm": "repeat",
+          "hz": 120,
+          "status": 200,
+          "pageHz": 120,
+          "before": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 0,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "audit": {
+            "foreground": true,
+            "changes": 0,
+            "blurs": 0,
+            "hides": 0,
+            "systemBusyPct": 14.94
+          },
+          "after": {
+            "chars": 5388,
+            "controls": 101,
+            "top": 1260,
+            "height": 7467,
+            "playing": 0,
+            "blocked": false
+          },
+          "idle": {
+            "ms": 2403.02,
+            "cpuMs": 419.99,
+            "rate": 174.78
+          },
+          "scroll": {
+            "ms": 1503.86,
+            "cpuMs": 786.43,
+            "rate": 522.94
+          },
+          "total": {
+            "ms": 3906.87,
+            "cpuMs": 1206.42,
+            "rate": 308.79
+          }
+        }
+      ]
+    }
+  ],
+  "maxHz": 120,
+  "browser": "161.0.8219.4",
+  "rulesets": [
+    "ublock-filters",
+    "easylist",
+    "easyprivacy",
+    "pgl",
+    "ublock-badware",
+    "urlhaus-full"
+  ]
+}

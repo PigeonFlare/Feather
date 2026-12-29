@@ -1,0 +1,687 @@
+{
+  "engineSHA256": "8c052e9f0c7d438e57bdb9b4a075bf0b2ba0150f412e988d5aa852972297d648",
+  "browser": "161.0.8219.4",
+  "playwright": "1.66.1",
+  "node": "v24.12.0",
+  "cpu": "Apple M4 Pro",
+  "platform": "darwin",
+  "release": "27.3.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "pairs": 4,
+  "jpegBytes": 116428930,
+  "summary": {
+    "startup.threadCPUms": {
+      "stock": 0.686,
+      "feather": 4.649,
+      "deltaPct": 577.7,
+      "lowerInPairs": 0
+    },
+    "work.threadCPUms": {
+      "stock": 62.7,
+      "feather": 16.67,
+      "deltaPct": -73.4,
+      "lowerInPairs": 4
+    },
+    "work.taskMs": {
+      "stock": 58.689,
+      "feather": 16.291,
+      "deltaPct": -72.2,
+      "lowerInPairs": 4
+    },
+    "work.layoutAndStyleMs": {
+      "stock": 0.285,
+      "feather": 0.236,
+      "deltaPct": -17.2,
+      "lowerInPairs": 4
+    },
+    "total.threadCPUms": {
+      "stock": 63.278,
+      "feather": 21.335,
+      "deltaPct": -66.3,
+      "lowerInPairs": 4
+    },
+    "total.processCPUms": {
+      "stock": 160.145,
+      "feather": 75.41,
+      "deltaPct": -52.9,
+      "lowerInPairs": 4
+    },
+    "total.taskMs": {
+      "stock": 59.14,
+      "feather": 20.784,
+      "deltaPct": -64.9,
+      "lowerInPairs": 4
+    },
+    "rendererSumRSSMiB": {
+      "stock": 396.86,
+      "feather": 282.285,
+      "deltaPct": -28.9,
+      "lowerInPairs": 4
+    },
+    "rendererCount": {
+      "stock": 3,
+      "feather": 3,
+      "deltaPct": 0,
+      "lowerInPairs": 0
+    },
+    "jsHeapMiB": {
+      "stock": 1.5,
+      "feather": 1.82,
+      "deltaPct": 21.3,
+      "lowerInPairs": 0
+    },
+    "requests": {
+      "stock": 56,
+      "feather": 5,
+      "deltaPct": -91.1,
+      "lowerInPairs": 4
+    },
+    "layoutObjects": {
+      "stock": 570,
+      "feather": 570,
+      "deltaPct": 0,
+      "lowerInPairs": 0
+    }
+  },
+  "trials": [
+    {
+      "order": [
+        "stock",
+        "feather"
+      ],
+      "stock": {
+        "startup": {
+          "threadCPUms": 0.747,
+          "taskMs": 0.583,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 1.184,
+          "elapsedMs": 552.68
+        },
+        "work": {
+          "threadCPUms": 61.864,
+          "taskMs": 57.787,
+          "layoutAndStyleMs": 0.32,
+          "processCPUms": 157.669,
+          "elapsedMs": 1146.412
+        },
+        "total": {
+          "threadCPUms": 62.611,
+          "taskMs": 58.37,
+          "layoutAndStyleMs": 0.32,
+          "processCPUms": 158.853,
+          "elapsedMs": 1699.092
+        },
+        "rendererSumRSSMiB": 399.06,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.5,
+        "layoutObjects": 570,
+        "requests": 56,
+        "jpegBytes": 116428930,
+        "status": null,
+        "top": {
+          "hash": "6a7ea9189befee220b4eec419d2ac6e0be669d849975a0cd5db7a84ed3f317d4",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "feather": {
+        "startup": {
+          "threadCPUms": 4.615,
+          "taskMs": 4.433,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 5.446,
+          "elapsedMs": 557.871
+        },
+        "work": {
+          "threadCPUms": 16.592,
+          "taskMs": 16.309,
+          "layoutAndStyleMs": 0.239,
+          "processCPUms": 69.621,
+          "elapsedMs": 1142.098
+        },
+        "total": {
+          "threadCPUms": 21.207,
+          "taskMs": 20.742,
+          "layoutAndStyleMs": 0.239,
+          "processCPUms": 75.067,
+          "elapsedMs": 1699.969
+        },
+        "rendererSumRSSMiB": 283.53,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.82,
+        "layoutObjects": 570,
+        "requests": 5,
+        "jpegBytes": 10396381,
+        "status": {
+          "active": true,
+          "rendered": 0,
+          "lazy": 51,
+          "reason": "active"
+        },
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "topDifference": {
+        "maxChannelDelta": 3,
+        "changedPixels": 94442
+      },
+      "bottomDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "order": [
+        "feather",
+        "stock"
+      ],
+      "feather": {
+        "startup": {
+          "threadCPUms": 4.683,
+          "taskMs": 4.471,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 5.541,
+          "elapsedMs": 558.357
+        },
+        "work": {
+          "threadCPUms": 16.117,
+          "taskMs": 15.882,
+          "layoutAndStyleMs": 0.232,
+          "processCPUms": 69.303,
+          "elapsedMs": 1139.646
+        },
+        "total": {
+          "threadCPUms": 20.8,
+          "taskMs": 20.353,
+          "layoutAndStyleMs": 0.232,
+          "processCPUms": 74.844,
+          "elapsedMs": 1698.003
+        },
+        "rendererSumRSSMiB": 281.94,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.82,
+        "layoutObjects": 570,
+        "requests": 5,
+        "jpegBytes": 10396381,
+        "status": {
+          "active": true,
+          "rendered": 0,
+          "lazy": 51,
+          "reason": "active"
+        },
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "stock": {
+        "startup": {
+          "threadCPUms": 0.411,
+          "taskMs": 0.32,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 0.688,
+          "elapsedMs": 553.188
+        },
+        "work": {
+          "threadCPUms": 63.535,
+          "taskMs": 59.59,
+          "layoutAndStyleMs": 0.285,
+          "processCPUms": 159.952,
+          "elapsedMs": 1145.136
+        },
+        "total": {
+          "threadCPUms": 63.946,
+          "taskMs": 59.91,
+          "layoutAndStyleMs": 0.285,
+          "processCPUms": 160.64,
+          "elapsedMs": 1698.324
+        },
+        "rendererSumRSSMiB": 394.67,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.5,
+        "layoutObjects": 570,
+        "requests": 56,
+        "jpegBytes": 116428930,
+        "status": null,
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "topDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      },
+      "bottomDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "order": [
+        "stock",
+        "feather"
+      ],
+      "stock": {
+        "startup": {
+          "threadCPUms": 0.66,
+          "taskMs": 0.553,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 1.021,
+          "elapsedMs": 553.691
+        },
+        "work": {
+          "threadCPUms": 61.695,
+          "taskMs": 57.754,
+          "layoutAndStyleMs": 0.247,
+          "processCPUms": 158.655,
+          "elapsedMs": 1144.216
+        },
+        "total": {
+          "threadCPUms": 62.355,
+          "taskMs": 58.307,
+          "layoutAndStyleMs": 0.247,
+          "processCPUms": 159.676,
+          "elapsedMs": 1697.907
+        },
+        "rendererSumRSSMiB": 395.95,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.5,
+        "layoutObjects": 570,
+        "requests": 56,
+        "jpegBytes": 116428930,
+        "status": null,
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "feather": {
+        "startup": {
+          "threadCPUms": 4.715,
+          "taskMs": 4.551,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 5.565,
+          "elapsedMs": 558.757
+        },
+        "work": {
+          "threadCPUms": 16.748,
+          "taskMs": 16.274,
+          "layoutAndStyleMs": 0.233,
+          "processCPUms": 70.189,
+          "elapsedMs": 1139.256
+        },
+        "total": {
+          "threadCPUms": 21.463,
+          "taskMs": 20.825,
+          "layoutAndStyleMs": 0.233,
+          "processCPUms": 75.754,
+          "elapsedMs": 1698.013
+        },
+        "rendererSumRSSMiB": 282.63,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.82,
+        "layoutObjects": 570,
+        "requests": 5,
+        "jpegBytes": 10396381,
+        "status": {
+          "active": true,
+          "rendered": 0,
+          "lazy": 51,
+          "reason": "active"
+        },
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "topDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      },
+      "bottomDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "order": [
+        "feather",
+        "stock"
+      ],
+      "feather": {
+        "startup": {
+          "threadCPUms": 4.269,
+          "taskMs": 4.118,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 4.995,
+          "elapsedMs": 556.043
+        },
+        "work": {
+          "threadCPUms": 18.606,
+          "taskMs": 18.493,
+          "layoutAndStyleMs": 0.272,
+          "processCPUms": 72.26,
+          "elapsedMs": 1143.846
+        },
+        "total": {
+          "threadCPUms": 22.875,
+          "taskMs": 22.611,
+          "layoutAndStyleMs": 0.272,
+          "processCPUms": 77.255,
+          "elapsedMs": 1699.889
+        },
+        "rendererSumRSSMiB": 281.08,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.82,
+        "layoutObjects": 570,
+        "requests": 5,
+        "jpegBytes": 10396381,
+        "status": {
+          "active": true,
+          "rendered": 0,
+          "lazy": 51,
+          "reason": "active"
+        },
+        "top": {
+          "hash": "605f8b051e88fcc047fe25a10f597502096638d0a5cffd94cd21f1c9636597e9",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "stock": {
+        "startup": {
+          "threadCPUms": 0.712,
+          "taskMs": 0.54,
+          "layoutAndStyleMs": 0,
+          "processCPUms": 1.191,
+          "elapsedMs": 552.088
+        },
+        "work": {
+          "threadCPUms": 70.991,
+          "taskMs": 67.389,
+          "layoutAndStyleMs": 0.286,
+          "processCPUms": 159.423,
+          "elapsedMs": 1147.881
+        },
+        "total": {
+          "threadCPUms": 71.703,
+          "taskMs": 67.929,
+          "layoutAndStyleMs": 0.286,
+          "processCPUms": 160.614,
+          "elapsedMs": 1699.969
+        },
+        "rendererSumRSSMiB": 397.77,
+        "rendererCount": 3,
+        "jsHeapMiB": 1.5,
+        "layoutObjects": 570,
+        "requests": 56,
+        "jpegBytes": 116428930,
+        "status": null,
+        "top": {
+          "hash": "2be3e94aafee44fef951fb9b78346c0e2a8e1758e8a6c670a319b4446691558f",
+          "boxes": [
+            {
+              "x": 204,
+              "y": 126,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 602,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "bottom": {
+          "hash": "92a11df69e9b29d29b30a2a050dd10fbe75038cb7a40483ea09650ea77637805",
+          "boxes": [
+            {
+              "x": 204,
+              "y": -78,
+              "width": 640,
+              "height": 360
+            },
+            {
+              "x": 204,
+              "y": 398,
+              "width": 640,
+              "height": 360
+            }
+          ]
+        },
+        "decoded": 56
+      },
+      "topDifference": {
+        "maxChannelDelta": 3,
+        "changedPixels": 266400
+      },
+      "bottomDifference": {
+        "maxChannelDelta": 0,
+        "changedPixels": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feather • Current page</title><link rel="stylesheet" href="style.css">
+<script src="common.js" defer></script><script src="popup.js" defer></script></head>
+<body class="popup">
+<header><div class="brand"><img width="29" height="29" src="icons/48.png" alt="">Feather</div><button id="manage" class="link">Settings ↗</button></header>
+<main>
+<section class="feature">
+<div class="row"><span class="tag">Current site</span><span class="pill" id="state">Checking</span></div>
+<h1 id="site">Current tab</h1>
+<p id="reason" aria-live="polite"></p>
+<div id="counts" class="row" hidden>
+<div><strong id="renderCount"></strong> text blocks</div>
+<div><strong id="mediaCount"></strong> media hints</div></div>
+<button id="toggle" disabled>Checking…</button>
+</section>
+<div class="switches" id="options">
+<label><span><b>Offscreen rendering</b><small>Skip distant text during repeated reflows.</small></span><input type="checkbox" role="switch" id="render" checked></label>
+<label><span><b>Load media later</b><small>Ask Chrome to defer eligible images and embeds.</small></span><input type="checkbox" role="switch" id="lazy" checked></label>
+</div>
+<p id="error" role="alert" hidden></p>
+<footer><div id="snapshot">Checking companion…</div><button id="pause" class="link" disabled>Pause all</button></footer>
+</main></body></html>

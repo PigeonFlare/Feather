@@ -1,0 +1,53 @@
+{
+  "browser": "161.0.8219.4",
+  "checks": [
+    {
+      "url": "https://web.dev/articles/content-visibility",
+      "pass": true,
+      "status": {
+        "active": true,
+        "reason": "observing",
+        "rendered": 0,
+        "lazy": 0
+      },
+      "geometry": true,
+      "restored": true
+    },
+    {
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging",
+      "pass": true,
+      "status": {
+        "active": true,
+        "reason": "observing",
+        "rendered": 0,
+        "lazy": 0
+      },
+      "geometry": true,
+      "restored": true
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaCapabilities/decodingInfo",
+      "pass": true,
+      "status": {
+        "active": true,
+        "reason": "observing",
+        "rendered": 0,
+        "lazy": 0
+      },
+      "geometry": true,
+      "restored": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Google_Chrome",
+      "pass": true,
+      "status": {
+        "active": true,
+        "reason": "observing",
+        "rendered": 0,
+        "lazy": 0
+      },
+      "geometry": true,
+      "restored": true
+    }
+  ]
+}

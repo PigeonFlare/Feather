@@ -1,0 +1,96 @@
+'use strict'
+const el = id=>document.getElementById(id)
+const reasons = {
+  observing:'Watching the reading width. Waiting for repeated layout changes before skipping offscreen work.',
+  waiting:'Waiting for the page to finish loading.',
+  unsupported:'This document is outside the supported formats.',
+  interactive:'An editor or interactive application was detected. The page is untouched.',
+  layout:'A layout change was detected. Feather stepped back for this page.',
+  dynamic:'The page changed while open. Feather stepped back to protect your work.',
+  error:'The page could not be assessed safely. Changes were reversed.',
+  off:'Optimizations are stopped for this document. Reload to try again.'
+}
+let site, tabId, enabled, paused, grantedBefore = false, busy = true
+function lock(value){
+  busy=value
+  el('pause').disabled=value
+  el('toggle').disabled=value || !site || paused
+  for(const k of ['lazy','render']) el(k).disabled=value || paused || !site
+}
+async function update(){
+  const config = await Feather.get()
+  paused = config.paused
+  const opts = config.sites[site]
+  grantedBefore = !!site && await chrome.permissions.contains({origins:[Feather.pattern(site)]})
+  enabled = !!opts
+  if(opts) for(const k of ['render','lazy']) el(k).checked = opts[k]
+  el('pause').textContent = paused ? 'Resume all' : 'Pause all'
+  el('site').textContent = site ? new URL(site).hostname : 'Protected page'
+  el('options').hidden = !site
+  el('toggle').hidden = !site || paused
+  el('toggle').textContent = enabled ? 'Turn off for this site' : 'Enable on this site'
+  el('counts').hidden=true
+  let title='Off', note='Choose what to optimize. Access applies to this host on '+(site?.startsWith('https:')?'HTTPS':'HTTP')+' across all ports.'
+  if(!site) {title='Unavailable';note='Open a regular web page to use Feather. Chrome settings and restricted pages stay untouched.'}
+  else if(paused) {title='Paused';note='All sites are paused. Your preferences are saved.'}
+  else if(enabled) {
+    const st=await chrome.tabs.sendMessage(tabId,{command:'status'},{frameId:0}).catch(()=>null)
+    title='Ready'
+    note='Reload to apply your settings to this page.'
+    if(st?.reason==='active'){
+      const count=st.rendered+st.lazy
+      title=count ? 'Active':'No changes'
+      note=count?'Counts show which elements received hints. Savings vary by page.':'No suitable offscreen content was found. This page is unchanged.'
+      el('renderCount').textContent=st.rendered
+      el('mediaCount').textContent=st.lazy
+      el('counts').hidden=!count
+    } else if(st && reasons[st.reason]) {
+      title=st.reason==='waiting'?'Checking':(st.reason==='observing'?'Adaptive':'Standing by')
+      note=reasons[st.reason]
+    }
+  }
+  el('reason').textContent=note
+  el('state').textContent=title
+  lock(false)
+}
+async function commit(operation){
+  if(busy) return
+  lock(true)
+  el('error').hidden=true
+  try { await operation() }
+  catch(e){ el('error').textContent=e.message;el('error').hidden=false }
+  finally { await update() }
+}
+function save(){
+  const render=el('render').checked, lazy=el('lazy').checked
+  if(!render && !lazy) throw new Error('Select at least one option.')
+  return Feather.change('set',{site,tabId,render,lazy})
+}
+el('toggle').onclick=()=>commit(async()=>{
+  if(enabled) return Feather.change('remove',{site})
+  if(!el('render').checked && !el('lazy').checked) throw new Error('Select at least one option.')
+  const granted=grantedBefore || await chrome.permissions.request({origins:[Feather.pattern(site)]})
+  if(!granted) throw new Error('Site access was declined. Nothing changed.')
+  return save()
+})
+for(const k of ['render','lazy']) el(k).onchange=()=>{
+  if(enabled) commit(()=> (!el('render').checked && !el('lazy').checked) ?
+    Feather.change('remove',{site}) : save())
+}
+el('pause').onclick=()=>commit(()=>Feather.change('pause',{value:!paused}))
+el('manage').onclick=()=>chrome.runtime.openOptionsPage()
+async function init(){
+  const [tab]=await chrome.tabs.query({active:true,currentWindow:true})
+  site=Feather.siteOf(tab?.url)
+  tabId=tab?.id
+  await update()
+}
+lock(true)
+init().catch(e=>{el('reason').textContent=e.message})
+chrome.runtime.sendNativeMessage('app.feather.companion',{type:'snapshot',version:1})
+  .then(s=>{
+    if(!s?.ok || s.version!==1)throw new Error()
+    el('snapshot').textContent = s.pressure==='unknown' ? 'Companion connected' :
+      (s.platform==='macos'?'Memory':'Est. memory')+' pressure · '+s.pressure
+    if(s.lowPower) el('snapshot').textContent+=' · Low Power'
+  }).catch(()=>{el('snapshot').textContent='Extension only'})

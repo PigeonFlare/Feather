@@ -1,0 +1,45 @@
+# Active document engine
+
+Feather gives Chrome two independent hints on a page the user has enabled. The default at the engine boundary is no changes. The extension controls when a page is eligible and which options to pass.
+
+## Default activation policy
+
+`page.js` reads only this host’s enabled options from local configuration before calling `policy.js`. The extension's two switches enable *eligibility*. The policy keeps the more expensive engine idle on ordinary text pages. A single ResizeObserver watches the main column (falling back to the body). After three visible width changes of at least two CSS pixels, each within 1.4 seconds of the last, it disconnects and asks the engine to evaluate rendering. This focuses on a column changing width inside a fixed window. Resizing the whole window disarms the policy. No timer or scroll callback runs. The observer stops after 64 callbacks even on noisy pages.
+
+Media gets first consideration at document readiness or at user activation. A precheck looks for pending slots among the first 512 images and sandboxed frames. If the subsequent engine scan adds loading hints, it keeps those hints for the page instead of switching to layout optimization and restarting the downloads. Otherwise the layout observer may arm. Status `observing` means the page has not been restyled. The local Settings experiment exercises the raw rendering engine on purpose. See [paired measurements](../RESULTS.md) for the adaptive policy.
+
+## What to expect
+
+Rendering is most useful on a long text page that repeatedly changes its layout while the reader stays near the top. Chrome can skip work in distant article bodies by using `content-visibility: auto`. Scrolling through a static article may take more CPU because Feather checks the page up front and Chrome has to render skipped sections as they approach. JavaScript, timers, media and the DOM remain in place. This feature does not promise to release heap memory.
+
+Lazy loading asks Chrome to defer distant, explicitly sized media using `loading="lazy"`. It can help if a page reserves slots and then assigns image sources. Requests started by the parser, preload scanner or site scripts can already be in flight. Feather neither cancels them nor intercepts network traffic. Native thresholds vary. Removing the hint can start a request, and native deferral can change the timing of load events. The option is independent so you can leave it off on sites that depend on those events.
+
+## Eligibility and limits
+
+- Only the top frame of a standards-mode HTML document is considered. The host extension checks site access. Editors, application roles, open dialogs and design mode cause a document-wide pass-through.
+- Scanning happens once, at DOMContentLoaded or at activation if later. There is no polling, scroll listener or continuous discovery of new stories. At most 12,000 body elements are walked and 512 candidate boxes examined. Each must begin at least two viewport heights or 1,200 CSS pixels below the viewport, whichever is farther. Already visible or previously scrolled-past elements are untouched.
+- Up to 160 normal-flow `article`, `section` or `role="article"` blocks qualify. They must measure at least 220 × 180 CSS pixels with 3–240 simple text, link or sized image descendants. A block with images needs eight descendants and at least two paragraphs per image. Blocks with controls, editors, embedded players, nested sections, sticky positioning, active focus, fragment targets or competing containment are skipped. Ordinary links can remain. Feather uses the measured content height as a fallback intrinsic block size and lets Chrome remember its own measurements thereafter.
+- Up to 128 resources with both declared and measured dimensions of at least 160 × 90 CSS pixels qualify. Existing loading or fetch priority choices, inline load handlers, picture elements, image maps, linked images and completed images with sources are skipped. A frame must have an empty sandbox policy, a same-origin source and no name, srcdoc, allow or allowfullscreen attribute. Frame contents are never inspected.
+- One layout comparison follows the writes. A change exceeding one CSS pixel in a managed rectangle or document height, a document width change or an ineffective rendering hint rolls back the batch. This only verifies the immediate geometry. Fonts, CSS changes or scripts can still alter layout later.
+
+## Recovery and privacy
+
+The engine keeps originals in the isolated world until release. If the site edits a managed style, undo removes only values that still match Feather's own declarations. Edited loading attributes take precedence. A site writing exactly the same value can be indistinguishable from an unchanged attribute.
+
+A mutation observer watches managed subtrees, selected media attributes and the direct children and selected attributes of ancestors. Edited or removed blocks retire. A batch above 128 mutation records, more than 512 records during a session or more than 32 simultaneous retirements ends the session. Focus and beforematch release affected blocks. Printing, resizing, page exit and supported same-document navigation events restore the page. The controller must explicitly start a fresh session after a rollback. Abrupt extension removal or a crash can interrupt cleanup. Reloading reconstructs the original page.
+
+The engine sends no requests and stores no page data on disk. Its checks use layout, element types, style and selected attributes. It does not collect text, read field values, patch site APIs, remove DOM content, or intercept scripts. CSS selectors can still react to attribute edits, and pages can observe changes. Use the site switch to opt out if a page behaves differently.
+
+## Integration and checks
+
+Load `extension/engine.js` in an isolated world. Repeated injection reuses the same instance. The three synchronous methods return a snapshot.
+
+```js
+FeatherEngine.start({ render: true, lazy: false })
+FeatherEngine.status()
+FeatherEngine.stop()
+```
+
+The result contains `active`, `rendered`, `lazy` and `reason`. A waiting or running session can have zero matches. Counts describe current applied hints. They are not measurements of hidden elements, requests avoided, bytes freed or CPU saved. Reasons are `waiting`, `active`, `off`, `unsupported`, `interactive`, `layout`, `dynamic` and `error`.
+
+With the same Playwright Core package and Chromium bundle as the benchmark, run `node --test tests/engine.cjs` from the project root. The test uses a temporary Chromium profile and intercepted fixture requests. It exercises the script directly. The benchmark also exercises a separate JavaScript world. Neither replaces a real extension release test.

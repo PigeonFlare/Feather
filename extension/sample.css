@@ -1,0 +1,7 @@
+#book{margin-top:36px}
+article{padding:24px 4px;border-top:1px solid var(--border)}
+article h2{font-family:Georgia,serif;font-size:23px}
+#book article p{line-height:26px;margin:0}
+#book.large article p{font-size:15px}
+.full .feature .actions{margin-top:0}
+.full #status{margin-top:15px}

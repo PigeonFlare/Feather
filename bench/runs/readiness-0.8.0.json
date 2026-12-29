@@ -1,0 +1,91 @@
+{
+  "browser": "161.0.8219.4",
+  "version": "0.8.0",
+  "source": "3f1d6b75d4bdd90e25c957f616d433c6d3026b0b6d3a7027b8270c207cd9cd26",
+  "rows": [
+    {
+      "mode": "off",
+      "name": "single",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 316,
+        "scrollY": 0,
+        "loaded": 1
+      }
+    },
+    {
+      "mode": "off",
+      "name": "gallery",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 314,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    },
+    {
+      "mode": "off",
+      "name": "busy",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 313,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    },
+    {
+      "mode": "images",
+      "name": "single",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 312,
+        "scrollY": 0,
+        "loaded": 1
+      }
+    },
+    {
+      "mode": "images",
+      "name": "busy",
+      "initial": {
+        "ready": true,
+        "hints": 0
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 316,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    },
+    {
+      "mode": "images",
+      "name": "gallery",
+      "initial": {
+        "ready": false,
+        "hints": 8
+      },
+      "done": {
+        "ready": true,
+        "elapsed": 2033,
+        "scrollY": 0,
+        "loaded": 8
+      }
+    }
+  ]
+}

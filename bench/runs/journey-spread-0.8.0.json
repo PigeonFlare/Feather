@@ -1,0 +1,1496 @@
+{
+  "version": "161.0.8219.4",
+  "stress": false,
+  "spread": true,
+  "paired": true,
+  "sources": {
+    "current": {
+      "version": "0.8.0",
+      "digest": "300a1d24376180496ef55b916af421f162b16feffb9ff1d192604d32ce6717b0"
+    },
+    "prior": {
+      "version": "0.7.0",
+      "digest": "14b646864e6a5078599b83e2b44b143a7844d9643e44ba4b7c384aa84eb22771"
+    }
+  },
+  "fileBytes": 5717517,
+  "harness": "3568180632c1cb202e6fc667da3fe497e76c64be3045bcb4c838cd9113b80ee1",
+  "rows": [
+    {
+      "arm": "current",
+      "pair": 0,
+      "play": true,
+      "index": 0,
+      "sent": 6962701,
+      "samples": [
+        {
+          "ms": 370,
+          "MiB": 458.34,
+          "cpuMs": 255.03,
+          "bytes": 1769472
+        },
+        {
+          "ms": 812,
+          "MiB": 458.15,
+          "cpuMs": 286.3,
+          "bytes": 1966080
+        },
+        {
+          "ms": 1505,
+          "MiB": 448.92,
+          "cpuMs": 459.84,
+          "bytes": 1966080
+        },
+        {
+          "ms": 2208,
+          "MiB": 444.59,
+          "cpuMs": 567.47,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3006,
+          "MiB": 235.4,
+          "cpuMs": 582.38,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3506,
+          "MiB": 473.78,
+          "cpuMs": 750.44,
+          "bytes": 3096077
+        },
+        {
+          "ms": 4208,
+          "MiB": 392.07,
+          "cpuMs": 892.29,
+          "bytes": 4865549
+        },
+        {
+          "ms": 5011,
+          "MiB": 390.39,
+          "cpuMs": 977.14,
+          "bytes": 6897165
+        }
+      ],
+      "storyCPU": 33.87,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 44,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9544,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 0,
+      "play": true,
+      "index": 0,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 256,
+          "MiB": 456.92,
+          "cpuMs": 258.26,
+          "bytes": 1966080
+        },
+        {
+          "ms": 807,
+          "MiB": 475.26,
+          "cpuMs": 329.88,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1506,
+          "MiB": 483.65,
+          "cpuMs": 507.02,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2208,
+          "MiB": 474.6,
+          "cpuMs": 587.72,
+          "bytes": 16711680
+        },
+        {
+          "ms": 3007,
+          "MiB": 254.81,
+          "cpuMs": 607.64,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3512,
+          "MiB": 490.92,
+          "cpuMs": 763.42,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4212,
+          "MiB": 403.29,
+          "cpuMs": 934.34,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5010,
+          "MiB": 396.37,
+          "cpuMs": 1042.24,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 31.2,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 32,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9896,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 0,
+      "play": true,
+      "index": 0,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 469.4,
+          "cpuMs": 284.55,
+          "bytes": 1966080
+        },
+        {
+          "ms": 808,
+          "MiB": 481,
+          "cpuMs": 338.75,
+          "bytes": 4784128
+        },
+        {
+          "ms": 1508,
+          "MiB": 485.04,
+          "cpuMs": 535.03,
+          "bytes": 8323072
+        },
+        {
+          "ms": 2209,
+          "MiB": 481.57,
+          "cpuMs": 646.01,
+          "bytes": 11993088
+        },
+        {
+          "ms": 3010,
+          "MiB": 263.95,
+          "cpuMs": 667.73,
+          "bytes": 12155930
+        },
+        {
+          "ms": 3510,
+          "MiB": 507.51,
+          "cpuMs": 831.17,
+          "bytes": 13285927
+        },
+        {
+          "ms": 4209,
+          "MiB": 516.56,
+          "cpuMs": 984.77,
+          "bytes": 15055399
+        },
+        {
+          "ms": 5009,
+          "MiB": 422.48,
+          "cpuMs": 1120.44,
+          "bytes": 17087015
+        }
+      ],
+      "storyCPU": 33.16,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 42,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9535,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 1,
+      "play": true,
+      "index": 1,
+      "sent": 12090394,
+      "samples": [
+        {
+          "ms": 253,
+          "MiB": 472.7,
+          "cpuMs": 284.67,
+          "bytes": 1769472
+        },
+        {
+          "ms": 804,
+          "MiB": 485.81,
+          "cpuMs": 339.6,
+          "bytes": 4718592
+        },
+        {
+          "ms": 1508,
+          "MiB": 484.01,
+          "cpuMs": 512.87,
+          "bytes": 8388608
+        },
+        {
+          "ms": 2204,
+          "MiB": 480.67,
+          "cpuMs": 608.12,
+          "bytes": 11927552
+        },
+        {
+          "ms": 3006,
+          "MiB": 263.06,
+          "cpuMs": 617.31,
+          "bytes": 12090394
+        },
+        {
+          "ms": 3507,
+          "MiB": 490.17,
+          "cpuMs": 754.48,
+          "bytes": 12090394
+        },
+        {
+          "ms": 4210,
+          "MiB": 493.87,
+          "cpuMs": 913.17,
+          "bytes": 12090394
+        },
+        {
+          "ms": 5010,
+          "MiB": 401.73,
+          "cpuMs": 1021.9,
+          "bytes": 12090394
+        }
+      ],
+      "storyCPU": 32.28,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 38,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9937,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 1,
+      "play": true,
+      "index": 1,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 454.15,
+          "cpuMs": 294.51,
+          "bytes": 1769472
+        },
+        {
+          "ms": 811,
+          "MiB": 473.26,
+          "cpuMs": 355.96,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1509,
+          "MiB": 481.82,
+          "cpuMs": 552.39,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2210,
+          "MiB": 472.81,
+          "cpuMs": 627.34,
+          "bytes": 16711680
+        },
+        {
+          "ms": 3011,
+          "MiB": 253.04,
+          "cpuMs": 648.43,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3511,
+          "MiB": 487.65,
+          "cpuMs": 796.97,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4211,
+          "MiB": 398.68,
+          "cpuMs": 952.98,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5007,
+          "MiB": 391.63,
+          "cpuMs": 1043.9,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 31.35,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 44,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9809,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "current",
+      "pair": 1,
+      "play": true,
+      "index": 1,
+      "sent": 6897165,
+      "samples": [
+        {
+          "ms": 259,
+          "MiB": 459.32,
+          "cpuMs": 254.41,
+          "bytes": 1769472
+        },
+        {
+          "ms": 808,
+          "MiB": 457.7,
+          "cpuMs": 280.33,
+          "bytes": 1966080
+        },
+        {
+          "ms": 1509,
+          "MiB": 448.42,
+          "cpuMs": 454.25,
+          "bytes": 1966080
+        },
+        {
+          "ms": 2208,
+          "MiB": 444.14,
+          "cpuMs": 557.77,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3011,
+          "MiB": 230.53,
+          "cpuMs": 576.92,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3512,
+          "MiB": 474.25,
+          "cpuMs": 741.75,
+          "bytes": 3096077
+        },
+        {
+          "ms": 4206,
+          "MiB": 392.51,
+          "cpuMs": 946.29,
+          "bytes": 4865549
+        },
+        {
+          "ms": 5009,
+          "MiB": 389.42,
+          "cpuMs": 1058.74,
+          "bytes": 6897165
+        }
+      ],
+      "storyCPU": 33.14,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 37,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9443,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "current",
+      "pair": 2,
+      "play": true,
+      "index": 0,
+      "sent": 6897165,
+      "samples": [
+        {
+          "ms": 259,
+          "MiB": 452.87,
+          "cpuMs": 253.6,
+          "bytes": 1769472
+        },
+        {
+          "ms": 809,
+          "MiB": 451.26,
+          "cpuMs": 277.4,
+          "bytes": 1966080
+        },
+        {
+          "ms": 1510,
+          "MiB": 446.98,
+          "cpuMs": 467.05,
+          "bytes": 1966080
+        },
+        {
+          "ms": 2210,
+          "MiB": 442.68,
+          "cpuMs": 560.81,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3011,
+          "MiB": 229.01,
+          "cpuMs": 578.92,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3507,
+          "MiB": 469.6,
+          "cpuMs": 730.62,
+          "bytes": 3096077
+        },
+        {
+          "ms": 4207,
+          "MiB": 478.7,
+          "cpuMs": 932.51,
+          "bytes": 4865549
+        },
+        {
+          "ms": 5006,
+          "MiB": 389.12,
+          "cpuMs": 1035.85,
+          "bytes": 6897165
+        }
+      ],
+      "storyCPU": 32.66,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 37,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9411,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 2,
+      "play": true,
+      "index": 0,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 256,
+          "MiB": 470.6,
+          "cpuMs": 288.24,
+          "bytes": 1835008
+        },
+        {
+          "ms": 809,
+          "MiB": 482.79,
+          "cpuMs": 346.49,
+          "bytes": 4784128
+        },
+        {
+          "ms": 1507,
+          "MiB": 485.48,
+          "cpuMs": 541.02,
+          "bytes": 8454144
+        },
+        {
+          "ms": 2209,
+          "MiB": 481.31,
+          "cpuMs": 657,
+          "bytes": 11993088
+        },
+        {
+          "ms": 3005,
+          "MiB": 268.09,
+          "cpuMs": 674.06,
+          "bytes": 12155930
+        },
+        {
+          "ms": 3511,
+          "MiB": 502.93,
+          "cpuMs": 833.51,
+          "bytes": 13285927
+        },
+        {
+          "ms": 4210,
+          "MiB": 422.35,
+          "cpuMs": 1031.75,
+          "bytes": 15120935
+        },
+        {
+          "ms": 5008,
+          "MiB": 422.42,
+          "cpuMs": 1167.94,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 33.4,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 30,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9597,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 2,
+      "play": true,
+      "index": 0,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 256,
+          "MiB": 453.98,
+          "cpuMs": 297.74,
+          "bytes": 1769472
+        },
+        {
+          "ms": 807,
+          "MiB": 473.12,
+          "cpuMs": 347.44,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1509,
+          "MiB": 481.46,
+          "cpuMs": 527.28,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2206,
+          "MiB": 472.48,
+          "cpuMs": 596.13,
+          "bytes": 16908288
+        },
+        {
+          "ms": 3010,
+          "MiB": 252.79,
+          "cpuMs": 614.7,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3511,
+          "MiB": 488.68,
+          "cpuMs": 751.06,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4211,
+          "MiB": 493.37,
+          "cpuMs": 906.09,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5010,
+          "MiB": 396.92,
+          "cpuMs": 1011.28,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 31.55,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 45,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9833,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 3,
+      "play": true,
+      "index": 1,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 451.67,
+          "cpuMs": 305.69,
+          "bytes": 1769472
+        },
+        {
+          "ms": 809,
+          "MiB": 470.76,
+          "cpuMs": 364.52,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1506,
+          "MiB": 479.13,
+          "cpuMs": 562.33,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2210,
+          "MiB": 470.12,
+          "cpuMs": 620.96,
+          "bytes": 16711680
+        },
+        {
+          "ms": 3010,
+          "MiB": 250.35,
+          "cpuMs": 643.64,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3507,
+          "MiB": 480.82,
+          "cpuMs": 789.16,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4209,
+          "MiB": 393.57,
+          "cpuMs": 941.2,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5011,
+          "MiB": 389.23,
+          "cpuMs": 1049.67,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 31.37,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 43,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.985,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "current",
+      "pair": 3,
+      "play": true,
+      "index": 1,
+      "sent": 6962701,
+      "samples": [
+        {
+          "ms": 256,
+          "MiB": 455.29,
+          "cpuMs": 254.37,
+          "bytes": 1769472
+        },
+        {
+          "ms": 808,
+          "MiB": 453.7,
+          "cpuMs": 273.46,
+          "bytes": 1966080
+        },
+        {
+          "ms": 1509,
+          "MiB": 449.09,
+          "cpuMs": 456.05,
+          "bytes": 1966080
+        },
+        {
+          "ms": 2209,
+          "MiB": 444.95,
+          "cpuMs": 559.79,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3009,
+          "MiB": 231.25,
+          "cpuMs": 576.83,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3508,
+          "MiB": 467.39,
+          "cpuMs": 744.34,
+          "bytes": 3096077
+        },
+        {
+          "ms": 4210,
+          "MiB": 386.82,
+          "cpuMs": 909.99,
+          "bytes": 4865549
+        },
+        {
+          "ms": 5007,
+          "MiB": 383.62,
+          "cpuMs": 1007.46,
+          "bytes": 6897165
+        }
+      ],
+      "storyCPU": 33.09,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 41,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9456,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 3,
+      "play": true,
+      "index": 1,
+      "sent": 12155930,
+      "samples": [
+        {
+          "ms": 254,
+          "MiB": 473.76,
+          "cpuMs": 287.46,
+          "bytes": 1769472
+        },
+        {
+          "ms": 810,
+          "MiB": 486.78,
+          "cpuMs": 352.99,
+          "bytes": 4784128
+        },
+        {
+          "ms": 1509,
+          "MiB": 484.92,
+          "cpuMs": 534.76,
+          "bytes": 8323072
+        },
+        {
+          "ms": 2210,
+          "MiB": 480.73,
+          "cpuMs": 663.93,
+          "bytes": 11862016
+        },
+        {
+          "ms": 3011,
+          "MiB": 267.67,
+          "cpuMs": 686.46,
+          "bytes": 12155930
+        },
+        {
+          "ms": 3512,
+          "MiB": 497.35,
+          "cpuMs": 840.31,
+          "bytes": 12155930
+        },
+        {
+          "ms": 4209,
+          "MiB": 409.46,
+          "cpuMs": 1004.37,
+          "bytes": 12155930
+        },
+        {
+          "ms": 5009,
+          "MiB": 408.4,
+          "cpuMs": 1102.43,
+          "bytes": 12155930
+        }
+      ],
+      "storyCPU": 33.52,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 44,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9819,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 4,
+      "play": true,
+      "index": 0,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 453.4,
+          "cpuMs": 317.54,
+          "bytes": 1769472
+        },
+        {
+          "ms": 807,
+          "MiB": 472.57,
+          "cpuMs": 388.33,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1509,
+          "MiB": 480.98,
+          "cpuMs": 589.11,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2209,
+          "MiB": 471.9,
+          "cpuMs": 653.14,
+          "bytes": 16711680
+        },
+        {
+          "ms": 3010,
+          "MiB": 252.21,
+          "cpuMs": 672.92,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3511,
+          "MiB": 488.29,
+          "cpuMs": 817,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4212,
+          "MiB": 492.53,
+          "cpuMs": 996.32,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5012,
+          "MiB": 396.06,
+          "cpuMs": 1106.97,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 36.68,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 47,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.988,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "current",
+      "pair": 4,
+      "play": true,
+      "index": 0,
+      "sent": 6962701,
+      "samples": [
+        {
+          "ms": 258,
+          "MiB": 463.59,
+          "cpuMs": 261.4,
+          "bytes": 1769472
+        },
+        {
+          "ms": 810,
+          "MiB": 461.62,
+          "cpuMs": 283.08,
+          "bytes": 1966080
+        },
+        {
+          "ms": 1511,
+          "MiB": 452.14,
+          "cpuMs": 495.01,
+          "bytes": 1966080
+        },
+        {
+          "ms": 2210,
+          "MiB": 447.85,
+          "cpuMs": 589.44,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3006,
+          "MiB": 234.18,
+          "cpuMs": 604.27,
+          "bytes": 1966080
+        },
+        {
+          "ms": 3509,
+          "MiB": 477.18,
+          "cpuMs": 767.25,
+          "bytes": 3096077
+        },
+        {
+          "ms": 4207,
+          "MiB": 395.39,
+          "cpuMs": 959.57,
+          "bytes": 4865549
+        },
+        {
+          "ms": 5007,
+          "MiB": 393.64,
+          "cpuMs": 1094.97,
+          "bytes": 6897165
+        }
+      ],
+      "storyCPU": 33.38,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 44,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9492,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 4,
+      "play": true,
+      "index": 0,
+      "sent": 17087015,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 466.84,
+          "cpuMs": 292.17,
+          "bytes": 1769472
+        },
+        {
+          "ms": 806,
+          "MiB": 479.76,
+          "cpuMs": 346.93,
+          "bytes": 4718592
+        },
+        {
+          "ms": 1508,
+          "MiB": 483,
+          "cpuMs": 545.08,
+          "bytes": 8257536
+        },
+        {
+          "ms": 2208,
+          "MiB": 478.67,
+          "cpuMs": 674.25,
+          "bytes": 11796480
+        },
+        {
+          "ms": 3010,
+          "MiB": 265.67,
+          "cpuMs": 695.59,
+          "bytes": 12090394
+        },
+        {
+          "ms": 3505,
+          "MiB": 500.04,
+          "cpuMs": 864.95,
+          "bytes": 13220391
+        },
+        {
+          "ms": 4211,
+          "MiB": 508.2,
+          "cpuMs": 1067.06,
+          "bytes": 14989863
+        },
+        {
+          "ms": 5010,
+          "MiB": 418.59,
+          "cpuMs": 1202.14,
+          "bytes": 17087015
+        }
+      ],
+      "storyCPU": 33.07,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 39,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9528,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "current",
+      "pair": 5,
+      "play": true,
+      "index": 1,
+      "sent": 7093773,
+      "samples": [
+        {
+          "ms": 257,
+          "MiB": 453.67,
+          "cpuMs": 260.45,
+          "bytes": 1769472
+        },
+        {
+          "ms": 808,
+          "MiB": 452.03,
+          "cpuMs": 281.59,
+          "bytes": 2097152
+        },
+        {
+          "ms": 1508,
+          "MiB": 447.68,
+          "cpuMs": 476.49,
+          "bytes": 2097152
+        },
+        {
+          "ms": 2207,
+          "MiB": 445.6,
+          "cpuMs": 575.61,
+          "bytes": 2097152
+        },
+        {
+          "ms": 3008,
+          "MiB": 231.89,
+          "cpuMs": 589.77,
+          "bytes": 2097152
+        },
+        {
+          "ms": 3505,
+          "MiB": 472.42,
+          "cpuMs": 744.2,
+          "bytes": 3227149
+        },
+        {
+          "ms": 4208,
+          "MiB": 391.87,
+          "cpuMs": 908.49,
+          "bytes": 4996621
+        },
+        {
+          "ms": 5010,
+          "MiB": 386.42,
+          "cpuMs": 1038.01,
+          "bytes": 7093773
+        }
+      ],
+      "storyCPU": 33.15,
+      "hints": 3,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ],
+        [
+          "metadata",
+          4
+        ]
+      ],
+      "playMs": 45,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9529,
+        "released": true,
+        "remaining": 2
+      }
+    },
+    {
+      "arm": "prior",
+      "pair": 5,
+      "play": true,
+      "index": 1,
+      "sent": 12155930,
+      "samples": [
+        {
+          "ms": 255,
+          "MiB": 471.03,
+          "cpuMs": 292.54,
+          "bytes": 1769472
+        },
+        {
+          "ms": 806,
+          "MiB": 484.14,
+          "cpuMs": 359.65,
+          "bytes": 4784128
+        },
+        {
+          "ms": 1510,
+          "MiB": 482.37,
+          "cpuMs": 552.72,
+          "bytes": 8323072
+        },
+        {
+          "ms": 2212,
+          "MiB": 478.9,
+          "cpuMs": 683.29,
+          "bytes": 11993088
+        },
+        {
+          "ms": 3009,
+          "MiB": 261.34,
+          "cpuMs": 704.48,
+          "bytes": 12155930
+        },
+        {
+          "ms": 3510,
+          "MiB": 493.84,
+          "cpuMs": 848.09,
+          "bytes": 12155930
+        },
+        {
+          "ms": 4209,
+          "MiB": 406.07,
+          "cpuMs": 1017.66,
+          "bytes": 12155930
+        },
+        {
+          "ms": 5008,
+          "MiB": 404.89,
+          "cpuMs": 1126.4,
+          "bytes": 12155930
+        }
+      ],
+      "storyCPU": 33.13,
+      "hints": 1,
+      "ready": 3,
+      "preload": [
+        [
+          "metadata",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 44,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.983,
+        "released": true,
+        "remaining": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "pair": 5,
+      "play": true,
+      "index": 1,
+      "sent": 17152551,
+      "samples": [
+        {
+          "ms": 254,
+          "MiB": 451.92,
+          "cpuMs": 292.57,
+          "bytes": 1769472
+        },
+        {
+          "ms": 808,
+          "MiB": 471.09,
+          "cpuMs": 344.85,
+          "bytes": 6094848
+        },
+        {
+          "ms": 1507,
+          "MiB": 479.59,
+          "cpuMs": 496.65,
+          "bytes": 11403264
+        },
+        {
+          "ms": 2210,
+          "MiB": 470.56,
+          "cpuMs": 570.75,
+          "bytes": 16908288
+        },
+        {
+          "ms": 3010,
+          "MiB": 250.78,
+          "cpuMs": 592.42,
+          "bytes": 17152551
+        },
+        {
+          "ms": 3508,
+          "MiB": 481.23,
+          "cpuMs": 744.89,
+          "bytes": 17152551
+        },
+        {
+          "ms": 4210,
+          "MiB": 484.34,
+          "cpuMs": 910.39,
+          "bytes": 17152551
+        },
+        {
+          "ms": 5010,
+          "MiB": 392.38,
+          "cpuMs": 1007.44,
+          "bytes": 17152551
+        }
+      ],
+      "storyCPU": 31.54,
+      "hints": 0,
+      "ready": 3,
+      "preload": [
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ],
+        [
+          "auto",
+          4
+        ]
+      ],
+      "playMs": 30,
+      "playback": {
+        "stalls": 0,
+        "dropped": 0,
+        "seconds": 1.9855,
+        "released": true,
+        "remaining": 0
+      }
+    }
+  ]
+}

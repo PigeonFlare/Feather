@@ -51,6 +51,17 @@ async function main(){
     await p.evaluate(()=>FeatherMotion.stop())
     assert.equal((await state()).paint,'running')
     assert.equal((await state()).sameName,'running')
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
+      const decoration=document.querySelector('#paint')
+      const a=decoration.getAnimations()[0]
+      a.cancel()
+      a.play()
+      FeatherMotion.set(true)
+      resolve()
+    })))
+    await p.waitForFunction(()=>document.querySelector('#paint').getAnimations()[0].playState==='paused')
+    await p.evaluate(()=>FeatherMotion.stop())
+    assert.equal((await state()).paint,'running')
     console.log('PASS movement, controls, finite loops, visible and site-owned animations preserved')
   }finally{await b.close()}
 }

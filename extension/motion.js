@@ -77,6 +77,7 @@
       els.push(e)
     }
     if(!els.length)return
+    const retried=new WeakSet()
     const own=observer=new IntersectionObserver(entries=>{
       if(observer!==own)return
       // Two-pass read-then-write to avoid interleaving getComputedStyle with pause/play.
@@ -93,6 +94,16 @@
         if(isIntersecting){
           const saved=records.get(e)
           if(saved){records.delete(e);held.delete(saved.ref);if(canRelease(e,saved))toResume.push(saved)}
+          continue
+        }
+        // A newly started animation can still be pending at the first
+        // intersection. Request one fresh visibility sample once it is ready.
+        if(!records.has(e) && a.pending && a.startTime==null && a.playState==='running' && !retried.has(e)){
+          retried.add(e)
+          own.unobserve(e)
+          a.ready.then(()=>{
+            if(observer===own && e.isConnected && a.effect?.target===e && a.startTime!=null)own.observe(e)
+          }).catch(()=>{})
           continue
         }
         if(!records.has(e) && a.playState==='running' && a.startTime!=null && a.effect?.target===e && safe(e)){

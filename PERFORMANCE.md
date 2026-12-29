@@ -1,4 +1,78 @@
-# Feather 0.7.0 performance report
+# Feather 0.8.0 performance report
+
+Feather can save work when distant videos would otherwise buffer and the user leaves them unwatched. A rapid jump into playback can erase the advantage. Leave the video option off for players where startup latency matters. Ordinary reading still costs a little more when Feather is enabled. All features remain opt-in.
+
+Tests used local synthetic pages, macOS on an Apple M4 Pro and Chrome for Testing 161. All journey process measurements include the browser, GPU and extension processes Chrome reported at sampling time. This differs from renderer-only figures in older tests. The [reproduction guide](docs/bench.md) describes the controls and limitations.
+
+## Why playback changed the design
+
+The [first 50 sessions](bench/runs/journey-pilot-0.8.0.json) compared two stock controls, a fresh inactive install, 0.7.0 and the first candidate, ten times each. Every installed arm opened Settings. The test kept a draft, resized a responsive article, visited a feed with one direct and two nested video sources, and returned to the draft. Half the visits jumped to the same nested clip. The first candidate released all players on playback.
+
+| Median | Stock | Stock repeat | Inactive | 0.7.0 | First candidate |
+|---|---:|---:|---:|---:|---:|
+| Article main thread, ms | 31.75 | 31.56 | 31.73 | 33.45 | 33.05 |
+| Mean of five feed samples, MiB | 425.93 | 425.85 | 449.05 | 437.78 | 406.30 |
+| Footprint at 3 seconds, MiB | 252.56 | 252.97 | 279.90 | 265.87 | 230.07 |
+| Media sent by 3 seconds, MiB | 16.36 | 16.36 | 16.36 | 11.59 | 2.06 |
+| Footprint at 5 seconds with playback, MiB | 393.93 | 394.85 | 425.29 | 418.43 | 412.40 |
+
+The candidate used less memory than stock in all ten pairs at three seconds and more in all five playing pairs at five seconds. The inactive install carries recent setup costs. Subtracting that arm would exaggerate user savings relative to Chrome. The nested player was never limited by 0.7.0, so this first run cannot compare its cost of restoring playback.
+
+The [next 30 sessions](bench/runs/journey-slow-pilot-0.8.0.json) spaced the videos apart, played both markup types across six rounds and added latency. The candidate kept distant players limited and still took **191 ms** to show a frame versus **43 ms** stock. It lost all six comparisons. The three direct-source 0.7.0 results were 186, 186 and 205 ms. The three nested results were 42, 32 and 44 ms. Chrome reported enough data to play all three clips by the old 2.5-second check. This did not guarantee a fast resume. The median absolute gap between two stock runs at the three-second footprint sample was 112.91 MiB. A memory conclusion from that checkpoint alone would be unreliable.
+
+## Playing one clip in a longer feed
+
+The final version restores the selected video and nearby players. It leaves the two other clips limited when they are still distant. A readiness check after about 180 ms gives control back to Chrome on slow loads.
+
+The [fast-feed comparison](bench/runs/journey-spread-0.8.0.json) used six rounds and three arms. Each player was separated from the next by 4,400 pixels. The test alternated direct and nested sources. The first three columns are medians. The last column is the median within-round difference, which can differ from subtracting the two medians.
+
+| Metric | Stock | 0.7.0 | 0.8.0 | Paired 0.8.0 minus stock |
+|---|---:|---:|---:|---:|
+| Article main thread, ms | 31.45 | 33.14 | 33.14 | +1.67 |
+| Mean of five feed samples, MiB | 426.49 | 436.72 | 407.44 | −18.80 |
+| Sampled peak before playback, MiB | 481.22 | 485.26 | 456.81 | −24.57 |
+| Footprint at 3 seconds, MiB | 252.50 | 264.81 | 231.57 | −19.25 |
+| Cumulative CPU through 3 seconds, ms | 629.17 | 680.26 | 580.65 | −51.30 |
+| First video frame, ms | 43.50 | 40.50 | 42.50 | −2.50 |
+| Footprint during playback at 5 seconds, MiB | 394.22 | 413.50 | 389.27 | −5.78 |
+| Cumulative CPU through 5 seconds, ms | 1,043.07 | 1,123.42 | 1,036.93 | +1.42 |
+| Media sent through 5 seconds, MiB | 16.36 | 13.94 | 6.58 | −9.78 |
+
+All six 0.8.0 runs kept two distant players limited. Relative to stock the five-second footprint was 2.21 to 7.80 MiB lower. Cumulative CPU by that point was lower in three pairs and higher in three. Every player reached canplaythrough, the draft survived and no post-start stalls or dropped frames were recorded. This is a short playback window. The extra data can still transfer if the reader visits the remaining players. Little or no saving is expected when all players are close together.
+
+The [first 180 ms check](bench/runs/journey-deadline-0.8.0.json) restored all three slow-loading videos by the three-second checkpoint. In four rounds, median first frame was 47 ms versus 42 ms stock. This avoided the large delay from the previous experiment at the cost of the data saving. It also left about 28 MiB more browser memory than stock during playback in these fresh profiles.
+
+The [final slow-load recheck](bench/runs/journey-slow-0.8.0.json) included the additional body-scroll guard. It left zero limits active in all four trials. Median first frame was 41 ms with Feather and 38 ms stock. The five-second media transfer was 4.98 MiB in both arms. The median paired five-second difference was **25.68 MiB more memory** and **38.89 ms more cumulative CPU** for Feather. This comparison includes fresh settings activity and does not isolate its contribution. Neither stalls nor dropped frames were observed. The deadline is a heuristic, and timer delays, codecs and other networks could still change startup.
+
+As a [separate regression check](bench/runs/video-0.8.0.json), six adjacent 45-second videos with direct sources used a median 88.09 MiB of summed renderer footprint at 2.4 seconds versus 167.05 MiB with the same installed extension paused. Median server bytes were 8.25 versus 48.85 MiB. All ten pairs passed readiness, restoration and playback checks. The larger effect here comes from a different workload, a renderer-only metric and a paused installation as the baseline. Use the browser-wide results above for the comparison to stock Chrome.
+
+## Cost on other pages
+
+In [nine rotations](bench/runs/video-gate-0.8.0.json) a video-only startup check reduced median CPU through first paint compared with the generic check. The [earlier run](bench/runs/video-gate-pilot-0.8.0.json) had the same direction. On the icon list, the generic check installed a page controller with no work to do. The specialized check avoided that controller every time. Chrome still injects the registered files. Section exclusions avoid the injection entirely.
+
+| Page without video | Paused, ms | Generic check, ms | Video-only check, ms | Faster than generic |
+|---|---:|---:|---:|---:|
+| Single article | 35.37 | 37.67 | 37.10 | 7/9 |
+| Feed with controls | 35.99 | 38.66 | 38.17 | 8/9 |
+| List with empty icons | 14.79 | 17.68 | 16.52 | 9/9 |
+
+The [loading barrier test](bench/runs/readiness-0.8.0.json) completed without scrolling. The page with an explicit busy indicator took 316 ms with gallery hints enabled versus 313 ms with them off. Feather applied zero hints there. The unmarked eight-image gallery still took 2,033 ms versus 314 ms. The extension cannot detect every page waiting for images. Keep this feature opt-in.
+
+In the [one-article prerender experiment](bench/runs/article-0.8.0.json), stock Chrome activated the hidden target five times in five visits. The document-start script prevented that in four visits. Whole-browser median footprint before following the link was 247.32 MiB with the script versus 261.61 MiB stock and 262.93 MiB with an inert extension. The median time from the server's navigation signal to the target's callback rose from 8.6 to 108.9 ms. The target included an 80 ms server wait. A separate prefetch request still ran in every trial. This isolates the script and does not measure an entire installed extension or how often sites request prerenders. The old three-target fixture deliberately held 72 MiB across its pages. Its result should not be used to predict savings for ordinary links.
+
+## Decorative animation
+
+The [installed animation test](bench/runs/motion-0.8.0.json) compared stock Chrome, the build before the pending-animation fix and the final build in three rotations. For 360 eligible loops, median main-thread CPU through the test was 150.81, 52.14 and 52.18 ms respectively. Median whole-browser footprints were 410.55, 418.34 and 416.24 MiB. At 160 loops CPU was 114.66, 36.33 and 37.38 ms. Footprints were 396.29, 409.04 and 410.70 MiB. Pausing these animations saves CPU while the fresh extension profiles used more memory.
+
+The one-time retry addresses a missed pause when an animation starts in the same frame as observation. A regression test reproduces that sequence and checks restoration. Ordinary loops saw no clear additional speed gain from the retry.
+
+## What the architecture comparison supports
+
+A standalone extension delivers the tested changes. The retired companion tests estimated the effect of adding a helper. They did not measure the same work with only a native app, so they cannot establish a percentage split between the two architectures. There is no demonstrated need to install a second program. No hardware tuning was applied or attributed any saving. See [how to check Chrome](docs/setup.md) and the [comparison design](DEVELOPMENT.md#architecture-evidence).
+
+---
+
+## Historical results for 0.7.0
 
 All results here are synthetic, local tests on an Apple silicon Mac using Chrome for Testing 161.0.8219.4. The extension is standalone. No feature or site is selected by default. There is no general CPU or RAM saving across websites. See the [reproduction guide](docs/bench.md).
 

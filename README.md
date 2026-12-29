@@ -2,7 +2,7 @@
 
 Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Choose a feature for a specific site or section. There is no desktop app, account, telemetry or remote code.
 
-[Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md)
+[Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
 
 ## Install
 
@@ -12,14 +12,16 @@ Feather is a standalone, open-source Chrome extension. It can defer gallery imag
 
 This is an unpacked preview. It has not been published to the Chrome Web Store. For an update, replace the old extension folder contents, click **Reload** on the extension card, open Settings, then reload your tabs. Keep the extension in its own folder.
 
-**Upgrading to 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
+**Upgrading from before 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
+
+**New in 0.8.0** · The video option recognizes simple same-origin players with one nested source. It gives Chrome control of slow-loading clips early. It skips players inside scrolling panels. Gallery hints skip pages with busy indicators or locked scrolling. Feather rechecks offscreen animations that were still starting at the first visibility check. The popup breaks down the changes detected when you open it. No new permissions are required.
 
 ## What to turn on
 
 | Situation | Setting and tradeoff |
 |---|---|
 | A gallery fills empty image slots after loading | **Give visible images priority** temporarily defers groups of distant images. It can delay a loading indicator for about two seconds. |
-| Several unplayed videos below the fold | **Limit video preloading** is experimental. A video may take longer to start. Leave it off where buffering or media events are important. |
+| Several unplayed videos below the fold | **Limit video preloading** is experimental. A video may take longer to start. Playing one clip can leave distant clips limited. Leave it off where buffering or media events are important. |
 | Repeating offscreen decoration | **Pause distant decorations** is experimental and can alter animation timing. |
 | Sites that prerender several heavy pages you rarely open | **Limit prerendering** trades slower link navigation for lower peak memory. |
 | Pages that run Google ad loaders | **Block ad loaders in this tab** is a separate opt-in. Review the scope below and reload. |

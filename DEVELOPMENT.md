@@ -10,6 +10,12 @@ The extension has one job. Reduce avoidable work in active tabs while retaining 
 4. Save settings before updating registrations. Test popup closure, failed registration changes, revocation, migration and rollback. The extension should never require a second program or debugger access.
 5. Compare memory distributions and the time of sampling. An extension worker may be present just after a settings change, and a small allocation can change Chrome's managed heap footprint by tens of MiB.
 
+## Architecture evidence
+
+Keep the distribution extension-only. The older companion trial measured the incremental cost of a connected helper on top of the extension. It never isolated an app-only treatment, and the small differences do not establish a speed ranking. The current options work through Chrome without a helper. No extra installation or continuing maintenance is justified by an identified incremental benefit so far.
+
+A future native proposal needs a concrete independent capability. A fair comparison would run stock twice, installed but inactive, extension alone, app alone, and both. Charge helper CPU and footprint to the app arms, match the work actually completed, and compare cold setup, settled use and return to the tab separately. Record failures and timing even when a feature skips. If a feature needs extension APIs to operate, mark the app-only comparison unavailable. Avoid extrapolating hardware gains from a browser speed score.
+
 ## Competitor lessons
 
 Store counts are approximate snapshots. Popularity motivated investigation and carries no performance guarantee.

@@ -1,0 +1,645 @@
+{
+  "browser": "161.0.8219.4",
+  "source": "300a1d24376180496ef55b916af421f162b16feffb9ff1d192604d32ce6717b0",
+  "rows": [
+    {
+      "paused": {
+        "single": {
+          "paintMs": 35.345,
+          "editsMs": 0.074,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 36.78,
+          "editsMs": 0.07,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 15.023,
+          "editsMs": 0.085,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 37.961,
+          "editsMs": 0.064,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.595,
+          "editsMs": 0.087,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.667,
+          "editsMs": 0.067,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 36.671,
+          "editsMs": 0.083,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.277,
+          "editsMs": 0.083,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.644,
+          "editsMs": 0.095,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      }
+    },
+    {
+      "generic": {
+        "single": {
+          "paintMs": 37.883,
+          "editsMs": 0.084,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.887,
+          "editsMs": 0.094,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 18.258,
+          "editsMs": 0.071,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 36.947,
+          "editsMs": 0.074,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.397,
+          "editsMs": 0.079,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.401,
+          "editsMs": 0.077,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.335,
+          "editsMs": 0.088,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 36.749,
+          "editsMs": 0.077,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.794,
+          "editsMs": 0.073,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      }
+    },
+    {
+      "video": {
+        "single": {
+          "paintMs": 38.077,
+          "editsMs": 0.068,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.613,
+          "editsMs": 0.094,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.474,
+          "editsMs": 0.081,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.655,
+          "editsMs": 0.082,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 36.157,
+          "editsMs": 0.075,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.819,
+          "editsMs": 0.07,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 37.453,
+          "editsMs": 0.08,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.817,
+          "editsMs": 0.084,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 18.197,
+          "editsMs": 0.072,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      }
+    },
+    {
+      "paused": {
+        "single": {
+          "paintMs": 35.81,
+          "editsMs": 0.079,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 35.866,
+          "editsMs": 0.077,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.993,
+          "editsMs": 0.083,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 38.709,
+          "editsMs": 0.078,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.069,
+          "editsMs": 0.075,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.653,
+          "editsMs": 0.075,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 37.614,
+          "editsMs": 0.063,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.262,
+          "editsMs": 0.085,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.619,
+          "editsMs": 0.102,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      }
+    },
+    {
+      "generic": {
+        "single": {
+          "paintMs": 37.667,
+          "editsMs": 0.069,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.911,
+          "editsMs": 0.081,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 18.078,
+          "editsMs": 0.072,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 37.101,
+          "editsMs": 0.077,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 37.59,
+          "editsMs": 0.082,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.323,
+          "editsMs": 0.08,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.585,
+          "editsMs": 0.074,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 35.989,
+          "editsMs": 0.077,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.924,
+          "editsMs": 0.083,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      }
+    },
+    {
+      "video": {
+        "single": {
+          "paintMs": 37.641,
+          "editsMs": 0.075,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.116,
+          "editsMs": 0.074,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.643,
+          "editsMs": 0.069,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.486,
+          "editsMs": 0.073,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 35.78,
+          "editsMs": 0.067,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.536,
+          "editsMs": 0.074,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 37.195,
+          "editsMs": 0.073,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.672,
+          "editsMs": 0.065,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.575,
+          "editsMs": 0.077,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      }
+    },
+    {
+      "paused": {
+        "single": {
+          "paintMs": 35.366,
+          "editsMs": 0.067,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 35.856,
+          "editsMs": 0.076,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.731,
+          "editsMs": 0.083,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 37.841,
+          "editsMs": 0.07,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.335,
+          "editsMs": 0.069,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.639,
+          "editsMs": 0.076,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 36.673,
+          "editsMs": 0.064,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 37.556,
+          "editsMs": 0.069,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.519,
+          "editsMs": 0.069,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      }
+    },
+    {
+      "generic": {
+        "single": {
+          "paintMs": 37.412,
+          "editsMs": 0.07,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.663,
+          "editsMs": 0.077,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.679,
+          "editsMs": 0.072,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      },
+      "video": {
+        "single": {
+          "paintMs": 37.065,
+          "editsMs": 0.069,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 37.724,
+          "editsMs": 0.07,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.275,
+          "editsMs": 0.066,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.022,
+          "editsMs": 0.067,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 35.836,
+          "editsMs": 0.071,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.668,
+          "editsMs": 0.069,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      }
+    },
+    {
+      "video": {
+        "single": {
+          "paintMs": 37.281,
+          "editsMs": 0.072,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.173,
+          "editsMs": 0.073,
+          "heapKiB": 1623,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 16.516,
+          "editsMs": 0.069,
+          "heapKiB": 1525,
+          "injected": true,
+          "controller": false
+        }
+      },
+      "paused": {
+        "single": {
+          "paintMs": 35.192,
+          "editsMs": 0.071,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 36.121,
+          "editsMs": 0.066,
+          "heapKiB": 1290,
+          "injected": false,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 14.594,
+          "editsMs": 0.066,
+          "heapKiB": 1181,
+          "injected": false,
+          "controller": false
+        }
+      },
+      "generic": {
+        "single": {
+          "paintMs": 37.598,
+          "editsMs": 0.072,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "controls": {
+          "paintMs": 38.46,
+          "editsMs": 0.075,
+          "heapKiB": 1621,
+          "injected": true,
+          "controller": false
+        },
+        "icons": {
+          "paintMs": 17.738,
+          "editsMs": 0.069,
+          "heapKiB": 1593,
+          "injected": true,
+          "controller": true
+        }
+      }
+    }
+  ]
+}

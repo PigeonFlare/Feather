@@ -2,6 +2,41 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Version 0.8.0
+
+Use the macOS setup below with clang, FFmpeg, Playwright Core and Chrome for Testing. Use one benchmark at a time. To include the previous version, extract the 0.7.0 source from Git into a new temporary directory.
+
+```sh
+mkdir -p build
+old=$(mktemp -d)
+git archive dff51c7 extension | tar -xf - -C "$old"
+node bench/journey.cjs 10 "$old/extension" > build/journey.json 2> build/journey.log
+node bench/journey-report.cjs build/journey.json
+node bench/journey.cjs 6 "$old/extension" --paired --spread > build/spread.json 2> build/spread.log
+node bench/journey.cjs 4 "$old/extension" --paired --stress > build/stress.json 2> build/stress.log
+node bench/journey-report.cjs build/spread.json
+node bench/journey-report.cjs build/stress.json
+node bench/journey.cjs 4 --paired --stress > build/recheck.json 2> build/recheck.log
+node bench/video.cjs --installed > build/six.json
+before_motion=$(mktemp -d)
+git archive 992c4ce extension | tar -xf - -C "$before_motion"
+FEATHER_ISOLATE=1 FEATHER_CASES=motion,loops node bench/product.cjs 3 "$before_motion/extension" > build/motion.json
+node bench/readiness.cjs > build/readiness.json
+node bench/overhead.cjs 9 --video > build/video-gate.json
+node bench/prerender.cjs 5 --article > build/article.json
+```
+
+Each journey starts a fresh headless profile with a draft and a second tab. It resizes a responsive article three times without changing fonts, checks text length, visits a three-player feed and returns to the original draft. One video uses a direct URL and two use single nested sources. Chrome gets a fresh copy of the extension with only the loopback host pre-granted. Every installed arm opens Settings. Only the video option is enabled in active arms. Startup and configuration CPU are outside the measured window. Their resident memory can still contribute. There is no profile warm-up and no inference about steady-state installation cost.
+
+- The full run includes stock twice, installed with no sites enabled, optional previous version and candidate. The order is shuffled with a fixed seed. The paired follow-ups omit the second stock and inactive arms. With no path to another extension the prior arm is omitted.
+- In the default mix, half of visits end at three seconds. Others jump to a player, start muted playback and stay until five seconds. Spread mode spaces the clips by 4,400 pixels and always plays one. Stress mode adds a 150 ms wait before sending each response body and lowers the per-request limit from 64 KiB to 9 KiB per 24 ms. The streams have separate limits. Neither configuration emulates a shared last-mile link. There is no cache reuse. Both modes alternate direct and nested players.
+- The samples give summed physical footprint of Chrome processes returned by the browser, cumulative CPU from before reading the article for processes still alive, and media bytes sent by the server. Exited processes may be missed. CPU includes browser automation work. The sample mean weights five readings equally. A sampled peak can miss a real peak. Server bytes include partial transfers and may exceed bytes consumed. The readiness count records actual canplaythrough events. Playback measures the first video-frame callback from the play request. Waiting events are counted after play resolves.
+- The report shows arm medians, paired differences and win counts. The stock repeat estimates run-to-run variability. Inspect the raw rows for stalls, readiness, source type and outliers. Failed sessions emit partial results and the command exits unsuccessfully. Preserve stderr. These samples cannot measure the share of real sites that qualify or predict a general speedup.
+
+The first journey used revision `0a504ab`, rotated arms and played only the nested clip. Its story CPU reading included initial tab work. Its report retains both the launch hash and a file hash read at exit while the next harness was being prepared. The second used `dfd5f62`, with shuffled arms, both formats and a slower network. Revision `a0ed254` produced the three-arm deadline test, loading barrier and first video gate result before adding the body scroller exclusion. The spread and final slow recheck, plus the last video gate run, used `992c4ce`. Only motion code changed afterward and the video-only registration does not include it. For exact historical reproduction use those checkouts. The final harness hashes itself at launch and subtracts the initial document's thread time.
+
+The video gate test rotates the installed video-only rule with the generic gate and a paused extension. This measures startup through first paint on non-video pages. The article prerender test runs without DevTools. It compares stock, an inert extension and the isolated document-start script on one short article with no artificial memory allocation. It follows the link after 1.8 seconds. The target waits 80 ms before responding. The test estimates the cost of forgoing a prerender under those conditions, independently of the rest of Feather.
+
 ## Version 0.7.0
 
 Use the external dependencies in the README. macOS and clang are required for process footprints. The alternatives and video tests also use FFmpeg with libvpx. Test pages and video files are synthesized locally. Use a checkout of the referenced revision for an exact historical comparison.

@@ -10,19 +10,25 @@ Old image settings without fresh consent are reset. Text-rendering choices are r
 
 ## Document-end features
 
-Only enabled modules are registered. A gate checks document type, editing, application roles and likely candidates. The page controller checks persisted options, exceptions and sensitive activity. Editing, playback or fullscreen activity puts the document on hold. The page and site controls can also stop changes. There is no automatic tab discard, text containment, source rewriting, network proxy or forced collection.
+Only enabled modules are registered. A gate checks document type, editing, application roles and likely candidates. The page controller checks persisted options, exceptions and sensitive activity. Editing, fullscreen use, picture-in-picture or unrelated playback puts the document on hold. A managed video has narrower playback handling, described below. The page and site controls can also stop changes. There is no automatic tab discard, text containment, source rewriting, network proxy or forced collection.
 
 ### Galleries
 
-Image hints require an explicit choice. Among the first 512 images, at most 128 empty, sized slots qualify. The minimum is four distant candidates with declared and measured dimensions of at least 160 × 90 pixels. Each must start at least two viewport heights or 1,200 pixels below the viewport, whichever is farther. Feather avoids linked images, inline handlers, explicit priorities, picture elements, frames and interactive containers. It verifies immediate geometry after changes. An empty main element or a lone heading can wait up to 2.5 seconds for a first insertion.
+Image hints require an explicit choice. Among the first 512 images, at most 128 empty, sized slots qualify. The minimum is four distant candidates with declared and measured dimensions of at least 160 × 90 pixels. Each must start at least two viewport heights or 1,200 pixels below the viewport, whichever is farther. Feather avoids linked images, inline handlers, explicit priorities, picture elements, frames and interactive containers. It skips loading indicators, busy regions and pages with vertical scrolling locked on the root or body. It verifies immediate geometry after changes. An empty main element or a lone heading can wait up to 2.5 seconds for a first insertion.
 
 The release timer removes owned hints after two seconds even without scrolling. Chrome scheduling and network time can extend the actual wait. A page can attach loading listeners invisible to the extension, so the option remains off by default. Changing a hint, sensitive activity, printing, visibility changes, resizing or navigation can release the group sooner. Chrome controls actual requests and decoding.
 
 ### Video
 
-Only same-origin HTTP(S) videos explicitly requesting automatic preload, far below the viewport, can qualify. Avoid autoplay, loop, sources without an explicit URL, played or active media, known encrypted playback and inline readiness handlers. The script reduces the preload hint to metadata. It restores the original attribute on approach, focus, seeking, playback, a source change, a geometry conflict or pause. A 2.5-second check releases videos still below the highest ready state. Never call load or play, never cancel a request, and honor a page's subsequent attribute edits. A site may still depend on buffering beyond that state.
+On video-only sites a separate gate exits before reading settings on pages without automatic-preload players. A single direct URL or one fixed nested source must resolve to same-origin HTTP(S). The limit requires explicit automatic preload, a static position and a player at least two screen heights or 1,800 pixels below the viewport, whichever is farther. Skip multiple source choices, media queries on sources, explicit lazy loading, nested scrolling containers, busy ancestors, autoplay, loops, played or active media, known encrypted playback and inline readiness handlers.
+
+Feather adjusts only the preload attribute. The first check gives control back if the browser has not reached the highest readiness state after about 180 ms. A slow response can make another round trip at playback expensive. This check reduces that risk without predicting network conditions. It cannot guarantee instant playback. A hint is also released on approach, focus, seeking, source edits, a layout conflict or explicit pause. A site writing the same preload or image loading value takes ownership, even if a pause follows in the same task.
+
+Switching tabs does not release all distant video hints. A tab opened in the background gets another eligibility check when first visible. Playback of a player checked in this session restores that player, stops image and motion changes and lets the proximity observer handle the others. Unrelated playback releases the whole group. Fullscreen, editing, a window resize, navigation and explicit pause can still release all video hints. Feather never writes a video URL or calls load or play.
 
 ### Motion
+
+A newly started animation can still be pending when Chrome reports its position. For an offscreen candidate without a start time, Feather requests one fresh intersection after the animation is ready. Cancellation, removal and stopping the feature invalidate that retry.
 
 The motion module considers up to 512 active animations. It pauses eligible infinite CSS paint loops on empty, noninteractive aria-hidden decorations. It excludes transforms and controls and resumes near the viewport. Timing and animation events may change.
 

@@ -101,6 +101,7 @@ async function repair(removed=[]){
   }
   if(changed)await chrome.storage.local.set({config:state})
   await sync(state)
+  if(state.releaseWeb)await disableWeb(state)
   if(Object.keys(old).length)await chrome.storage.local.remove(Object.keys(old))
   if(state.paused)await FeatherFilter.clear()
   for(const site of retired){
@@ -122,10 +123,14 @@ function exclude(state,site){
   if(state.autoWeb&&site.startsWith('https://'))
     state.webExclusions=[...new Set([...(state.webExclusions||[]),site])]
 }
-async function disableWeb(){
+async function disableWeb(state){
   // A fixture can have a required grant. Shipped builds have none.
-  if(!chrome.runtime.getManifest().host_permissions?.includes(Feather.web))
+  if(!chrome.runtime.getManifest().host_permissions?.includes(Feather.web)){
     await chrome.permissions.remove({origins:[Feather.web]})
+    if(await chrome.permissions.contains({origins:[Feather.web]}))throw Error('Remove HTTPS access in Chrome, then reopen Feather.')
+  }
+  delete state.releaseWeb
+  await chrome.storage.local.set({config:state})
 }
 async function apply(msg) {
   const state = await get()
@@ -135,6 +140,8 @@ async function apply(msg) {
     if(msg.value===true&&!await chrome.permissions.contains({origins:[Feather.web]}))
       throw Error('Allow HTTPS access before enabling Auto.')
     state.autoWeb=msg.value===true
+    if(state.autoWeb)delete state.releaseWeb
+    else state.releaseWeb=true
   } else if (command === 'pause') {
     state.paused = !!msg.value
   } else if (site && siteOf(site) === site) {
@@ -179,8 +186,13 @@ async function apply(msg) {
   const jobs=[sync(state)]
   if(state.paused)jobs.push(FeatherFilter.clear())
   else if(clearSite)jobs.push(FeatherFilter.clear({site}))
-  if(command==='remove'&&(!state.autoWeb||!site.startsWith('https://')))jobs.push(release(site))
-  if(command==='autoWeb'&&!state.autoWeb)jobs.push(disableWeb())
+  if(command==='remove'){
+    // Do not try to subtract one host from a wildcard permission. An
+    // independently granted permission for that host can still be released.
+    if(!state.autoWeb||!site.startsWith('https://')||
+      (await chrome.permissions.getAll()).origins.includes(pattern(site)))jobs.push(release(site))
+  }
+  if(command==='autoWeb'&&!state.autoWeb)jobs.push(disableWeb(state))
   const results=await Promise.allSettled(jobs)
   if(results.some(r=>r.status==='rejected'))throw Error('Settings saved. Reopen Feather to retry applying them before reloading the site.')
   if (command === 'set' && groupFor(msg) && !state.paused && Number.isInteger(tabId)) {

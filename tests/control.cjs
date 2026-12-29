@@ -65,6 +65,24 @@ async function run(){
   await send({op:'repair'})
   assert.deepEqual(config.sites,{})
   assert(!granted)
+  assert.match((await apply({command:'autoWeb',value:true})).error,/HTTPS access/)
+  granted=true
+  await apply({command:'autoWeb',value:true})
+  assert(registrations.has('feather_web'))
+  await revoked({origins:['https://*/*']})
+  assert.equal(config.autoWeb,false)
+  await send({op:'repair'})
+  assert(!registrations.has('feather_web'))
+  await apply({command:'autoWeb',value:true})
+  const remove=chrome.permissions.remove
+  chrome.permissions.remove=async()=>{throw Error('temporary failure')}
+  assert.match((await apply({command:'autoWeb',value:false})).error,/Settings saved/)
+  assert.equal(config.autoWeb,false)
+  assert.equal(config.releaseWeb,true)
+  assert(!registrations.has('feather_web'))
+  chrome.permissions.remove=remove
+  await send({op:'repair'})
+  assert(!granted&&!config.releaseWeb)
   console.log('PASS save before registration, durable pause, repair, revocation and permission retirement')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

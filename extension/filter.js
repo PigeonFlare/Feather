@@ -18,6 +18,10 @@ globalThis.FeatherFilter=(()=>{
   }
   function overlaps(state,site){
     const domain=new URL(site).hostname
+    if(state.webExclusions?.some(s=>{
+      const host=new URL(s).hostname
+      return host===domain||host.endsWith('.'+domain)
+    }))return true
     return Object.entries(state.sites).some(([s,opts])=>{
       const host=new URL(s).hostname
       return (opts.only || opts.skip?.length) && (host===domain || host.endsWith('.'+domain))

@@ -1,4 +1,51 @@
-# Feather 0.8.0 performance report
+# Feather 0.9.0 · Auto on public websites
+
+**Recommendation.** Start with individual sites. Auto intervened on one of seven usable public pages. The clearest live effect was fewer layouts on a page with a large animated graphic. We did not establish lower overall CPU or memory across ordinary browsing. Turning on Auto for all HTTPS sites trades the convenience of automatic discovery for permission to check each page and a small injection cost.
+
+## Public-page comparison
+
+The [initial public run](bench/runs/auto-public-pilot-0.9.0.json) alternated stock Chrome and the installed extension in separate temporary profiles, three times per page. Values below are medians. Read CPU is renderer main-thread CPU during a 1.8-second stationary interval after the initial load. Memory is the sum of physical footprints across the browser processes reported at that checkpoint. Each browser retained its own caches, workers and process pool. Neither a gap in memory nor a difference on an untouched page isolates the effect of Feather.
+
+| Signed-out page | Auto intervention | Stock CPU ms | Auto CPU ms | Stock MiB | Auto MiB |
+|---|---|---:|---:|---:|---:|
+| Cloudflare homepage | 204 animated circles | 452.53 | 314.42 | 835.14 | 871.50 |
+| GitHub homepage | None | 451.77 | 456.65 | 873.34 | 783.97 |
+| Wikipedia article on Chrome | None | 6.20 | 6.59 | 476.70 | 501.83 |
+| BBC homepage | None | 10.15 | 15.71 | 486.97 | 526.41 |
+| Apple iPhone page | None | 28.46 | 26.87 | 475.32 | 484.37 |
+| Hacker News front page | None | 0.54 | 0.52 | 338.15 | 368.95 |
+| Steam store homepage | None | 137.62 | 176.49 | 852.90 | 881.19 |
+
+YouTube served a sparse signed-out homepage in both arms. All six attempts are in the raw data and excluded from comparisons. Sites that returned HTTP 403 during exploratory screening, including Stack Overflow, npm, Unsplash, Pexels, IMDb and The New York Times, were left out. No challenges were bypassed. The selection includes a known animation-heavy page and cannot estimate prevalence. No real page in the measured set qualified for video limiting.
+
+The [final one-pair recheck](bench/runs/auto-public-0.9.0.json) repeats the seven usable URLs after tightening the icon check and fixing re-evaluation. On Cloudflare the final run measured **392.96 ms** with Auto versus **375.10 ms** stock despite restoring all 204 animations on approach. That reversal illustrates why the 31% decrease in the first three pairs is a poor prediction of routine savings. Whole-browser memory was also highly variable.
+
+## Testing the same live document
+
+We alternated Auto and page pause on the same loaded Cloudflare homepage to hold the content and network more nearly constant. An [initial crossover](bench/runs/auto-steady-pilot-0.9.0.json) exposed an error. A repeated resume could mistakenly treat Feather's own paused animations as ineligible. Four intended Auto windows were inactive. We fixed that condition and kept the failed pilot separate.
+
+In the [corrected crossover](bench/runs/auto-steady-0.9.0.json), all ten enabled windows held 204 distant animations, all ten paused windows held zero, and all animations resumed on approach. Each sample lasted about 1.6 seconds.
+
+| Metric | Feather paused | Auto active | Lower with Auto |
+|---|---:|---:|---:|
+| Median layout passes | 98 | 5 | 10/10 |
+| Median main-thread CPU, ms | 399.05 | 383.16 | 7/10 |
+| Median renderer process CPU, ms | 458.48 | 468.42 | 5/10 |
+
+This supports a reduction in layout work, with a modest main-thread signal and no reliable process-wide CPU gain. The comparison does not measure battery life, other hardware, signed-in feeds or memory savings from installation.
+
+## Local controls
+
+- [No eligible work](bench/runs/auto-gate-0.9.0.json) · The full check added 2.40 ms, 2.14 ms and 1.91 ms of median main-thread time through first paint on a single article, grid and icon list versus disabling injection. A gate-only script saved 0.15–0.51 ms versus the full registration. These three cases installed no page controller. We kept direct registration to avoid waking a worker to deliver the rest of the code on positive pages.
+- [Animation stress](bench/runs/auto-motion-0.9.0.json) · Over three rotations, 360 eligible offscreen paint loops used 50.23 ms of median main-thread CPU with Auto versus 121.17 ms stock. Fresh browser footprint was 417.52 versus 409.09 MiB. With 160 loops, CPU was 33.15 versus 93.56 ms. These deliberately large workloads produced far larger gains than the live crossover.
+- [Fast feed](bench/runs/auto-spread-0.9.0.json) · Across three pairs with three spaced videos, median server data at five seconds was 6.89 MiB with Auto versus 16.36 MiB stock. Footprint at three seconds was 231.46 versus 251.93 MiB.
+- [Slow feed](bench/runs/auto-stress-0.9.0.json) · Auto released the hints. Both arms transferred about 5.12 MiB at five seconds. Median first frame was 45 ms versus 36 ms stock. Fresh browser footprint was 416.95 versus 388.09 MiB. Returning control to Chrome does not erase setup costs.
+
+See the [reproduction guide](docs/bench.md) for source revisions, fixtures and sampling details.
+
+---
+
+## Historical results for 0.8.0
 
 Feather can save work when distant videos would otherwise buffer and the user leaves them unwatched. A rapid jump into playback can erase the advantage. Leave the video option off for players where startup latency matters. Ordinary reading still costs a little more when Feather is enabled. All features remain opt-in.
 

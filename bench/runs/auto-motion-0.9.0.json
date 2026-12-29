@@ -1,0 +1,308 @@
+{
+  "automatic": true,
+  "isolated": true,
+  "gateCheck": false,
+  "scopeCheck": false,
+  "source": {
+    "candidate": "27186f7fb46e60252e2ed1222e6a16cf2718b27ebe98086457f86960afa7e2b1"
+  },
+  "settleMs": 0,
+  "repeats": 3,
+  "platform": "darwin",
+  "arch": "arm64",
+  "browser": "161.0.8219.4",
+  "modes": [
+    "stock",
+    "candidate"
+  ],
+  "rows": [
+    {
+      "stock": {
+        "loops": {
+          "threadMs": 119.531,
+          "workMs": 102.111,
+          "fullThreadMs": 130.9,
+          "processMs": 140.262,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 85.49,
+          "footprintMiB": 409.09,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 3.399999976158142,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 102.996,
+          "workMs": 91.426,
+          "fullThreadMs": 112.6,
+          "processMs": 126.223,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 71.18,
+          "footprintMiB": 396.3,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 2.100000023841858,
+          "pixels": null
+        }
+      },
+      "candidate": {
+        "loops": {
+          "threadMs": 39.48,
+          "workMs": 13.825,
+          "fullThreadMs": 52.57,
+          "processMs": 47.866,
+          "heapMiB": 1.89,
+          "rendererSumMiB": 97.68,
+          "footprintMiB": 417.17,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 360,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 21.743,
+          "workMs": 8.051,
+          "fullThreadMs": 33.15,
+          "processMs": 28.603,
+          "heapMiB": 2.07,
+          "rendererSumMiB": 89.79,
+          "footprintMiB": 413.32,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 160,
+          "visible": true,
+          "p95": 0,
+          "pixels": null
+        }
+      }
+    },
+    {
+      "candidate": {
+        "loops": {
+          "threadMs": 36.345,
+          "workMs": 11.614,
+          "fullThreadMs": 50.23,
+          "processMs": 45.316,
+          "heapMiB": 1.81,
+          "rendererSumMiB": 97.44,
+          "footprintMiB": 417.76,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 360,
+          "visible": true,
+          "p95": 0.09999990463256836,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 20.266,
+          "workMs": 6.603,
+          "fullThreadMs": 31.53,
+          "processMs": 26.529,
+          "heapMiB": 2.07,
+          "rendererSumMiB": 89.4,
+          "footprintMiB": 410.49,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 160,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      },
+      "stock": {
+        "loops": {
+          "threadMs": 109.74,
+          "workMs": 86.078,
+          "fullThreadMs": 121.17,
+          "processMs": 129.574,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 86.97,
+          "footprintMiB": 414.49,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 3.899999976158142,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 82.851,
+          "workMs": 70.035,
+          "fullThreadMs": 93.56,
+          "processMs": 103.994,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 71.08,
+          "footprintMiB": 396.1,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 2.299999952316284,
+          "pixels": null
+        }
+      }
+    },
+    {
+      "stock": {
+        "loops": {
+          "threadMs": 90.28,
+          "workMs": 67.875,
+          "fullThreadMs": 103.69,
+          "processMs": 107.97,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 84.5,
+          "footprintMiB": 408.74,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 1.2999999523162842,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 81.342,
+          "workMs": 68.856,
+          "fullThreadMs": 91.56,
+          "processMs": 103.693,
+          "heapMiB": 0.77,
+          "rendererSumMiB": 71.3,
+          "footprintMiB": 398.82,
+          "processes": 7,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 0,
+          "visible": true,
+          "p95": 1.6999999284744263,
+          "pixels": null
+        }
+      },
+      "candidate": {
+        "loops": {
+          "threadMs": 34.589,
+          "workMs": 9.708,
+          "fullThreadMs": 48.33,
+          "processMs": 42.847,
+          "heapMiB": 1.89,
+          "rendererSumMiB": 97.79,
+          "footprintMiB": 417.52,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 360,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        },
+        "motion": {
+          "threadMs": 27.292,
+          "workMs": 13.78,
+          "fullThreadMs": 38.54,
+          "processMs": 36.192,
+          "heapMiB": 2.07,
+          "rendererSumMiB": 90.07,
+          "footprintMiB": 409.71,
+          "processes": 8,
+          "requested": 0,
+          "blocks": 0,
+          "lazy": 0,
+          "paused": 160,
+          "visible": true,
+          "p95": 0.10000002384185791,
+          "pixels": null
+        }
+      }
+    }
+  ],
+  "summary": {
+    "loops": {
+      "stock": {
+        "threadMs": 109.74,
+        "workMs": 86.08,
+        "fullThreadMs": 121.17,
+        "processMs": 129.57,
+        "heapMiB": 0.77,
+        "rendererSumMiB": 85.49,
+        "footprintMiB": 409.09,
+        "processes": 7,
+        "requested": 0,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 0,
+        "p95": 3.4
+      },
+      "candidate": {
+        "threadMs": 36.34,
+        "workMs": 11.61,
+        "fullThreadMs": 50.23,
+        "processMs": 45.32,
+        "heapMiB": 1.89,
+        "rendererSumMiB": 97.68,
+        "footprintMiB": 417.52,
+        "processes": 8,
+        "requested": 0,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 360,
+        "p95": 0.1
+      }
+    },
+    "motion": {
+      "stock": {
+        "threadMs": 82.85,
+        "workMs": 70.03,
+        "fullThreadMs": 93.56,
+        "processMs": 103.99,
+        "heapMiB": 0.77,
+        "rendererSumMiB": 71.18,
+        "footprintMiB": 396.3,
+        "processes": 7,
+        "requested": 0,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 0,
+        "p95": 2.1
+      },
+      "candidate": {
+        "threadMs": 21.74,
+        "workMs": 8.05,
+        "fullThreadMs": 33.15,
+        "processMs": 28.6,
+        "heapMiB": 2.07,
+        "rendererSumMiB": 89.79,
+        "footprintMiB": 410.49,
+        "processes": 8,
+        "requested": 0,
+        "blocks": 0,
+        "lazy": 0,
+        "paused": 160,
+        "p95": 0.1
+      }
+    }
+  }
+}

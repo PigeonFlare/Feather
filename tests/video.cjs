@@ -71,6 +71,8 @@ async function run(){
       document.body.append(document.querySelector('#v0'))
       document.querySelector('#v1 source').removeAttribute('media')
     })
+    await p.evaluate(()=>FeatherVideo.set(true,true))
+    assert.equal(await p.evaluate(()=>FeatherVideo.count()),0,'Auto leaves two eligible players alone')
     await start()
     assert.equal(await p.evaluate(()=>FeatherVideo.count()),2)
     assert.equal(await p.evaluate(()=>FeatherVideo.playback(document.querySelector('#v0'))),true)

@@ -2,6 +2,30 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
+## Version 0.9.0
+
+These commands run public network tests only when explicitly requested. They are excluded from the normal test suite. Use a quiet machine, macOS with clang for memory readings, and Chrome for Testing with Playwright Core. Each public run creates disposable profiles, grants the test copy only the specified host patterns and stores aggregate timings and counts. No sign-in, challenge solving, ad clicks, request interception or personal profiles. Actual pages, redirects and network costs will change.
+
+```sh
+mkdir -p build
+FEATHER_PUBLIC=1 node bench/public.cjs 3 > build/public.json
+FEATHER_PUBLIC=1 node bench/public.cjs 1 cloudflare apple github wikipedia hackernews bbc steam > build/recheck.json
+FEATHER_PUBLIC=1 node bench/steady.cjs 10 > build/steady.json
+```
+
+The public comparison alternates which arm goes first and rotates the site order. Each browser has its own persistent temporary profile spanning the run. A new tab loads each URL at 1280 × 800. After DOMContentLoaded, wait 2.3 seconds and record renderer CPU across the following 1.8 seconds. Collect the process footprint, then scroll three times. Check the actual isolated-world status and, separately, approach the animated SVG if present. An HTTP error, cross-origin redirect, likely challenge, missing paint, very sparse text or missing extension context disqualifies a reading. Compare only complete pairs. The worker may be resident, and browser memory includes caches from previous visits. Do not interpret a memory difference on one navigation as a change in the active tab's working set.
+
+The crossover keeps one live document open, alternating **Pause page** and resume. It waits 350 ms after each transition, then measures 1.6 seconds. Check the held count in every window. This measures ongoing work separately from injection and navigation.
+
+The public pilot used `7f61741`. The first crossover used `cf08b1b` and exposed a repeated-resume bug. The final crossover and one-pair public recheck use the corrected build. The following synthetic runs used `e76c4a8`, before the permission-release and repeated-resume fixes. They use disposable local fixtures only. Video generation requires FFmpeg with libvpx.
+
+```sh
+node bench/overhead.cjs 9 --auto > build/gate.json
+FEATHER_AUTO=1 FEATHER_ISOLATE=1 FEATHER_CASES=loops,motion node bench/product.cjs 3 > build/motion.json
+node bench/journey.cjs 3 --paired --auto --spread > build/spread.json
+node bench/journey.cjs 3 --paired --auto --stress > build/stress.json
+```
+
 ## Version 0.8.0
 
 Use the macOS setup below with clang, FFmpeg, Playwright Core and Chrome for Testing. Use one benchmark at a time. To include the previous version, extract the 0.7.0 source from Git into a new temporary directory.

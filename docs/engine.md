@@ -8,6 +8,18 @@ The event worker handles installation, permission removal and commands from Feat
 
 Old image settings without fresh consent are reset. Text-rendering choices are retired. The one-time migration preserves a prior global pause, removes obsolete preferences, drops empty sites and requests release of unused access. Permission removal events retire affected site settings even if a grant has already returned. There are no navigation listeners in the worker. Opening an extension view repairs missing registrations.
 
+### Optional HTTPS scope
+
+The Settings switch requests the existing optional HTTPS host pattern on a user gesture. Feather registers one top-frame Auto script group. Chrome excludes all manually configured HTTPS hosts, even when their rules include only a single section. Turning a site off saves the scheme and host as an exception while the broad option is active. A page with an exclusion gets no global injection. The stored configuration also overrides stale registrations. Removing broad access retires the global setting. A failed permission release is retried when a Feather view next opens.
+
+## Automatic selection
+
+Auto checks the top-level document at document end, or when explicitly enabled. The gate skips editable documents, application roles, open dialogs and busy pages. It checks plausible markup before inspecting animation timelines. Empty icon lists without enough running loops exit before a settings read or controller setup. No usage history, learning model, polling loop or per-navigation worker is involved.
+
+- For motion, require at least 32 eligible distant elements. In addition to the guarded paint loops, Auto accepts dense, clipped, aria-hidden SVG groups of empty circles with opacity and small translations of up to two pixels per axis. It rejects referenced shapes, non-circle children and interactive contexts. An observer restores the group on approach. An already playing silent, looping, inline autoplay background marked aria-hidden with no controls may coexist with animation-only intervention. Its playback is untouched.
+- For videos, require at least three eligible players and do not start limiting when the browser advertises data saving. The ordinary source, geometry and readiness checks still apply. A settings refresh accounts for players and animations already managed by Feather.
+- Gallery waits, speculation rules and network filters involve tradeoffs that cannot be estimated reliably from these checks. They require separate choices.
+
 ## Document-end features
 
 Only enabled modules are registered. A gate checks document type, editing, application roles and likely candidates. The page controller checks persisted options, exceptions and sensitive activity. Editing, fullscreen use, picture-in-picture or unrelated playback puts the document on hold. A managed video has narrower playback handling, described below. The page and site controls can also stop changes. There is no automatic tab discard, text containment, source rewriting, network proxy or forced collection.

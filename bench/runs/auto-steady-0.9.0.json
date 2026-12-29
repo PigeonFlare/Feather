@@ -1,0 +1,191 @@
+{
+  "site": "https://www.cloudflare.com",
+  "source": "f3c744e26aec3399e3b6812de3a397161b04e5b5e0cdaafdb4a5a37e358a44e6",
+  "harness": "2b42ff7761a4763aa77544e6c8764148228df37b80a16c16ec08604f77e47825",
+  "browser": "161.0.8219.4",
+  "rows": [
+    {
+      "pair": 0,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.61,
+      "cpu": 408.77,
+      "process": 452.1,
+      "layouts": 100
+    },
+    {
+      "pair": 0,
+      "auto": true,
+      "held": 204,
+      "ms": 1603.41,
+      "cpu": 412.53,
+      "process": 517.26,
+      "layouts": 1
+    },
+    {
+      "pair": 1,
+      "auto": true,
+      "held": 204,
+      "ms": 1603.2,
+      "cpu": 406.12,
+      "process": 544.31,
+      "layouts": 5
+    },
+    {
+      "pair": 1,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.63,
+      "cpu": 397.55,
+      "process": 439.94,
+      "layouts": 101
+    },
+    {
+      "pair": 2,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.44,
+      "cpu": 415.29,
+      "process": 464.86,
+      "layouts": 96
+    },
+    {
+      "pair": 2,
+      "auto": true,
+      "held": 204,
+      "ms": 1603.28,
+      "cpu": 244.84,
+      "process": 301.55,
+      "layouts": 6
+    },
+    {
+      "pair": 3,
+      "auto": true,
+      "held": 204,
+      "ms": 1602.65,
+      "cpu": 358.97,
+      "process": 484.21,
+      "layouts": 5
+    },
+    {
+      "pair": 3,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.44,
+      "cpu": 400.24,
+      "process": 440.28,
+      "layouts": 96
+    },
+    {
+      "pair": 4,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.17,
+      "cpu": 392.68,
+      "process": 484.48,
+      "layouts": 101
+    },
+    {
+      "pair": 4,
+      "auto": true,
+      "held": 204,
+      "ms": 1601.7,
+      "cpu": 384.74,
+      "process": 452.64,
+      "layouts": 7
+    },
+    {
+      "pair": 5,
+      "auto": true,
+      "held": 204,
+      "ms": 1605.87,
+      "cpu": 382.45,
+      "process": 523.59,
+      "layouts": 1
+    },
+    {
+      "pair": 5,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.65,
+      "cpu": 431.49,
+      "process": 478.89,
+      "layouts": 101
+    },
+    {
+      "pair": 6,
+      "auto": false,
+      "held": 0,
+      "ms": 1601.33,
+      "cpu": 380.53,
+      "process": 503.13,
+      "layouts": 103
+    },
+    {
+      "pair": 6,
+      "auto": true,
+      "held": 204,
+      "ms": 1602.43,
+      "cpu": 383.88,
+      "process": 439.74,
+      "layouts": 3
+    },
+    {
+      "pair": 7,
+      "auto": true,
+      "held": 204,
+      "ms": 1606.01,
+      "cpu": 387.95,
+      "process": 523.87,
+      "layouts": 5
+    },
+    {
+      "pair": 7,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.26,
+      "cpu": 397.85,
+      "process": 435.16,
+      "layouts": 96
+    },
+    {
+      "pair": 8,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.41,
+      "cpu": 408.74,
+      "process": 515.45,
+      "layouts": 96
+    },
+    {
+      "pair": 8,
+      "auto": true,
+      "held": 204,
+      "ms": 1602.57,
+      "cpu": 279.3,
+      "process": 330.09,
+      "layouts": 6
+    },
+    {
+      "pair": 9,
+      "auto": true,
+      "held": 204,
+      "ms": 1602.13,
+      "cpu": 214.62,
+      "process": 309.17,
+      "layouts": 0
+    },
+    {
+      "pair": 9,
+      "auto": false,
+      "held": 0,
+      "ms": 1602.24,
+      "cpu": 330.78,
+      "process": 368.49,
+      "layouts": 96
+    }
+  ],
+  "initial": 204,
+  "beforeScroll": 204,
+  "afterScroll": 0
+}

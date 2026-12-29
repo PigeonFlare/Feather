@@ -1,6 +1,6 @@
 # Feather
 
-Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Choose a feature for a specific site or section. There is no desktop app, account, telemetry or remote code.
+Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Use Auto across HTTPS sites or choose individual sites and sections. There is no desktop app, account, telemetry or remote code.
 
 [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
 
@@ -14,7 +14,15 @@ This is an unpacked preview. It has not been published to the Chrome Web Store. 
 
 **Upgrading from before 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
 
-**New in 0.8.0** · The video option recognizes simple same-origin players with one nested source. It gives Chrome control of slow-loading clips early. It skips players inside scrolling panels. Gallery hints skip pages with busy indicators or locked scrolling. Feather rechecks offscreen animations that were still starting at the first visibility check. The popup breaks down the changes detected when you open it. No new permissions are required.
+## Auto in 0.9.0
+
+- **For one site or section**, select **Auto** in the toolbar, then choose the site or current section.
+- **For automatic checks across HTTPS sites**, open **Settings → Auto on HTTPS sites**, approve Chrome’s access prompt and reload open tabs. This broader grant is optional. HTTP pages still require individual approval. Existing site and section rules take priority.
+- **To opt out**, choose **Turn off for this site**. Under the broader mode this saves a local host exception. Restore it in Settings. Turn off the HTTPS switch to release that broad permission. A separate site rule can remain active with its own grant.
+
+Auto checks once at document end. It looks for at least 32 distant decorative CSS loops or three distant eligible videos and leaves other content alone. These thresholds are estimates. Auto can miss content added later, and even a check that makes no changes costs CPU and memory. On most public pages we tested there was nothing to optimize. For the lowest overhead use Auto on selected sites.
+
+Auto replaces the individual page options. It never enables image deferral, ad filtering or prerender limits on its own. It does not save the pages it checks or send browsing data anywhere. The popup reports the current state when opened. Pause all stops future checks until resumed.
 
 ## What to turn on
 
@@ -45,7 +53,7 @@ On Chrome 145+ choose **Block ad loaders in this tab** on an enabled site withou
 
 Save your work before reloading. Blocking can break a page. Turn it off in the toolbar and reload to restore scripts. **Pause all** clears rules. **Settings → Clear filters and release extra access** also releases optional permissions except hosts separately enabled as sites. Automatic editing and playback protection reverses page changes only. It cannot restore blocked requests.
 
-**Pause page** reverses image, video and animation changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and asks Chrome to release access. Reload after disabling if a page still looks wrong. Save your work before reloading.
+**Pause page** reverses image, video and animation changes for the current document until resume or reload. Editing, playback, fullscreen and picture-in-picture events can also put a page on hold. **Pause all** preserves choices and stops future injection. **Turn off for this site** removes the rule and requests release of any separate host grant. An HTTPS-wide grant stays in place until turned off in Settings. Reload after disabling if a page still looks wrong. Save your work before reloading.
 
 **Settings → Choose file** reads an uncompressed Chrome Performance JSON trace or CPU profile up to 32 MiB in a temporary worker. It ranks direct samples by extension ID. Check IDs in Developer mode, disable one optional add-on at a time and repeat the same task. Samples may include idle time and do not capture every indirect cost. Keep recordings private. Files never leave the device.
 

@@ -9,6 +9,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
 const assert=require('node:assert/strict')
 assert(process.platform==='darwin'&&process.env.FEATHER_PUBLIC==='1'&&process.env.FEATHER_VISIBLE==='1')
 const blocker=path.resolve(process.argv[2])
+const blank=process.argv[3]==='blank'
 const sites={}
 for(const name of ['reading','reading-reserve']){
   const {rows,readings}=require('./runs/'+name+'-0.9.0.json')
@@ -16,7 +17,8 @@ for(const name of ['reading','reading-reserve']){
   for(const row of rows)if(!row.skip)sites[row.site]=all[row.site]
 }
 assert.equal(Object.keys(sites).length,20)
-const report={sites,rows:[],blocker:manifest(blocker).version,harness:hash(__filename)}
+const targets=blank?{normalFirst:'about:blank',saverFirst:'about:blank'}:sites
+const report={sites:targets,rows:[],blocker:manifest(blocker).version,harness:hash(__filename)}
 const tmp=fs.mkdtempSync(os.tmpdir()+'/feather-settled-')
 async function cadence(p){
   return p.evaluate(async()=>{
@@ -91,19 +93,21 @@ async function measure(bs){
       console.error('calibration',saver,hz)
       assert(hz)
     }
-    for(const [index,[site,url]] of Object.entries(sites).entries()){
+    for(const [index,[site,url]] of Object.entries(targets).entries()){
       const row={site,windows:[]}
       report.rows.push(row)
       try{
         await p.goto('about:blank')
         assert(await mode(p,false))
-        const r=await p.goto(url,{timeout:30000,waitUntil:'load'})
-        row.status=r.status()
-        if(!r.ok()||new URL(p.url()).origin!==new URL(url).origin){row.skip='access or redirect';continue}
+        if(!blank){
+          const r=await p.goto(url,{timeout:30000,waitUntil:'load'})
+          row.status=r.status()
+          if(!r.ok()||new URL(p.url()).origin!==new URL(url).origin){row.skip='access or redirect';continue}
+        }else await p.setContent('<!doctype html><title>Idle baseline</title><main></main>')
         await wait(30000)
         row.check=await p.evaluate(()=>({chars:document.body.innerText.length,
           challenge:/captcha|just a moment|access denied|verify you are human|before you continue/i.test(document.title)}))
-        if(row.check.challenge||row.check.chars<250){row.skip='challenge or content';continue}
+        if(!blank&&(row.check.challenge||row.check.chars<250)){row.skip='challenge or content';continue}
         for(let j=0;j<4;j++){
           const saver=(index+j)%2===1
           const hz=await mode(p,saver)

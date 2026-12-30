@@ -1,5 +1,7 @@
 # Experimental Chromium fork on Apple silicon
 
+> **Follow-up** — The [public pressure study](pressure.md) adds an unpatched build, a policy-disabled control and installed Google Chrome. The older guard missed a cross-origin iframe case. Keep these earlier patches for reproduction only.
+
 **One result survived as a lab option.** Chromium sometimes reserved renderers after discarding their pages. Releasing those reservations after a five-second grace period saved a median **676 MiB for 20 already discarded local tabs**, with a cost of about **62 ms on a later reload**. We observed zero automatic discards on the 20 public reading pages. There is no general active-tab saving to claim.
 
 We built three versions of Chromium 159.0.8154.113 for ARM64 on a 24 GB M4 Pro. The [final research patch](../bench/fork/grace.patch) contains only the discard experiment, off by default. The [first](../bench/fork/experiment.patch) and [second](../bench/fork/discard.patch) patches are independent reproductions of rejected alternatives. The Chrome extension, its permissions and the installed Google Chrome stay unchanged.

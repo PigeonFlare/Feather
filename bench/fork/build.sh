@@ -4,10 +4,12 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 : "${1:?Specify an empty scratch directory outside the Feather checkout}"
 case "${2:-grace}" in
+  stock) patch= ;;
+  pressure) patch="$here/pressure.patch" ;;
   grace) patch="$here/grace.patch" ;;
   discard) patch="$here/discard.patch" ;;
   initial) patch="$here/experiment.patch" ;;
-  *) echo "Use grace, discard or initial" >&2; exit 2 ;;
+  *) echo "Use stock, pressure, grace, discard or initial" >&2; exit 2 ;;
 esac
 [[ "$(uname -sm)" == "Darwin arm64" ]]
 xcodebuild -version
@@ -35,9 +37,11 @@ gclient sync --no-history --nohooks --jobs 6
 gclient runhooks
 cd src
 test "$(git rev-parse HEAD)" = d5259508ce2741a8a95a777bc5322901f84ffbf2
-git apply --check "$patch"
-git apply "$patch"
-git apply -R --check "$patch"
+if [[ -n "$patch" ]]; then
+  git apply --check "$patch"
+  git apply "$patch"
+  git apply -R --check "$patch"
+fi
 git diff --check -- chrome/browser/performance_manager/policies content/browser content/public/browser
 mkdir -p out/Feather
 cp "$here/args.gn" out/Feather/

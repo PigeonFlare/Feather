@@ -1,6 +1,8 @@
 # Feather Chromium lab for macOS ARM64
 
-This experiment is separate from the extension. It consists of three alternative patches against [Chromium 159.0.8154.113](https://chromium.googlesource.com/chromium/src/+/d5259508ce2741a8a95a777bc5322901f84ffbf2), the release corresponding to the local Google Chrome version at checkout. It creates no remote Chromium repository. Feather includes the patches, a build recipe and the [upstream notice](CHROMIUM-LICENSE) for Chromium source context. No Google credentials, account, personal browser profile or code-signing identity are required.
+This experiment is separate from the extension. The original experiments used three alternative patches against [Chromium 159.0.8154.113](https://chromium.googlesource.com/chromium/src/+/d5259508ce2741a8a95a777bc5322901f84ffbf2), the release corresponding to the local Google Chrome version at checkout. It creates no remote Chromium repository. Feather includes the patches, a build recipe and the [upstream notice](CHROMIUM-LICENSE) for Chromium source context. No Google credentials, account, personal browser profile or code-signing identity are required.
+
+For the new study, see [pressure and restoration](#pressure-and-restoration). Treat all fork builds here as research artifacts.
 
 Use a dedicated development machine with full Xcode, Apple's command-line developer tools, Git, Python, ample free storage and a reliable connection. Follow [Chromium's Mac build instructions](https://chromium.googlesource.com/chromium/src/+/d5259508ce2741a8a95a777bc5322901f84ffbf2/docs/mac_build_instructions.md) for prerequisites. A build downloads and executes upstream tools and can run for hours. The script refuses a nonempty destination. Monitor available disk space throughout the build. Start at the Feather repository root.
 
@@ -86,3 +88,49 @@ Each saved run has a SHA-256 digest of its entry script. For earlier iterations 
 | direct | 424ab1d |
 | large, tabs, release | 6b0be0d |
 | grace, recovery, return, park-* | Current research snapshot |
+
+## Pressure and restoration
+
+Read [the study](../../docs/pressure.md) before running these tests. The commands below assume the existing external Node dependencies, macOS and Apple silicon. Run the two report scripts to examine the archived results without opening a browser.
+
+```sh
+node bench/fork/pressure-report.cjs
+node bench/fork/chrome-report.cjs
+```
+
+Build `stock` and `pressure` with build.sh in separate empty scratch directories using the recipe above. Set `stock` and `patched` to their respective absolute Chromium executable paths. The [pressure patch](pressure.patch) applies directly to the original revision. The regular browser, its profile and the Feather extension need no changes. The early-start test is a research driver available only in the patched browser with a dedicated switch and browser-level debugging pipe. Keep these experiments confined to disposable profiles.
+
+```sh
+chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+node bench/fork/reservations.cjs "$chrome"
+node bench/fork/pressure-guards.cjs "$patched"
+node bench/fork/pressure-guards.cjs "$patched" --child
+node bench/fork/restore.cjs "$patched" short 4
+node bench/fork/restore.cjs "$patched" long 1
+```
+
+The long version samples up to 600 seconds per arm. For the archived retry check we ran a copy of restore.cjs with `90,180,300,450,600` replaced by `90`. The earlier study and rejected prototypes in the probes file have their own source digests. Their results are excluded from the current comparisons.
+
+The following checks contact public websites. They open fresh, signed-out test profiles. Chrome's internal debugging pages are enabled via the user interface only in the temporary tab-test profile. This study deliberately discards disposable pages. Expect substantial network, memory and CPU use. Run one command at a time. Stop if the host is under pressure. The browser-only signals in pressure.cjs run after the ten-minute protection interval. The operating system receives no forced pressure.
+
+```sh
+FEATHER_PUBLIC=1 node bench/fork/opening.cjs "$chrome" 3
+FEATHER_PUBLIC=1 FEATHER_DISCARD=1 node bench/fork/chrome-tabs.cjs "$chrome" full 3
+export FEATHER_PUBLIC=1 FEATHER_PRESSURE=1
+for pair in stock-1 grace-1 hint-1 grace-2 hint-2 stock-2 hint-3 stock-3 grace-3
+do
+  mode=${pair%-*}
+  exe="$patched"
+  if [ "$mode" = stock ]; then exe="$stock"; fi
+  node bench/fork/pressure.cjs "$exe" "$mode" "${pair#*-}" > "$pair.json" || exit 1
+done
+```
+
+For the policy control, use a local executable wrapper that runs the unmodified stock build with the extra flag below. Pass its absolute path as the browser to `pressure.cjs` with arguments `base 2`. The raw control file records that additional flag in `launcherFlags`. Set and export `STOCK_CHROMIUM` to the stock executable before using this wrapper.
+
+```sh
+#!/bin/sh
+exec "$STOCK_CHROMIUM" --disable-features=TransientKeepAlivePolicy "$@"
+```
+
+The harnesses write one JSON document to stdout and progress to stderr. Archive comparisons group those documents by trial. The report scripts consume the tracked groups and check the primary harness digests. Keep new trials outside the checkout until their inputs and collection conditions have been verified.

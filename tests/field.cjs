@@ -101,7 +101,7 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
 }
 
 {
-  const {reading}=require('../bench/fork/report.cjs')
+  const {reading}=require('../bench/lab/window-report.cjs')
   const windows=[true,false,true,false].map((saver,i)=>({saver,foreground:true,hz:saver?30:120,
     rate:[30,82,20,70][i],renderRate:saver?10:30}))
   assert(reading({windows}).pass)
@@ -115,7 +115,7 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
 }
 
 {
-  const {summarize}=require('../bench/fork/report.cjs')
+  const {summarize}=require('../bench/lab/window-report.cjs')
   const rows=[{active:false,background:true},{active:true,background:false},{active:false,background:false}]
     .map((r,i)=>({...r,mode:'empty',cpuRate:1,end:{frozen:0,discarded:0},
       points:[{MiB:i+1,groups:{renderer:[1]}}]}))
@@ -127,7 +127,7 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
 }
 
 {
-  const {reading,summarize}=require('../bench/fork/report.cjs')
+  const {reading,summarize}=require('../bench/lab/window-report.cjs')
   const windows=[false,true,false,true].map(saver=>({saver,hz:saver?30:60,pageActive:true,
     rate:saver?50:105,renderRate:saver?5:55}))
   assert.equal(reading({windows}),null)
@@ -144,7 +144,7 @@ console.log('PASS cross-browser controls, missing visits and group completeness'
 }
 
 {
-  const {merge}=require('../bench/fork/report.cjs')
+  const {merge}=require('../bench/lab/window-report.cjs')
   const windows=[true,false,true,false].map(saver=>({saver,foreground:true,
     hz:saver?30:120,rate:saver?1:64,renderRate:saver?1:60}))
   const visit={site:'one',windows}

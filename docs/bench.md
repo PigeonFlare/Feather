@@ -2,10 +2,6 @@
 
 Run from a checkout after the [test setup](../README.md#verify-from-source). Use a quiet machine on the same power source. Keep the raw files and include negative results. Chrome for Testing and the normal Chrome profile are separate.
 
-## Experimental Chromium build
-
-The [research build and reproduction steps](../bench/fork/README.md) use a dedicated checkout and disposable profiles. The [results](fork.md) distinguish the local ARM64 build from the separate Chrome for Testing reference runs.
-
 ## Chrome and Firefox
 
 See [the results and limitations](browsers.md). These macOS-only research tools use clang, Node and the existing Playwright dependencies. The local fixtures require installed Chrome and Firefox release bundles. Set `FEATHER_FIREFOX` to the full Firefox .app path if it is outside /Applications. The public runs use Playwright's own Firefox build, installed with the Playwright CLI for the matching version. Set `FEATHER_FF` to the executable if using a separate Playwright browser cache. No personal profiles are used.

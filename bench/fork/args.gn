@@ -1,9 +1,0 @@
-# Local ARM64 Chromium, non-component release. Normal site isolation,
-# sandbox and security checks. No Google branding or personal API keys.
-target_cpu = "arm64"
-is_debug = false
-is_component_build = false
-symbol_level = 0
-blink_symbol_level = 0
-v8_symbol_level = 0
-use_remoteexec = false

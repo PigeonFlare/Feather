@@ -1,16 +1,20 @@
-# Feather
+# Feather for Chrome
 
-Feather is a standalone, open-source Chrome extension. It can defer gallery images, limit distant video buffering, pause decorative animations and reduce speculative page loading. **Every feature starts off.** Use Auto across HTTPS sites or choose individual sites and sections. There is no desktop app, account, telemetry or remote code.
+[**Download Feather 0.11.0**](https://github.com/PigeonFlare/Feather/releases/download/v0.11.0/Feather-extension-0.11.0.zip) · [Release notes and checksum](https://github.com/PigeonFlare/Feather/releases/tag/v0.11.0) · [Privacy and permissions](PRIVACY.md)
 
-[Renderer reclamation and restore costs](docs/pressure.md) · [Experimental Chromium fork](docs/fork.md) · [Frame rates and tab groups](docs/energy.md) · [Chrome and Firefox comparison](docs/browsers.md) · [Site-specific Calm results](docs/site-calm.md) · [Reduced-motion test](docs/calm.md) · [20-page field study](docs/field.md) · [Performance and limitations](PERFORMANCE.md) · [How the engine works](docs/engine.md) · [Repeat the benchmarks](docs/bench.md) · [Development decisions](DEVELOPMENT.md) · [Check Chrome setup](docs/setup.md)
+Feather lets you pause distant decorative animations, defer gallery images, limit video buffering and reduce speculative page loading on sites you choose. It runs entirely in desktop Chrome 120 or newer. **All features start off.** No extra app or account is required.
+
+Start with one site. Most pages in our [20-page study](docs/field.md) saw no benefit from Auto. Leaving it off elsewhere avoids extra work. Each option has tradeoffs, including delays to loading or playback.
 
 ## Install
 
-1. Extract the extension ZIP into a permanent folder. From a source checkout, use the `extension` folder.
-2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
-3. Pin Feather and open a regular web page. Select a feature and choose the current section or **Enable on this site**. Chrome asks for access to the scheme and host across all ports. Reload the page to apply early options.
+1. Download the extension ZIP above and extract it to a permanent folder named `Feather`. Keep the folder after installation.
+2. Open `chrome://extensions` in desktop Chrome. Enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`.
+3. Open a regular web page. Choose Feather from the Extensions menu, select an option and enable it for a section or the site. Review the site access prompt. Reload the page to apply early options.
 
-This is an unpacked preview. It has not been published to the Chrome Web Store. For an update, replace the old extension folder contents, click **Reload** on the extension card, open Settings, then reload your tabs. Keep the extension in its own folder.
+The GitHub download is an unsigned, unpacked extension. It is not listed on the Chrome Web Store. For a manual update, replace the contents of the same folder, click **Reload** on the extension card and refresh your tabs. To uninstall, click **Remove** on that card and reload open pages.
+
+**From source** — Load the `extension` directory directly or run `python3 tools/package.py` to build the same ZIP and SHA-256 checksum under `release/`.
 
 **Upgrading from before 0.7.0** resets old gallery preferences and retires text rendering and Boost. Earlier releases could hide text from scripts, affect numbering or leave an image-dependent page waiting. If these were your only options, the site entry is removed and Feather requests release of the unused host grant. Other explicit choices and their section restrictions remain.
 
@@ -82,4 +86,4 @@ node bench/report.cjs build/product.json
 
 See [the benchmark guide](docs/bench.md) for macOS footprint measurement, the competitor comparison and additional checks. Submit a reproducible fixture with rollback coverage for changes affecting layout, interaction or loading. Never submit browsing records, profiles or credentials.
 
-[MIT license](LICENSE)
+[Performance and limitations](PERFORMANCE.md) · [How it works](docs/engine.md) · [Development decisions](DEVELOPMENT.md) · [Chrome setup](docs/setup.md) · [MIT license](LICENSE)
